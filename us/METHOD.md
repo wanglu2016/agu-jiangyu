@@ -1,0 +1,27 @@
+# U.S. Equity Atlas · data and game rules
+
+## What a territory means
+
+The atlas tracks a retrospective sample of 126 U.S.-domiciled large public companies with both annual capitalization and monthly price histories in the source collections. Each available year-end observation from 2005 through 2025 sizes one tile in U.S. dollars. The area is issuer market cap across share classes. Alphabet is counted once; its game return uses class A (GOOGL). Tile colors group companies by the price source's modern sector classification. Rank and share always refer to all available firms in the atlas for that year, even while filtering sectors. Missing values are omitted. Annual cap histories are source estimates, not audited valuations. Names and classifications can reflect later reorganizations.
+
+The universe is selected retrospectively and favors surviving large firms with available histories. It excludes many companies that shrank, failed or were acquired. Sector weights, ranks and game results describe this sample. They cannot represent the full U.S. stock market or historical S&P 500 membership. The map is a set of annual historical snapshots; it has no live price feed.
+
+## How a round is built
+
+- Decision dates span January 2006 through December 2024. Entry and exit are at the last trading close in the labeled calendar months. Each hand draws five distinct companies from the same month, uniformly without replacement from eligible sample names. The historical price panel ends in December 2025 for this edition.
+- Each candidate has thirteen positive monthly adjusted closes through the decision month, an available prior December market cap, and marks at all three exits. Requiring all outcomes permits identical hands at each horizon and introduces an availability bias. No return magnitude is used in drawing candidates. Fields are retrospective reconstructions, not a vintage/as-published price feed.
+- The five inputs are prior calendar year-end cap, trailing 1- and 12-month returns, annualized sample standard deviation of 12 monthly returns, and distance below the highest of the 13 monthly closes. Drawdown here measures distance from that peak at entry. Labels, tickers, date and forward returns are absent from the blind hand.
+- Pick one A–E candidate and hold for 1, 3 or 12 calendar months. Return is adjusted exit close divided by adjusted entry close minus one. Source adjustments include splits and dividends. The simulation assumes a fill at the same month-end close used for the signals, with no cash allocation, fees, taxes or slippage.
+- The primary score is the chosen return minus the equally weighted return of the five stocks. Uniform random choice has an expected score of zero for every hand. The second comparison subtracts the split- and dividend-adjusted SPY ETF return over the exact same months. Candidates and SPY returns are rounded to the nearest basis point before scoring. The challenge score averages the twelve differences, with no compounding. The momentum baseline picks the highest trailing 12-month return; the low-volatility baseline picks the lowest volatility. Ties go to the first letter.
+- Edition 1 has 684 practice hands plus a fixed 12-hand challenge, one decision date in each year from 2013–2024. Practice dates can overlap with challenge dates. The challenge and practice modes share the scoring rule; only the standard challenge supports public replay links. The browser remembers practice aggregate statistics and standard picks separately for each horizon on this device. Scorecards are local until the player shares a link or publishes a GitHub issue.
+- The outcome file is public. Blind play depends on players and agents committing picks before looking up results. Scores are historical game results.
+
+## Source snapshots
+
+- **Annual issuer capitalization.** CompaniesMarketCap “End of year Market Cap” tables, collected 2026-09-04 by datadrivendecisions/marketcap. The builder reads the underlying company histories and excludes the partial 2026 observation. [Pinned source file](https://github.com/datadrivendecisions/marketcap/blob/2ebbd6d5297ecac75420ccd8fe0b92e5482eebd7/data/sources/companiesmarketcap_yearend_history_2026-09-04.json) · [Collection notes](https://github.com/datadrivendecisions/marketcap/blob/2ebbd6d5297ecac75420ccd8fe0b92e5482eebd7/DATA_SOURCES.md).
+- **Monthly adjusted prices, SPY and sectors.** HerdingAI/stock-price-returns, sourced from Yahoo Finance via yfinance. Only derived features and historical outcomes are shipped. [Pinned monthly panel and universe](https://github.com/HerdingAI/stock-price-returns/tree/e58de84b37a85d6c0fb95cad4f52146fc4f0cb97/output) · [Upstream license and data note](https://github.com/HerdingAI/stock-price-returns/blob/e58de84b37a85d6c0fb95cad4f52146fc4f0cb97/LICENSE).
+- **Visualization.** Uses the same locally bundled D3 library as the A-share atlas. [D3 license](../assets/lib/LICENSE-d3.txt).
+
+## Reproduce
+
+Run `python3 us/build.py --cache /tmp/us-atlas-sources` from the repository root using Python 3.9+. The script downloads the two pinned source revisions and regenerates the four JSON files. Serve the repository root with `python3 -m http.server 8000`, then open `http://localhost:8000/us/`. The agent client also works offline beside the generated data directory. Keep the edition-1 deal order, inputs and outcomes immutable to preserve replay links; publish future updates as a new edition.

@@ -1,5 +1,7 @@
 # A股疆域图
 
+**[U.S. Equity Atlas · 美股疆域图](https://wanglu2016.github.io/agu-jiangyu/us/)** — Explore 126 American large caps across 21 year-end maps. [Play the 1-, 3- or 12-month holding game](https://wanglu2016.github.io/agu-jiangyu/us/#game), or [enter the same blind challenge as an agent](https://wanglu2016.github.io/agu-jiangyu/us/AGENTS.md). English by default, with a Chinese interface available.
+
 一张会动的A股地图：每个行业是一个国家，每家公司是一座城，城的面积就是公司的市值。拖动时间轴，看2000年到2026年沪深两市的行业版图怎么扩张、收缩。
 
 **在线体验 · 地图：** https://wanglu2016.github.io/agu-jiangyu/

@@ -1,0 +1,27 @@
+{
+  "name": "U.S. Equity Atlas",
+  "edition": "us-atlas-v1",
+  "home": "./",
+  "instructions": "AGENTS.md",
+  "methodology": "METHOD.md",
+  "client": "agent.py",
+  "challenge": "data/challenge.json",
+  "practice": "data/practice.json",
+  "outcomes_after_commitment": "data/outcomes.json",
+  "atlas": "data/atlas.json",
+  "horizons_months": [1, 3, 12],
+  "challenge_rounds": 12,
+  "practice_rounds": 684,
+  "picks": "Exactly one of A, B, C, D, E per round, in file order",
+  "metrics": {
+    "cap_bn": "Previous calendar year-end issuer market cap in billions of USD",
+    "last_1m_bp": "Trailing one-month adjusted return in basis points",
+    "last_12m_bp": "Trailing twelve-month adjusted return in basis points",
+    "volatility_bp": "Sample standard deviation of twelve monthly returns times sqrt(12), in basis points",
+    "below_peak_bp": "Adjusted close divided by the highest of the last thirteen monthly adjusted closes minus one, in basis points"
+  },
+  "primary_score": "Mean of chosen return minus equal-weight return of the five candidates, in basis points",
+  "secondary_score": "Mean of chosen return minus SPY return in basis points",
+  "replay_template": "./?replay=v1.{horizon_months}.{picks}#game",
+  "public_entries": "https://github.com/wanglu2016/agu-jiangyu/issues?q=is%3Aissue+in%3Atitle+%22US+Atlas+challenge%22"
+}
