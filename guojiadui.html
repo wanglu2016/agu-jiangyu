@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>国家队 · A股疆域图</title>
+<meta name="description" content="从国家队读懂A股的涨跌：谁是国家队，它在什么水位出手，托住了谁，又在什么时候卖出。2008年以来十六次出手放回地图的322个月里看，涨跌由页面实时计算。">
+<meta property="og:title" content="国家队 · 从国家队读懂A股的涨跌">
+<meta property="og:description" content="跌深了它买，涨过头了它卖。国家队出手时的海平面，和它松手时的海平面，差了三十个百分点。">
+<meta property="og:image" content="assets/preview-guojiadui.jpg">
+<meta name="theme-color" content="#e4e1d8">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+/* 国家队：一册“平准志”。朱砂是托底（买入），石青是降温（卖出），金是水位的常见区间。 */
+:root {
+  --sea: #e4e1d8; --water: #c6d3cf; --water-2: #b1c6c2; --water-line: rgba(38, 84, 86, 0.28);
+  --panel: #f6f4ee; --panel-2: #ece9e0; --line: rgba(40, 52, 48, 0.13); --line-2: rgba(40, 52, 48, 0.28);
+  --fg: #1c2522; --fg-2: #4b5853; --fg-3: #737f79;
+  --gold: #8f6418; --cinnabar: #b8432b; --malachite: #2f7a63; --azurite: #2f5f98;
+  --buy: #b8432b; --sell: #2f5f98; --big: #1c2522; --small: #a3aca6; --mute: #a3aca6;
+  --band: rgba(143, 100, 24, 0.14); --buyband: rgba(184, 67, 43, 0.10); --sellband: rgba(47, 95, 152, 0.12);
+  --tip: rgba(28, 37, 34, 0.95); --tip-fg: #f3efe4;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+  --sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sea: #121c22; --water: #1b343b; --water-2: #214049; --water-line: rgba(150, 205, 200, 0.22);
+    --panel: #111e24; --panel-2: #172830; --line: rgba(210, 225, 215, 0.11); --line-2: rgba(210, 225, 215, 0.26);
+    --fg: #ebe6d6; --fg-2: #b6bdb4; --fg-3: #8a9690;
+    --gold: #d8b66c; --cinnabar: #e2694c; --malachite: #79b9a0; --azurite: #6f9fde;
+    --buy: #e2694c; --sell: #6f9fde; --big: #ebe6d6; --small: #5d6c68; --mute: #5d6c68;
+    --band: rgba(216, 182, 108, 0.14); --buyband: rgba(226, 105, 76, 0.13); --sellband: rgba(111, 159, 222, 0.15);
+    --tip: rgba(236, 231, 216, 0.97); --tip-fg: #14211f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --sea: #121c22; --water: #1b343b; --water-2: #214049; --water-line: rgba(150, 205, 200, 0.22);
+  --panel: #111e24; --panel-2: #172830; --line: rgba(210, 225, 215, 0.11); --line-2: rgba(210, 225, 215, 0.26);
+  --fg: #ebe6d6; --fg-2: #b6bdb4; --fg-3: #8a9690;
+  --gold: #d8b66c; --cinnabar: #e2694c; --malachite: #79b9a0; --azurite: #6f9fde;
+  --buy: #e2694c; --sell: #6f9fde; --big: #ebe6d6; --small: #5d6c68; --mute: #5d6c68;
+  --band: rgba(216, 182, 108, 0.14); --buyband: rgba(226, 105, 76, 0.13); --sellband: rgba(111, 159, 222, 0.15);
+  --tip: rgba(236, 231, 216, 0.97); --tip-fg: #14211f; color-scheme: dark;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { background: var(--panel); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.85; -webkit-font-smoothing: antialiased; }
+a { color: var(--malachite); text-underline-offset: 3px; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* 顶栏 */
+#bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 18px; height: 52px; padding: 0 max(18px, env(safe-area-inset-right, 0px)) 0 max(18px, env(safe-area-inset-left, 0px)); background: var(--panel); border-bottom: 1px solid var(--line); }
+#bar .home { font-family: var(--serif); font-weight: 600; letter-spacing: .18em; font-size: 14px; color: var(--fg-2); text-decoration: none; white-space: nowrap; }
+#bar .home b { color: var(--fg); font-weight: 900; margin-left: .6em; }
+#bar nav { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+#bar nav::-webkit-scrollbar { display: none; }
+#bar nav a { padding: 6px 10px; font-size: 14px; color: var(--fg-2); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+#bar nav a:hover { color: var(--fg); }
+#bar nav a.on { color: var(--fg); border-bottom-color: var(--gold); font-weight: 700; }
+#bar .go { flex: none; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--malachite); color: var(--malachite); text-decoration: none; font-size: 13.5px; white-space: nowrap; }
+#bar .go:hover { background: var(--malachite); color: var(--panel); }
+#bar .go.alt { border-color: transparent; padding: 6px 4px; font-weight: 700; }
+#bar .go.alt:hover { background: transparent; color: var(--malachite); text-decoration: underline; }
+
+/* 页首：一条水位线，和水面上的一个个落点 */
+#hero { position: relative; background: var(--sea); border-bottom: 1px solid var(--line-2); overflow: hidden; }
+#hero .head { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 18px 56px; align-items: end; padding: clamp(28px, 6vh, 60px) max(22px, env(safe-area-inset-right, 0px)) 0 max(22px, env(safe-area-inset-left, 0px)); }
+#hero .kick { margin: 0 0 6px; font-size: 13px; letter-spacing: .16em; color: var(--cinnabar); font-weight: 700; }
+#hero h1 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(54px, 9vw, 104px); line-height: 1; letter-spacing: .14em; }
+#hero .lede { margin: 18px 0 0; max-width: 33em; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.9; color: var(--fg-2); }
+#hero .lede b { color: var(--fg); }
+#hero .how { margin: 12px 0 0; font-size: 13px; line-height: 1.75; color: var(--fg-3); max-width: 40em; }
+.facts { margin: 0; padding: 0; list-style: none; }
+.facts li { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); gap: 0 14px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--water-line); }
+.facts li:first-child { border-top: 0; }
+.facts .n { font-family: var(--serif); font-weight: 900; font-size: clamp(26px, 3vw, 36px); line-height: 1.1; text-align: right; white-space: nowrap; }
+.facts .n small { font-family: var(--sans); font-weight: 400; font-size: 12px; color: var(--fg-3); margin-left: 2px; }
+.facts .k { font-size: 13.5px; line-height: 1.55; color: var(--fg-2); }
+.facts .k b { color: var(--fg); }
+#heroChart { position: relative; height: clamp(250px, 40vh, 380px); margin-top: clamp(8px, 2vh, 18px); }
+#heroChart svg { display: block; touch-action: pan-y; }
+.hl { font-size: 12px; fill: var(--fg-2); font-family: var(--sans); }
+.hl.big { font-size: 13.5px; font-weight: 700; fill: var(--fg); }
+.halo { paint-order: stroke; stroke: var(--sea); stroke-width: 4px; stroke-linejoin: round; }
+
+/* 章节 */
+main { max-width: 1180px; margin: 0 auto; padding: 0 max(22px, env(safe-area-inset-right, 0px)) 0 max(22px, env(safe-area-inset-left, 0px)); }
+.ch { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 56px; padding: 72px 0 64px; border-bottom: 1px solid var(--line-2); }
+.ch > .txt { position: sticky; top: 76px; align-self: start; }
+.ch .step { font-size: 12.5px; letter-spacing: .16em; color: var(--cinnabar); font-weight: 700; margin-bottom: 6px; }
+.ch h2 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 56px; line-height: 1.05; letter-spacing: .12em; }
+.ch .claim { margin: 14px 0 0; font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.55; text-wrap: balance; }
+.ch .txt p { margin: 14px 0 0; color: var(--fg-2); }
+.ch .txt p b { color: var(--fg); font-weight: 700; }
+.ch .txt .note { font-size: 13px; line-height: 1.75; color: var(--fg-3); }
+.fig { margin: 0 0 48px; }
+.fig:last-child { margin-bottom: 0; }
+.fig h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 17px; line-height: 1.5; }
+.fig .sub { margin: 2px 0 10px; font-size: 13px; color: var(--fg-3); line-height: 1.6; max-width: 52em; }
+.plot { position: relative; }
+.plot svg { display: block; touch-action: pan-y; overflow: visible; }
+.axis text, .tick { font-size: 11.5px; fill: var(--fg-3); font-family: var(--sans); }
+.grid { stroke: var(--line); stroke-width: 1; shape-rendering: crispEdges; }
+.zero { stroke: var(--line-2); stroke-width: 1; shape-rendering: crispEdges; }
+.lab { font-size: 12.5px; fill: var(--fg); font-family: var(--sans); }
+.lab.dim { fill: var(--fg-2); font-size: 12px; }
+.lab.b { font-weight: 700; }
+.hp { paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+
+/* 控件、图例、数字 */
+.ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; font-size: 13.5px; color: var(--fg-2); }
+.seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: 5px 12px; font-size: 13.5px; color: var(--fg-2); }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--panel); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; font-size: 12.5px; color: var(--fg-2); }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
+.legend i.box { width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; }
+.legend i.dot { width: 9px; height: 9px; border-radius: 50%; vertical-align: 0; }
+.legend i.ring { width: 8px; height: 8px; border-radius: 50%; vertical-align: 0; background: transparent; border: 2px solid var(--sell); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; margin: 0 0 18px; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line); }
+.tile { padding: 12px 14px 12px 0; }
+.tile + .tile { padding-left: 14px; border-left: 1px solid var(--line); }
+.tile .v { font-size: 27px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.tile .v small { font-size: 13px; font-weight: 400; color: var(--fg-3); margin-left: 3px; }
+.tile .k { font-size: 12.5px; color: var(--fg-3); line-height: 1.5; margin-top: 2px; }
+table.dt { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.dt th { text-align: right; font-weight: 500; color: var(--fg-3); font-size: 12.5px; padding: 6px 8px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+table.dt td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.dt th:first-child, table.dt td:first-child { text-align: left; padding-left: 0; }
+table.dt th.l, table.dt td.l { text-align: left; }
+table.dt tbody tr.pick { cursor: pointer; }
+table.dt tbody tr.pick:hover td { background: var(--panel-2); }
+table.dt tbody tr.sel td { background: var(--band); }
+table.dt td.wrap { white-space: normal; }
+details.more { margin-top: 10px; font-size: 13px; }
+details.more summary { cursor: pointer; color: var(--malachite); width: fit-content; }
+details.more .scroll { overflow: auto; margin-top: 8px; border-top: 1px solid var(--line); }
+.say { margin: 12px 0 0; font-size: 14px; color: var(--fg-2); max-width: 46em; }
+.say b { color: var(--fg); }
+.up { color: var(--cinnabar); }
+.dn { color: var(--malachite); }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 400; padding: 0 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--fg-2); white-space: nowrap; line-height: 1.7; vertical-align: 1px; }
+.tag.buy { border-color: var(--buy); color: var(--buy); }
+.tag.sell { border-color: var(--sell); color: var(--sell); }
+
+/* 点将：一张网 */
+.net { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 22px; }
+.net .col > h4 { margin: 0 0 8px; font-size: 12.5px; letter-spacing: .14em; color: var(--fg-3); font-weight: 700; padding-bottom: 6px; border-bottom: 2px solid var(--fg); }
+.net .col > h4 span { letter-spacing: 0; font-weight: 400; margin-left: 6px; }
+.unit { padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
+.unit h5 { margin: 0; font-size: 15.5px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.unit h5 small { font-size: 12px; font-weight: 400; color: var(--fg-3); }
+.unit p { margin: 4px 0 0; font-size: 13px; line-height: 1.7; color: var(--fg-2); }
+.unit p b { color: var(--fg); }
+.unit .act { margin-top: 6px; font-size: 12.5px; color: var(--cinnabar); line-height: 1.6; }
+.unit.soft h5 { color: var(--fg-2); }
+
+/* 出手：事件按钮与卡片 */
+.evs { display: flex; flex-wrap: wrap; gap: 6px 6px; margin: 0 0 12px; }
+.ev { border: 1px solid var(--line-2); background: transparent; border-radius: 999px; padding: 2px 10px 2px 8px; font-size: 13px; color: var(--fg-2); display: inline-flex; align-items: center; gap: 6px; }
+.ev i { width: 8px; height: 8px; border-radius: 50%; background: var(--buy); flex: none; }
+.ev.sell i { background: transparent; border: 2px solid var(--sell); width: 6px; height: 6px; }
+.ev[aria-pressed="true"] { background: var(--fg); color: var(--panel); border-color: var(--fg); }
+.ev[aria-pressed="true"] i { box-shadow: 0 0 0 2px var(--panel); }
+#evCard { margin-top: 16px; border-top: 2px solid var(--fg); padding-top: 12px; }
+#evCard h4 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 22px; letter-spacing: .04em; line-height: 1.4; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+#evCard h4 small { font-family: var(--sans); font-weight: 400; font-size: 13px; color: var(--fg-3); letter-spacing: 0; }
+#evCard .body { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 10px 28px; margin-top: 8px; }
+#evCard .body > div > p { margin: 0 0 8px; font-size: 14px; line-height: 1.8; color: var(--fg-2); }
+#evCard .body > div > p b { color: var(--fg); }
+#evCard .src { font-size: 12px; color: var(--fg-3); line-height: 1.7; }
+#evCard .src a { color: var(--fg-3); }
+.kv { margin: 0; display: grid; grid-template-columns: auto auto; gap: 3px 14px; font-size: 13px; align-content: start; }
+.kv dt { color: var(--fg-3); }
+.kv dd { margin: 0; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* 别处 */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px 26px; }
+.case { border-top: 2px solid var(--fg); padding-top: 10px; }
+.case h4 { margin: 0; font-size: 16px; font-weight: 700; }
+.case h4 small { font-weight: 400; font-size: 12.5px; color: var(--fg-3); margin-left: 6px; }
+.case .big { font-family: var(--serif); font-weight: 900; font-size: 24px; line-height: 1.35; margin-top: 6px; }
+.case .big small { font-family: var(--sans); font-weight: 400; font-size: 12.5px; color: var(--fg-3); margin-left: 6px; }
+.case p { margin: 6px 0 0; font-size: 13px; line-height: 1.75; color: var(--fg-2); }
+.case p b { color: var(--fg); }
+.case .src { font-size: 12px; color: var(--fg-3); }
+.case .src a { color: var(--fg-3); }
+
+/* 读懂 */
+ol.myth { margin: 0; padding: 0; list-style: none; counter-reset: m; }
+ol.myth li { counter-increment: m; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 0 10px; padding: 12px 0 14px; border-bottom: 1px solid var(--line); }
+ol.myth li::before { content: counter(m); font-family: var(--serif); font-weight: 900; font-size: 26px; line-height: 1.1; color: var(--cinnabar); }
+ol.myth h4 { margin: 0; font-size: 15.5px; font-weight: 700; }
+ol.myth h4 s { text-decoration-thickness: 1.5px; text-decoration-color: var(--cinnabar); color: var(--fg-2); font-weight: 500; }
+ol.myth p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.8; color: var(--fg-2); }
+ol.myth p b { color: var(--fg); }
+.signals { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 26px; }
+.sig { padding: 10px 0 12px; border-bottom: 1px solid var(--line); }
+.sig h5 { margin: 0; font-size: 14.5px; font-weight: 700; }
+.sig p { margin: 3px 0 0; font-size: 13px; line-height: 1.7; color: var(--fg-2); }
+.sig .where { font-size: 12px; color: var(--fg-3); margin-top: 4px; }
+
+#tt { position: fixed; z-index: 40; pointer-events: none; background: var(--tip); color: var(--tip-fg); padding: 8px 11px; border-radius: 8px; font-size: 12.5px; line-height: 1.55; max-width: 300px; box-shadow: 0 6px 22px rgba(0,0,0,.22); }
+#tt .t { font-weight: 700; font-size: 13.5px; }
+#tt .r { display: flex; justify-content: space-between; gap: 14px; }
+#tt .r b { font-weight: 700; }
+#tt .r i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
+#tt .s { opacity: .8; margin-top: 3px; }
+
+#next { max-width: 1180px; margin: 0 auto; padding: 56px max(22px, env(safe-area-inset-right, 0px)) 8px max(22px, env(safe-area-inset-left, 0px)); }
+#next a { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 56px; align-items: baseline; padding: 22px 0; border-top: 2px solid var(--fg); border-bottom: 1px solid var(--line-2); color: inherit; text-decoration: none; }
+#next .k { font-size: 12.5px; letter-spacing: .16em; color: var(--gold); font-weight: 700; }
+#next b { display: block; font-family: var(--serif); font-weight: 900; font-size: 34px; letter-spacing: .1em; line-height: 1.3; }
+#next p { margin: 0; color: var(--fg-2); max-width: 44em; }
+#next p span { color: var(--malachite); font-weight: 700; white-space: nowrap; }
+#next a:hover b { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.pager { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; max-width: 1180px; margin: 0 auto; padding: 32px max(22px, env(safe-area-inset-right, 0px)) 0 max(22px, env(safe-area-inset-left, 0px)); }
+.pager a { display: block; border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 16px; text-decoration: none; color: var(--fg); }
+.pager a:hover { border-color: var(--malachite); }
+.pager .k { font-size: 12px; color: var(--fg-3); }
+.pager b { font-family: var(--serif); font-size: 18px; font-weight: 900; letter-spacing: .08em; }
+.pager span { display: block; font-size: 12.5px; color: var(--fg-2); margin-top: 2px; }
+
+footer { max-width: 1180px; margin: 0 auto; padding: 40px max(22px, env(safe-area-inset-right, 0px)) 64px max(22px, env(safe-area-inset-left, 0px)); font-size: 13px; line-height: 1.8; color: var(--fg-3); }
+footer h2 { font-family: var(--serif); font-size: 17px; color: var(--fg); margin: 0 0 8px; }
+footer h2 + ul { margin-bottom: 18px; }
+footer ul { margin: 0; padding-left: 1.2em; max-width: 64em; }
+footer ul.src { columns: 2 22em; column-gap: 32px; }
+footer ul.src li { break-inside: avoid; }
+footer ul.src a { color: var(--fg-3); }
+footer p { margin: 14px 0 0; }
+
+@media (max-width: 900px) {
+  #hero .head { display: block; }
+  .facts { margin-top: 18px; }
+  .ch { display: block; padding: 48px 0 44px; }
+  .ch > .txt { position: static; margin-bottom: 28px; }
+  .ch h2 { font-size: 44px; }
+  .ch .claim { font-size: 19px; }
+  .net { grid-template-columns: 1fr; gap: 18px; }
+  #evCard .body { grid-template-columns: 1fr; }
+  #bar { gap: 10px; }
+  #bar .home span { display: none; }
+  #bar .home b { margin-left: 0; }
+  #bar .go.alt { display: none; }
+  #next a { display: block; }
+  #next b { font-size: 28px; margin-bottom: 8px; }
+  .tile .v { font-size: 23px; }
+}
+@media (max-width: 640px) { #tEv .who { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header id="bar">
+  <a class="home" href="index.html"><span>A股疆域图</span><b>国家队</b></a>
+  <nav aria-label="章节">
+    <a href="#dianjiang">点将</a><a href="#chushou">出手</a><a href="#tuodi">托底</a><a href="#shuangxiang">双向</a><a href="#tashan">他山</a><a href="#dudong">读懂</a>
+  </nav>
+  <a class="go alt" href="guanchao.html">观潮</a>
+  <a class="go alt" href="kanshu.html">看数</a>
+  <a class="go" href="index.html">打开地图</a>
+</header>
+
+<section id="hero" aria-label="海平面与国家队的出手">
+  <div class="head">
+    <div>
+      <p class="kick">看得见的那只手 · 从国家队读懂A股的涨跌</p>
+      <h1>国家队</h1>
+      <p class="lede">A股里有一位特殊的买家：它的任务是稳定市场而不是赚钱，钱不够可以向央行借，跌深了会出手，热过头了也会卖。人们叫它“国家队”。这一页把它2008年以来的 <b id="hNev"></b> 次出手放回地图的 <b id="hN"></b> 个月里看：<b>它在什么水位出手，托住了谁，又在什么时候松手</b>。</p>
+      <p class="how">国家队的动作来自公告、基金定期报告、央行统计和公开报道，出处写在每次出手的卡片里和页末；涨跌和水位由页面用本项目的数据实时计算。文字由 AI 写成，会错，也会过时，不构成投资建议。</p>
+    </div>
+    <ul class="facts" id="facts"></ul>
+  </div>
+  <div id="heroChart"></div>
+</section>
+
+<main>
+  <section class="ch" id="dianjiang">
+    <div class="txt">
+      <div class="step">一 · 谁是国家队</div>
+      <h2>点将</h2>
+      <p class="claim">国家队不是一支基金，而是一张网：有人出钱，有人出手，有人一起扛。</p>
+      <p>最早出手的是<b>中央汇金</b>，它本来就是四大行的控股股东；2015年股灾，<b>证金公司</b>拿着央行的流动性支持成了买入主力；2023年以后，汇金改为大量买入宽基ETF，2025年4月第一次明说自己发挥类“平准基金”作用，央行承诺必要时借钱给它。</p>
+      <p id="t1"></p>
+      <p class="note">“国家队”不是正式名称。本页沿用 Wind 等数据商和媒体的通行用法，指汇金（含汇金资管）、证金、外汇局旗下的投资平台、社保基金等代表国家入市的资金；国新、诚通和保险资金在稳市时也常被一起提到。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>出钱的、出手的、一起扛的</h3>
+        <p class="sub">从左到右是钱的去向：央行和财政在后面，汇金、证金在前面，长期资金被要求在下跌时一起加仓。</p>
+        <div class="net">
+          <div class="col">
+            <h4>出钱<span>不直接买股票</span></h4>
+            <div class="unit"><h5>中国人民银行</h5><p>国家队背后的钱袋子。2015年7月“协助通过多种形式”给证金公司流动性支持；2024年9月创设证券基金保险公司互换便利和股票回购增持专项再贷款；2025年4月表示必要时向汇金提供充足的再贷款。</p><div class="act" id="pbocAct"></div></div>
+            <div class="unit"><h5>财政部 · 中投公司</h5><p>汇金是中投公司的全资子公司。财政部发行特别国债给国有大行补充资本：2025年向中、建、交、邮四行注资5000亿元，2026年再拿出3000亿元，注资工行、农行和四家保险机构。</p></div>
+          </div>
+          <div class="col">
+            <h4>出手<span>直接买卖</span></h4>
+            <div class="unit"><h5>中央汇金<small>2003年成立 · 含汇金资管</small></h5><p>二十多家金融机构的控参股股东，四大行的控股股东。2008–2013年五次增持大行股票；2023年起大量买入宽基ETF，2025年末持有ETF的市值约<b>1.53万亿元</b>。2025年2月宣布，证金公司66.7%的股权和三家资产管理公司也划转给它。</p></div>
+            <div class="unit"><h5>证金公司<small>2011年成立</small></h5><p>本来的业务是给券商的融资融券提供资金和证券。2015年救市时接受央行流动性支持和21家券商出资，成为买入主力，此后长期出现在上市公司的前十大股东里。</p></div>
+            <div class="unit"><h5>国新 · 诚通<small>国有资本运营公司</small></h5><p>2018年参与股权质押纾困；2025年4月、2026年7月两次宣布增持央企股票和ETF。2026年7月，国新披露已动用股票回购增持再贷款及配套资金超500亿元。</p></div>
+            <div class="unit"><h5>外汇局旗下投资平台</h5><p>以投资平台的名义出现在一些上市公司的股东名单里，Wind 把它算作国家队的一员。</p></div>
+          </div>
+          <div class="col">
+            <h4>一起扛<span>长期资金</span></h4>
+            <div class="unit soft"><h5>社保基金 · 养老金 · 年金</h5><p>本身是长期投资者，不以稳市为任务，但下跌时常被要求“逆势加仓”。社保基金持仓换手较多，是国家队里最像普通机构的一支。</p></div>
+            <div class="unit soft"><h5>保险资金 · 公募 · 券商自营</h5><p>2024年9月到2026年9月，社保基金、基本养老金、年金和保险资金合计净买入A股超过 <b>1.5万亿元</b>（证监会数据）。2026年7月急跌时，五大保险公司集体表态加仓宽基ETF。</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="fig">
+        <h3>国家队首先是地主：汇金控股的上市金融机构占全图多少</h3>
+        <p class="sub">从建设银行2007年9月回A股上市算起（农业银行2010年7月才上市）。四大行，加上光大银行、新华保险、中金公司、中国银河、申万宏源、光大证券等汇金控股的上市金融机构（按今天的名单往回算）；虚线是整个银行业。悬停看每个月。</p>
+        <div class="tiles" id="hjTiles"></div>
+        <div class="legend"><span><i class="box" style="background:var(--cinnabar)"></i>四大行</span><span><i class="box" style="background:var(--cinnabar);opacity:.45"></i>其他汇金控股的上市金融机构</span><span><i style="background:var(--fg-3)"></i>银行业合计</span></div>
+        <div class="plot" id="pRealm"></div>
+        <p class="say" id="realmSay"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="chushou">
+    <div class="txt">
+      <div class="step">二 · 什么时候出手</div>
+      <h2>出手</h2>
+      <p class="claim">国家队在跌深了、水位低了的时候出手，但出手的那个月往往不是底。</p>
+      <p id="t2"></p>
+      <p class="note">事件只有十几次，彼此还隔得很远，这些统计说的是历史上的赔率，不是买卖信号。2018年那次主线是股权质押纾困，2024年9月那次主要是央行的工具，严格说不是国家队直接买股票；它们一样标出来，便于对照。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>出手前后的三年：把出手前一个月末记作 100</h3>
+        <p class="sub">每条线是一次出手前后“老公司的市值”（只比较前后都在图上的公司，逐月连乘）。粗线是选中的那次，金色是全部托底的中位数。点下面的按钮或图上的线切换。</p>
+        <div class="ctl"><span class="seg" id="segKind"><button data-k="buy" aria-pressed="true">托底（买入）</button><button data-k="sell">降温（卖出）</button><button data-k="all">全部</button></span></div>
+        <div class="evs" id="evBtns"></div>
+        <div class="plot" id="pStudy"></div>
+        <div id="evCard"></div>
+      </div>
+      <div class="fig">
+        <h3>十六次出手，逐一对照</h3>
+        <p class="sub">海平面 = 全图市值 ÷ 近一年GDP。“此前一年最大回撤”是出手前一个月末相对此前12个月高点的跌幅；“此后还跌”是出手当月末之后12个月里最低点的跌幅。点一行看详情。</p>
+        <div class="scrollx" style="overflow-x:auto"><table class="dt num" id="tEv"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="tuodi">
+    <div class="txt">
+      <div class="step">三 · 托住了谁</div>
+      <h2>托底</h2>
+      <p class="claim">国家队买的是指数：下跌的时候大公司跌得少，小公司的跌幅它管不到。</p>
+      <p id="t3"></p>
+      <p class="note">急跌时资金本来就往大公司躲，大公司跌得少，不全是国家队的功劳；这里只说两件事同时发生。“市值前300”按上一个月末的市值排，月度变化按市值加权；“上涨的公司”按家数算。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>出手的那个月：市值前300的公司和其余公司各涨跌多少</h3>
+        <p class="sub">每一行是一次出手。黑点是市值前300的公司合计，灰点是其余公司合计，中间的线是两者之差；右边是当月上涨的公司占多少。</p>
+        <div class="legend"><span><i class="dot" style="background:var(--big)"></i>市值前300</span><span><i class="dot" style="background:var(--small)"></i>其余公司</span><span><i class="dot" style="background:var(--buy)"></i>托底</span><span><i class="ring"></i>降温</span></div>
+        <div class="plot" id="pDumb"></div>
+      </div>
+      <div class="fig">
+        <h3>2024年初：指数托住了，最小的公司还在跌</h3>
+        <p class="sub">按上一个月末的市值把公司分成三组，每组一根柱子：组内公司当月市值变化的中位数。</p>
+        <div class="plot" id="pMicro"></div>
+        <p class="say" id="microSay"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="shuangxiang">
+    <div class="txt">
+      <div class="step">四 · 平准是两个方向</div>
+      <h2>双向</h2>
+      <p class="claim">平准，是跌深了买，涨过头了卖。2026年，国家队第一次大规模地卖给市场看。</p>
+      <p id="t4"></p>
+      <p class="note">汇金的买卖不会逐笔公布：买入多半有公告，卖出通常要等基金的季报、半年报和年报才能对出来，而且季报只披露持有20%以上的持有人。下面的数字都是事后从这些报告和央行统计里看到的。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>2023年以来：水位、出手和松手</h3>
+        <p class="sub">黑线是海平面（每月末）。朱色的竖带是托底的月份，青色的是减持降温的月份。悬停看当月发生了什么。</p>
+        <div class="plot" id="pTwo"></div>
+      </div>
+      <div class="fig">
+        <h3>每一次出手时的水位</h3>
+        <p class="sub">横轴是出手前一个月末的海平面。朱点是托底，青圈是降温；金色带是2010年以来的常见区间。</p>
+        <div class="plot" id="pStrip"></div>
+        <p class="say" id="stripSay"></p>
+      </div>
+      <div class="fig">
+        <h3>从报告里对出来的几组数字</h3>
+        <div class="tiles" id="twoTiles"></div>
+        <details class="more"><summary>汇金持有ETF的几个时点</summary><div class="scroll"><table class="dt" id="tEtf"></table></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="tashan">
+    <div class="txt">
+      <div class="step">五 · 别处的国家队</div>
+      <h2>他山</h2>
+      <p class="claim">买进去不难，难的是怎么退出来。</p>
+      <p>政府入市托股价，A股不是唯一的例子。香港1998年只托了十个交易日，一年多以后用一只ETF把股票卖还给市民；台湾的国安基金进出过九次；日本央行买了十四年ETF，要卖完却得一百多年。</p>
+      <p>三处的经验大体一致：<b>在估值低的时候、按指数买、事先想好退出的渠道</b>，事后多半赚了钱；反过来，只买不卖，市场就慢慢习惯了有人兜底，价格也就不再完全由买卖双方说了算。</p>
+      <p class="note">各地的制度、规模和目的都不同，金额按当地货币，直接比较要谨慎。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>三个参照</h3>
+        <div class="cases">
+          <div class="case">
+            <h4>香港金管局<small>1998年8月</small></h4>
+            <div class="big">1,180亿港元<small>十个交易日</small></div>
+            <p>为击退同时做空港元、股票和期货的国际炒家，港府动用外汇基金买入<b>33只恒指成份股</b>，约占当时外汇基金资产的18%。8月28日收市，恒指比入市之初高18%。</p>
+            <p>退出：1999年成立<b>盈富基金</b>，以ETF的形式把股票卖给公众，11月12日挂牌。金管局后来的文章题目是“入市难，退市更难”。</p>
+            <p class="src">出处：<a href="https://www.hkma.gov.hk/gb_chi/news-and-media/insight/2019/09/20190918/" target="_blank" rel="noopener">香港金管局《汇思》，2019年9月18日</a></p>
+          </div>
+          <div class="case">
+            <h4>台湾国安基金<small>2000年设立</small></h4>
+            <div class="big">9次进场<small>可动用5,000亿新台币</small></div>
+            <p>资金一部分以国库持股为担保向银行借，一部分借用邮政储金和退休基金的闲置资金；买的多是台积电、鸿海这类权值股。九次里只有2000年第一次亏损。</p>
+            <p>最近一次：2025年4月关税冲击时进场，护盘279天，2026年1月台股上3万点后宣布退场，投入122.5亿元、出脱221.1亿元，净赚99.32亿元，报酬率约<b>81%</b>。</p>
+            <p class="src">出处：<a href="https://www.businessweekly.com.tw/focus/blog/3018235" target="_blank" rel="noopener">商业周刊</a>、<a href="https://www.setn.com/news/1884772" target="_blank" rel="noopener">三立新闻，2026年8月6日</a></p>
+          </div>
+          <div class="case">
+            <h4>日本银行<small>2010–2024年买入</small></h4>
+            <div class="big">约37万亿日元<small>账面价值</small></div>
+            <p>为摆脱通缩，日本央行从2010年起买入股票ETF，2021年起只买 TOPIX 指数；2024年3月停止新的买入。2025年3月末，这些ETF按市值约70万亿日元。</p>
+            <p>退出：2025年9月决定开始卖出，按账面价值每年约3,300亿日元，大约只占市场成交的0.05%。照这个速度，<b>卖完要一百年以上</b>。</p>
+            <p class="src">出处：<a href="https://www.dir.co.jp/report/research/capital-mkt/securities/20250922_025321.html" target="_blank" rel="noopener">大和总研，2025年9月22日</a>、<a href="https://hao.cnyes.com/post/195621" target="_blank" rel="noopener">日经新闻中文版</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="fig">
+        <h3>放在一起看</h3>
+        <div style="overflow-x:auto"><table class="dt" id="tCases">
+          <thead><tr><th class="l">　</th><th class="l">A股国家队</th><th class="l">香港1998</th><th class="l">台湾国安基金</th><th class="l">日本央行</th></tr></thead>
+          <tbody>
+            <tr><td>钱从哪里来</td><td class="l wrap">央行再贷款、券商出资、自有资金</td><td class="l wrap">外汇基金</td><td class="l wrap">银行借款、借用退休基金闲置资金</td><td class="l wrap">发行货币</td></tr>
+            <tr><td>买什么</td><td class="l wrap">先是大行股票，后来是宽基ETF</td><td class="l wrap">33只恒指成份股</td><td class="l wrap">权值股</td><td class="l wrap">股票ETF，后来几乎全是TOPIX</td></tr>
+            <tr><td>多久</td><td class="l wrap">多次进出，2023年起常态化</td><td class="l wrap">十个交易日</td><td class="l wrap">每次几个月到一年</td><td class="l wrap">十四年</td></tr>
+            <tr><td>怎么退</td><td class="l wrap">市场过热时减持ETF（2015年、2026年）</td><td class="l wrap">盈富基金卖给公众</td><td class="l wrap">在高点分批卖出</td><td class="l wrap">每年卖一点，一百多年</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="dudong">
+    <div class="txt">
+      <div class="step">六 · 普通人怎么看国家队</div>
+      <h2>读懂</h2>
+      <p class="claim">看国家队，不是为了抄它的作业，而是为了看清水位、底线，和它松手的时机。</p>
+      <p>国家队改变的是涨跌的<b>形状</b>：急跌被截短，过热被压一压，波动变小了。它改变不了的是<b>方向</b>：公司赚不赚钱、价格贵不贵，最后还是要回到年报和水位上。</p>
+      <p class="note">左边的五条误读，后面的数字都由页面实时计算；右边是能自己查到的信号，大部分免费。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>五条常见的误读</h3>
+        <ol class="myth" id="myths"></ol>
+      </div>
+      <div class="fig">
+        <h3>自己能看到的信号</h3>
+        <div class="signals">
+          <div class="sig"><h5>宽基ETF的成交和份额</h5><p>沪深300、上证50、中证1000等宽基ETF盘中突然放量、份额一天增减上百亿份，往往是大资金在进出。</p><div class="where">交易所每日公布ETF份额；行情软件里看成交额</div></div>
+          <div class="sig"><h5>基金和公司的持有人名单</h5><p>ETF的季报只列持有20%以上的持有人，半年报和年报列前十名；上市公司季报列前十大流通股东。汇金、汇金资管、证金、社保基金的名字都会出现在这里。</p><div class="where">基金定期报告、上市公司定期报告</div></div>
+          <div class="sig"><h5>央行的资产负债表</h5><p>“对其他金融性公司债权”一项主要是金融稳定相关的再贷款。2025年4月它一个月增加约3,700亿元，2026年上半年又降了下来。</p><div class="where">中国人民银行 · 调查统计 · 货币当局资产负债表（每月）</div></div>
+          <div class="sig"><h5>公告和表态</h5><p>汇金的增持公告、央行和证监会的答记者问。措辞从“已增持”到“将继续增持、加大力度”，力度不同。</p><div class="where">中央汇金、中国人民银行、中国证监会网站</div></div>
+          <div class="sig"><h5>逆周期的“阀门”</h5><p>融资保证金比例、IPO节奏、两项货币政策工具的额度。2026年1月融资保证金比例从80%提回100%，就是一次降温。</p><div class="where">交易所通知、证监会发布会</div></div>
+          <div class="sig"><h5>海平面</h5><p>国家队托底多在水位60%上下，2026年减持时在90%以上。水位本身比国家队的一举一动更值得看。</p><div class="where"><a href="guanchao.html#shuiwei">观潮 · 水位</a></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section id="next" aria-label="下一页">
+  <a href="guanchao.html#shuiwei"><div><div class="k">接着看</div><b>观潮 · 水位</b></div>
+  <p>国家队托住的是水位的最低处，压住的是最高处，但水位本身怎么涨落、从不同的水位出发后来怎样，要回到“观潮”的第一章。再往后，“持有一月”可以拿真实的历史练一练：抽到2015年7月或2024年2月的时候，你会怎么做？ <span>去看看 →</span></p></a>
+</section>
+
+<nav class="pager" aria-label="其他页面">
+  <a href="index.html"><div class="k">地图</div><b>A股疆域图</b><span>二十六年的行业版图</span></a>
+  <a href="guanchao.html"><div class="k">规律</div><b>观潮</b><span>从地图里读出的六条规律</span></a>
+  <a href="faxian.html"><div class="k">把注意力放在哪里</div><b>发现好公司</b><span>学科、产业、公司、价格筛四遍</span></a>
+  <a href="zhencha.html"><div class="k">先排除谁</div><b>财报侦探</b><span>财务指标与财报里的线索</span></a>
+  <a href="chiyou.html"><div class="k">练眼力</div><b>持有一月</b><span>用真实历史玩一局</span></a>
+  <a href="kanshu.html"><div class="k">查数字</div><b>看数</b><span>每只股票的29项指标与分位</span></a>
+</nav>
+
+<footer>
+  <h2>口径与边界</h2>
+  <ul>
+    <li>市场数据与地图相同：沪深A股2000年1月至 <span id="fLast"></span> 每月末的总市值，含已退市公司，不含北交所。总股本含H股等境外股份并按A股价格折算，所以“全图合计”比交易所口径高一成左右，海平面也相应偏高。</li>
+    <li>“老公司的市值”（地价指数）每个月只比较前后都在图上的公司，再逐月连乘。它不含分红，却包含增发和资产注入带来的市值，适合看方向，不宜当作收益率。出手的效果按月末数据计，一个月里先跌后涨的部分看不到。</li>
+    <li>出手的月份按公告或公开报道的日期归到当月；2026年4月一行代表4–5月的减持，日期以基金一季报披露和券商研究的判断为准。卖出的规模没有逐笔公布，本页只引用事后报告和公开报道里的数字。</li>
+    <li>“汇金控股的上市金融机构”按今天的名单往回算：四大行、光大银行、新华保险、中金公司、中国银河、申万宏源、光大证券、信达证券、东兴证券；中信建投汇金是第二大股东，未计入。汇金对各家的控股时间和比例不同，这里只看市值份额，不是汇金实际持有的市值。</li>
+    <li>大公司和小公司的分组只看市值，不等于沪深300、中证1000等指数的成份股。急跌时大公司跌得少有多种原因，图上只说明两者同时发生。</li>
+    <li>“国家队”的口径各家不同：Wind 的统计包括社保基金、中央汇金、汇金资管、中国证金及其资管与定制基金、外汇局旗下投资平台等；它的“持仓市值”按上市公司前十大流通股东计算，不含ETF。</li>
+    <li>本页的文字说明和对各次出手的概括由 AI（Claude）编写，会有错漏，欢迎在 Issues 中指出。</li>
+  </ul>
+  <h2>资料来源</h2>
+  <ul class="src" id="srcList"></ul>
+  <p>本页不构成投资建议。 <a href="index.html">回到地图</a> · <a href="guanchao.html">观潮</a> · <a href="faxian.html">发现好公司</a> · <a href="zhencha.html">财报侦探</a> · <a href="ganggu.html">港股通</a> · <a href="chiyou.html">持有一月</a> · <a href="sanyue.html">持有三月</a> · <a href="yinian.html">持有一年</a> · <a href="kanshu.html">看数</a> · <a href="https://github.com/wanglu2016/agu-jiangyu" target="_blank" rel="noopener">源代码、数据来源与离线版</a></p>
+</footer>
+<div id="tt" hidden></div>
+
+<script src="assets/lib/d3.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/extra.js"></script>
+<script src="assets/guojiadui.js"></script>
+</body>
+</html>

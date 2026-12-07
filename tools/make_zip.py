@@ -1,5 +1,5 @@
 """打包离线版 → ../download/agu-jiangyu-site.zip
-包内是能双击打开的地图、“观潮”“发现好公司”“财报侦探”“港股通”“持有一月”“持有三月”“持有一年”和“看数”九页；讲解视频太大不放进包，页面里的视频链接改指向在线地址。
+包内是能双击打开的地图、“观潮”“发现好公司”“财报侦探”“港股通”“国家队”“持有一月”“持有三月”“持有一年”和“看数”十页；讲解视频太大不放进包，页面里的视频链接改指向在线地址。
 """
 import os, re, zipfile
 H = os.path.dirname(os.path.abspath(__file__))
@@ -9,7 +9,7 @@ ONLINE = 'https://wanglu2016.github.io/agu-jiangyu/'
 NOTE = """A股疆域图 · 离线版
 
 双击 index.html 打开地图；guanchao.html 是“观潮”，faxian.html 是“发现好公司”，
-zhencha.html 是“财报侦探”，ganggu.html 是“港股通”，
+zhencha.html 是“财报侦探”，ganggu.html 是“港股通”，guojiadui.html 是“国家队”，
 chiyou.html、sanyue.html、yinian.html 是“持有一月”“持有三月”“持有一年”三个小游戏，
 kanshu.html 是“看数”。
 不需要安装任何软件；除了小游戏的排行榜，都不需要联网。
@@ -30,6 +30,9 @@ kanshu.html 是“看数”。
 
 港股通：港股通能买什么、A股和H股的价差、股息扣税后还剩多少、港股的暗礁，
 以及给两地上市的公司做体检。港股数字是2026年11月13日的快照。
+
+国家队：2008年以来国家队的16次出手（托底与减持降温）放回水位里看，
+它在什么水位出手、托住了谁、什么时候松手；每次出手都附了出处。
 
 持有一月：用真实历史练眼力的小游戏。系统从2013–2026年随机抽出一天和几只股票，
 隐去名字和日期；每只最多翻开五项指标，决定加仓、减仓还是不动，一个月后揭晓，
@@ -56,6 +59,7 @@ with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
     z.writestr(TOP + 'faxian.html', page('faxian.html'))
     z.writestr(TOP + 'zhencha.html', page('zhencha.html'))
     z.writestr(TOP + 'ganggu.html', page('ganggu.html'))
+    z.writestr(TOP + 'guojiadui.html', page('guojiadui.html'))
     z.writestr(TOP + 'chiyou.html', page('chiyou.html'))
     z.writestr(TOP + 'sanyue.html', page('sanyue.html'))
     z.writestr(TOP + 'yinian.html', page('yinian.html'))

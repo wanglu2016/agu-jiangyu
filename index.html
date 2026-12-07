@@ -248,6 +248,7 @@ h2.sec { font-family: var(--serif); font-weight: 900; font-size: 21px; margin: 0
       <a class="out" id="toFind" href="faxian.html" title="发现好公司：从学科、产业、公司、价格筛四遍">好公司</a>
       <a class="out" id="toDetect" href="zhencha.html" title="财报侦探：财务指标与财报里的线索">侦探</a>
       <a class="out" id="toHK" href="ganggu.html" title="港股通：从港股通里挑公司">港股</a>
+      <a class="out" id="toNT" href="guojiadui.html" title="国家队：它在什么水位出手、何时松手">国家队</a>
       <a class="out" id="toGame" href="chiyou.html" title="持有一月、三月、一年：用真实历史练眼力的小游戏">一月</a>
       <a class="out" href="us/" title="美股疆域图 · U.S. Equity Atlas">美股</a>
     </div>
@@ -373,6 +374,14 @@ const EVENTS = [
   ['2024-04', '新“国九条”'], ['2024-09', '9·24一揽子政策'], ['2025-02', '海通证券并入国泰君安'], ['2025-12', '摩尔线程、沐曦上市'],
   ['2026-07', '长鑫科技上市'],
 ].map(([m, t]) => ({ m, t, i: MONTHS.indexOf(m) })).filter(e => e.i >= 0);
+const GJD = [ // 国家队历次出手（详见 guojiadui.html）
+  ['2008-09', 'buy', '汇金首次增持工、中、建三行'], ['2009-10', 'buy', '汇金第二次增持三大行'], ['2011-10', 'buy', '汇金增持四大行'],
+  ['2012-10', 'buy', '汇金再次增持四大行'], ['2013-06', 'buy', '“钱荒”里汇金增持银行股并买入ETF'], ['2015-05', 'sell', '汇金卖出大行股票和部分ETF'],
+  ['2015-07', 'buy', '股灾救市：证金拿着央行的流动性入场'], ['2018-10', 'buy', '股权质押纾困'], ['2023-10', 'buy', '汇金再增持四大行，并开始买ETF'],
+  ['2024-02', 'buy', '汇金扩大ETF增持'], ['2024-09', 'buy', '央行创设两项支持股市的工具'], ['2025-04', 'buy', '汇金明确类“平准基金”作用，央行承诺再贷款'],
+  ['2026-01', 'sell', '融资保证金提回100%，汇金大幅减持宽基ETF'], ['2026-04', 'sell', '汇金在主要ETF的持有比例降到20%以下'],
+  ['2026-07', 'buy', '科技股急跌，国新、诚通增持，股票ETF净流入创纪录'], ['2026-10', 'buy', '再度急跌，国家队入市护盘'],
+].map(([m, k, t]) => ({ m, k, t, i: MONTHS.indexOf(m) })).filter(e => e.i >= 0);
 
 // ---------------------------------------------------------------- 格式
 const fmtYi = v => v >= 10000 ? (v / 10000).toFixed(v >= 100000 ? 1 : 2) + '万亿' : (v >= 100 ? Math.round(v).toLocaleString('zh-CN') : v >= 10 ? v.toFixed(1) : v.toFixed(2)) + '亿';
@@ -829,6 +838,7 @@ function topFate(t, top) {
 function renderNow(t) {
   const e = eraAt(t);
   const ev = EVENTS.filter(x => Math.abs(x.i - t) <= 2);
+  const gj = GJD.filter(x => Math.abs(x.i - t) <= 2);
   const top = ranking(t).arr.slice(0, 10);
   const pro = MONTHS[t] <= '2000-12' ? `<div class="card"><div class="label">${PROLOGUE.r}</div><h2 class="sec" style="font-size:17px">${PROLOGUE.t}</h2><p class="prose">${PROLOGUE.x}</p></div>` : '';
   pages.now.innerHTML = `
@@ -836,10 +846,11 @@ function renderNow(t) {
     <h2 class="sec">${e.t}</h2>
     <p class="prose">${e.x}</p>
     ${ev.length ? `<div class="card"><div class="label">前后两个月</div>${ev.map(x => `<div class="event"><span class="m num">${ymShort(x.i)}</span><span>${x.t}</span></div>`).join('')}</div>` : ''}
+    ${gj.length ? `<div class="card"><div class="label">国家队</div>${gj.map(x => `<div class="event"><span class="m num">${ymShort(x.i)}</span><span>${x.k === 'buy' ? '托底' : '降温'}：${x.t}</span></div>`).join('')}<a class="linkbtn" style="display:inline-block;margin-top:6px" href="guojiadui.html#ev=${gj.reduce((p, x) => Math.abs(x.i - t) < Math.abs(p.i - t) ? x : p).m}">在“国家队”里看这次出手前后</a></div>` : ''}
     ${seaCard(t)}
     <div class="card"><div class="label">${ym(t)} · 全图市值前十</div><div class="rows">${top.map(([o], i) => coRow(o, t, i + 1)).join('')}</div>${topFate(t, top)}</div>
     ${pro}
-    <div class="card"><div class="label">读图</div><a class="linkbtn" href="guanchao.html">观潮：从这张图里读出的六条规律</a><br><a class="linkbtn" style="display:inline-block;margin-top:8px" href="faxian.html">发现好公司：从学科、产业、公司、价格筛四遍</a><br><a class="linkbtn" style="display:inline-block;margin-top:8px" href="zhencha.html">财报侦探：财务指标与财报里的线索</a><br><a class="linkbtn" style="display:inline-block;margin-top:8px" href="ganggu.html">港股通：从港股通里挑公司</a><br><a class="linkbtn" style="display:inline-block;margin-top:8px" href="chiyou.html">持有一月：用真实历史练眼力的小游戏</a><br><a class="linkbtn" style="display:inline-block;margin-top:8px" href="kanshu.html">看数：每只股票的29项指标与分位</a><br><a class="linkbtn" style="display:inline-block;margin-top:8px" href="video.html">观看视频：怎么用、能看什么（4分38秒）</a></div>
+    <div class="card"><div class="label">读图</div><a class="linkbtn" href="guanchao.html">观潮：从这张图里读出的六条规律</a><br><a class="linkbtn" style="display:inline-block;margin-top:8px" href="faxian.html">发现好公司：从学科、产业、公司、价格筛四遍</a><br><a class="linkbtn" style="display:inline-block;margin-top:8px" href="zhencha.html">财报侦探：财务指标与财报里的线索</a><br><a class="linkbtn" style="display:inline-block;margin-top:8px" href="ganggu.html">港股通：从港股通里挑公司</a><br><a class="linkbtn" style="display:inline-block;margin-top:8px" href="guojiadui.html">国家队：它在什么水位出手、何时松手</a><br><a class="linkbtn" style="display:inline-block;margin-top:8px" href="chiyou.html">持有一月：用真实历史练眼力的小游戏</a><br><a class="linkbtn" style="display:inline-block;margin-top:8px" href="kanshu.html">看数：每只股票的29项指标与分位</a><br><a class="linkbtn" style="display:inline-block;margin-top:8px" href="video.html">观看视频：怎么用、能看什么（4分38秒）</a></div>
     <div class="card"><div class="label">年表</div>${ERAS.map(x => `<button class="linkbtn" style="display:block;margin:6px 0;text-align:left" data-goto="${x.a}">${x.a.slice(0, 4)}–${x.b.slice(0, 4)} ${x.t}</button>`).join('')}</div>`;
   bindRows(pages.now);
   pages.now.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => { stop(); setTime(MONTHS.indexOf(b.dataset.goto), true); });
@@ -1076,7 +1087,7 @@ pages.notes.innerHTML = `
 <li>“退市”包括被吸收合并（如中国北车、海通证券），${CO.filter(o => o.b < LAST).length} 家。</li>
 <li>本图适合看行业版图的大势，不宜当作个股数据来源，也不构成投资建议。时代解说由 AI（Claude）编写，可能有错漏。</li>
 </ul>
-<p class="foot">最后一帧：2026年10月30日收盘。<br><a href="guanchao.html">观潮：从这张图里读出的六条规律</a> · <a href="faxian.html">发现好公司</a> · <a href="zhencha.html">财报侦探</a> · <a href="ganggu.html">港股通</a> · <a href="chiyou.html">持有一月</a> · <a href="sanyue.html">持有三月</a> · <a href="yinian.html">持有一年</a> · <a href="kanshu.html">看数</a> · <a href="video.html">观看使用讲解视频（4分38秒）</a> · <a href="https://github.com/wanglu2016/agu-jiangyu" target="_blank" rel="noopener">源代码与离线版</a></p>`;
+<p class="foot">最后一帧：2026年10月30日收盘。<br><a href="guanchao.html">观潮：从这张图里读出的六条规律</a> · <a href="faxian.html">发现好公司</a> · <a href="zhencha.html">财报侦探</a> · <a href="ganggu.html">港股通</a> · <a href="guojiadui.html">国家队</a> · <a href="chiyou.html">持有一月</a> · <a href="sanyue.html">持有三月</a> · <a href="yinian.html">持有一年</a> · <a href="kanshu.html">看数</a> · <a href="video.html">观看使用讲解视频（4分38秒）</a> · <a href="https://github.com/wanglu2016/agu-jiangyu" target="_blank" rel="noopener">源代码与离线版</a></p>`;
 
 // ---------------------------------------------------------------- 启动
 refreshColors();
