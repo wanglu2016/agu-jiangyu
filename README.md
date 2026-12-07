@@ -10,6 +10,7 @@
 **在线体验 · 财报侦探（财务指标与财报里的线索）：** https://wanglu2016.github.io/agu-jiangyu/zhencha.html
 **在线体验 · 港股通（从港股通里挑公司）：** https://wanglu2016.github.io/agu-jiangyu/ganggu.html
 **在线体验 · 国家队（从国家队读懂A股的涨跌）：** https://wanglu2016.github.io/agu-jiangyu/guojiadui.html
+**在线体验 · 难易（要、不要、太难）：** https://wanglu2016.github.io/agu-jiangyu/nanyi.html
 **在线体验 · 持有一月（用真实历史练眼力的小游戏）：** https://wanglu2016.github.io/agu-jiangyu/chiyou.html
 **在线体验 · 持有三月：** https://wanglu2016.github.io/agu-jiangyu/sanyue.html
 **在线体验 · 持有一年：** https://wanglu2016.github.io/agu-jiangyu/yinian.html
@@ -27,6 +28,8 @@
 ![港股通截图](assets/preview-ganggu.jpg)
 
 ![国家队截图](assets/preview-guojiadui.jpg)
+
+![难易截图](assets/preview-nanyi.jpg)
 
 ![持有一月截图](assets/preview-chiyou.jpg)
 
@@ -129,9 +132,26 @@
 
 “国家队”不是正式名称，本页沿用 Wind 等数据商和媒体的通行用法。卖出的规模没有逐笔公布，只引用事后的基金报告、央行统计和公开报道；对各次出手的概括由 AI（Claude）编写，**不构成投资建议**。
 
+## 难易：要、不要、太难
+
+[难易](https://wanglu2016.github.io/agu-jiangyu/nanyi.html)是第七个页面。芒格说过，他们桌上有三个筐：要、不要、太难，大部分公司都进了第三个筐。这一页把A股的800家（沪深300，加上其后按市值排的500家，近似中证500）和港股通里的249家公司，每家（两地上市的算两家）放进六个格子：景气和股价，各看半年后、一年后、五年后；每格只写正面、负面、太难之一，可以按六个格子任意组合筛选，点一家公司看每格的理由。
+
+每格背后是一个简单的统计模型，拿A股2013年以来每个时点的“前800家”回测。只有被判正面（或负面）的那一组，在留出检验和滚动检验里都至少三次对两次、并且比全体平均高出十个百分点，这一格才写正面或负面，否则一律写太难。“景气”指归母净利润比上一年高还是低；“股价”指复权涨幅相对候选池的中位数跑赢还是跑输。下面的数字按2026年10月末的数据计算。
+
+| 格子 | 规则与历史成绩 | 现在：正面 / 负面 / 太难 |
+|---|---|---|
+| 景气·半年后（2026年报 vs 2025年报） | 胜算≥76%写正面，被这样判的过去83.6%说对；≤33%写负面，75.1%说对 | 392 / 40 / 617 |
+| 景气·一年后（2027年 vs 2026年） | 胜算≥71%写正面，74.1%说对；负面看不准，不写 | 288 / 0 / 761 |
+| 景气·五年后（2031年 vs 2026年） | 胜算≥68%写正面，76.4%说对；负面看不准，不写 | 332 / 0 / 717 |
+| 股价·半年后 | 最看好的5%，后来只有55.9%跑赢，和抛硬币差不多：一律太难 | 0 / 0 / 1049 |
+| 股价·一年后 | 最看好的5%，后来只有54.4%跑赢：一律太难 | 0 / 0 / 1049 |
+| 股价·五年后 | 胜算≥67%写正面，74.2%说对；≤22%写负面，80.1%说对 | 294 / 37 / 718 |
+
+合起来：6,294个格子里78%写着“太难”，322家六格全是太难；没有一家能六格全是正面，最多只能写4个正面（56家）。港股通的600多家里，其余约400家较小的公司项目里没有数据，这一版没有收录；只在港股上市的大公司缺历年财报，六格都写太难。判断由程序按统一规则算出，文字由 AI（Claude）编写，**不构成投资建议**。
+
 ## 持有一月 · 持有三月 · 持有一年：用真实历史练眼力
 
-[持有一月](https://wanglu2016.github.io/agu-jiangyu/chiyou.html)是第七个页面，一个小游戏。前五页是课本，这一页是练习册：看到行情软件上的一个数字，能不能想到它在什么情况下会骗人，下一眼该看哪一行。
+[持有一月](https://wanglu2016.github.io/agu-jiangyu/chiyou.html)是第八个页面，一个小游戏。前五页是课本，这一页是练习册：看到行情软件上的一个数字，能不能想到它在什么情况下会骗人，下一眼该看哪一行。
 
 | 步骤 | 做什么 |
 |---|---|
@@ -190,7 +210,7 @@ GitHub Pages 只能放静态网页，记录所有玩家的对局需要一个数�
 
 ## 下载
 
-- **离线版网页（约80 MB，其中看数的数据约70 MB）：** [agu-jiangyu-site.zip](https://github.com/wanglu2016/agu-jiangyu/raw/main/download/agu-jiangyu-site.zip)。解压后双击 `index.html`（地图）、`guanchao.html`（观潮）、`faxian.html`（发现好公司）、`zhencha.html`（财报侦探）、`ganggu.html`（港股通）、`guojiadui.html`（国家队）、`chiyou.html`（持有一月）、`sanyue.html`（持有三月）、`yinian.html`（持有一年）或 `kanshu.html`（看数）即可使用，不需要安装任何软件；三个小游戏的排行榜需要联网。
+- **离线版网页（约80 MB，其中看数的数据约70 MB）：** [agu-jiangyu-site.zip](https://github.com/wanglu2016/agu-jiangyu/raw/main/download/agu-jiangyu-site.zip)。解压后双击 `index.html`（地图）、`guanchao.html`（观潮）、`faxian.html`（发现好公司）、`zhencha.html`（财报侦探）、`ganggu.html`（港股通）、`guojiadui.html`（国家队）、`nanyi.html`（难易）、`chiyou.html`（持有一月）、`sanyue.html`（持有三月）、`yinian.html`（持有一年）或 `kanshu.html`（看数）即可使用，不需要安装任何软件；三个小游戏的排行榜需要联网。
 - **讲解视频（46 MB）：** [agu-jiangyu-guide.mp4](https://github.com/wanglu2016/agu-jiangyu/raw/main/video/agu-jiangyu-guide.mp4)，也可以在[视频页](https://wanglu2016.github.io/agu-jiangyu/video.html)点“下载视频”。
 - **全部源代码：** 页面右上角绿色的 **Code → Download ZIP**。
 
@@ -213,6 +233,7 @@ GitHub Pages 只能放静态网页，记录所有玩家的对局需要一个数�
 - **看数：** 每个月最后一个交易日（2013年5月–2026年10月）图上的全部公司；分位以当天“上市满一年、当天有交易”的公司为参照，不在参照里的（上市不满一年、当天停牌）也给出它在参照公司里的位置。上市时间、财报疑点、行业近12个月、近十年利润（按最近一年利润）的分位是看数新加的。平均得分只算有分位的指标，缺数据的按 50 计。异常换手 = 月末“近 20 个交易日日均成交额 ÷ 总市值” ÷ 最近 12 个月末（含本月）同一个数的平均，至少 9 个月有数，所以 2014年1月起才有（学术上常用“近 20 日 ÷ 近 250 日”，12 个月末的 20 日均值大约覆盖 240 个交易日）。同行业分位用指标的数值在同一个国当天的合格公司里排，同行有数的合格公司不足 5 家（比如有些月份的保险）就不算；海平面、行业近12个月、市盈率在自己五年里的位置不分行业。这两样都由 `tools/make_kanshu_ext.py` 从看数的数据算出，游戏里没有，也不影响游戏的题库和排行榜。
 - **港股快照：** 2026年11月13日收盘，取自经济通网站的AH股表现、热炒概念股、港股通等页面（延迟报价），港元兑人民币按0.8502计算；脚本会用页面给出的溢价校验每一对的股价。A+H公司的年报用A股数据，A股市值是2026年10月末的，和快照差两周左右。港股大公司的类型、所属的国、是否在港股通等是人工标注的，“以名单为准”表示没有核实。
 - **国家队：** 出手的月份按公告或公开报道的日期归到当月，2026年4月一行代表4–5月的减持；“此前一年最大回撤”“此后一年”等用“老公司的市值”（地价指数）按月末计算，一个月里先跌后涨的部分看不到。“汇金控股的上市金融机构”按今天的名单往回算，只看市值份额，不是汇金实际持有的市值。大公司、小公司按上月末市值分组，不等于指数成份股；急跌时大公司跌得少有多种原因。卖出的规模没有逐笔公布，本页只引用事后报告和公开报道里的数字。
+- **难易：** 候选池里的沪深300来自 GitHub 上 yfiua/index-constituents 每月自动抓取的公开名单（2026年12月2日，去掉已退市的信达证券），其余按近12个月平均总市值补足800家，和官方中证500会有出入。模型只用年报（最新是2025年报）和到2026年10月末的行情，季报没有收录。“太难”只是说用这些数在历史上没法三次对两次，不是说公司不好；五年后的两格只有2014–2021年出发的样本，基本是同一段行情。A+H 公司的H股，景气照抄A股；股价·五年后按H股的估值套用A股的模型，港股没有历史可检验。
 - **没有收录：** 1990–1999年（只有文字序章）、北京证券交易所、B股、2026年9月18日之后上市的6家新股。
 - 单家公司个别月份的数值可能有误。本项目适合看行业大势，不宜当作个股数据来源，**不构成投资建议**。时代解说由 AI（Claude）编写，可能有错漏，欢迎在 Issues 中指出。
 
@@ -232,6 +253,7 @@ GitHub Pages 只能放静态网页，记录所有玩家的对局需要一个数�
 | 南向资金、AH溢价指数、A+H公司数、港股通规则与税率 | Wind、恒生指数公司的数字经财联社、证券时报、21世纪经济报道等公开报道；沪深交易所、中国证监会公告 | 公开信息 |
 | 国家队的历次出手、持仓与资金来源 | 中央汇金、中国人民银行、中国证监会公告与答记者问；中国人民银行货币当局资产负债表；基金定期报告；财联社、证券时报、第一财经、每日经济新闻、《财经》、彭博等公开报道（逐条列在页面上） | 公开信息 |
 | 香港、台湾、日本的政府入市 | 香港金管局《汇思》；台湾商业周刊、三立新闻；大和总研、日经新闻 | 公开信息 |
+| 沪深300成分（难易页的候选池） | [yfiua/index-constituents](https://github.com/yfiua/index-constituents)：每月自动抓取的公开名单，存为 `tools/nanyi/csi300_20261202.csv` | MIT |
 | 财务造假案例 | 中国证监会行政处罚决定、法院判决、公司公告及公开报道 | 公开信息 |
 | 绘图库 | [d3](https://github.com/d3/d3)、[d3-weighted-voronoi](https://github.com/Kcnarf/d3-weighted-voronoi)、[d3-voronoi-map](https://github.com/Kcnarf/d3-voronoi-map) | ISC、BSD-3-Clause（见 `assets/lib/`） |
 | 字体 | Noto Serif SC / Noto Sans SC，按本项目用字裁剪 | SIL OFL 1.1（见 `assets/fonts/OFL.txt`） |
@@ -247,6 +269,7 @@ faxian.html         “发现好公司”页面：学科、产业、公司、价
 zhencha.html        “财报侦探”页面：财务指标与财报里的线索（脚本在 assets/zhencha.js）
 ganggu.html         “港股通”页面：从港股通里挑公司（脚本在 assets/ganggu.js，港股快照在 assets/hk.js）
 guojiadui.html      “国家队”页面：从国家队读懂A股的涨跌（脚本在 assets/guojiadui.js，历次出手的事实和出处也写在里面）
+nanyi.html          “难易”页面：要、不要、太难（脚本在 assets/nanyi-page.js，数据 assets/nanyi.js 由 tools/make_nanyi.py 生成）
 chiyou.html         “持有一月”小游戏（脚本在 assets/chiyou.js，题库在 assets/chiyou-data.js，排行榜服务器地址在 assets/chiyou-config.js）
 sanyue.html         “持有三月”小游戏（和持有一月共用脚本与题库，另加 assets/chiyou-ext.js）
 yinian.html         “持有一年”小游戏（同上）
@@ -258,4 +281,4 @@ video/              讲解视频
 tools/              数据处理脚本，见 tools/README.md
 ```
 
-本地运行：直接双击 `index.html`、`guanchao.html`、`faxian.html`、`zhencha.html`、`ganggu.html`、`guojiadui.html`、`chiyou.html`、`sanyue.html`、`yinian.html` 或 `kanshu.html`；或在项目目录运行 `python3 -m http.server`，再打开 http://localhost:8000 。
+本地运行：直接双击 `index.html`、`guanchao.html`、`faxian.html`、`zhencha.html`、`ganggu.html`、`guojiadui.html`、`nanyi.html`、`chiyou.html`、`sanyue.html`、`yinian.html` 或 `kanshu.html`；或在项目目录运行 `python3 -m http.server`，再打开 http://localhost:8000 。
