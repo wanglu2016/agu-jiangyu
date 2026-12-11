@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>烟蒂股 · A股疆域图</title>
+<meta name="description" content="在A股和港股捡烟蒂：破净公司从哪里来，捡一筐的历史成绩，哪些烟蒂会烧手，什么能让它重新冒烟，H股为什么更便宜；附回报拆解、等待时间计算器、用真实历史练眼力的小测验和带历史同类成绩的筛选器。数据由页面实时计算。">
+<meta property="og:title" content="烟蒂股 · 在A股和港股捡烟蒂">
+<meta property="og:description" content="同样是破净，结局天差地别；把它们分开的，是此后的生意。捡一支是抛硬币，捡一筐才是生意。">
+<meta property="og:image" content="assets/preview-yandi.jpg">
+<meta name="theme-color" content="#e8e2d6">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+/* 港股通：一册“过海记”。同一套矿物颜料；青金是对岸，金是价差。 */
+/* 烟蒂股：一册“灰烬”。纸是烟灰，火是余烬；青绿是回到净资产，赭红是还在烧。 */
+:root {
+  --sea: #e8e2d6; --water: #d6cdbd; --water-2: #c9bfad; --water-line: rgba(70, 56, 40, 0.22);
+  --panel: #f7f4ed; --panel-2: #eee9df; --line: rgba(52, 44, 36, 0.13); --line-2: rgba(52, 44, 36, 0.28);
+  --fg: #231f1a; --fg-2: #544c42; --fg-3: #7f776b;
+  --gold: #94681a; --cinnabar: #b5452a; --malachite: #2f7a63; --ember: #c2552c;
+  --c1: #c2552c; --c2: #8a8275; --c3: #2f63a8; --c4: #a8791f; --mute: #b0a899;
+  --band: rgba(194, 85, 44, 0.12);
+  --pos: 47, 122, 99; --neg: 181, 69, 42;
+  --tip: rgba(35, 31, 26, 0.95); --tip-fg: #f4efe4;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+  --sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sea: #17130f; --water: #2a231c; --water-2: #332a21; --water-line: rgba(230, 210, 180, 0.18);
+    --panel: #1c1814; --panel-2: #26201a; --line: rgba(235, 222, 200, 0.11); --line-2: rgba(235, 222, 200, 0.26);
+    --fg: #efe7d8; --fg-2: #c0b6a5; --fg-3: #918777;
+    --gold: #d8b66c; --cinnabar: #e8704f; --malachite: #79b9a0; --ember: #ec7f50;
+    --c1: #ec7f50; --c2: #9a9182; --c3: #6a9ee0; --c4: #d0a24a; --mute: #625a4f;
+    --band: rgba(236, 127, 80, 0.14);
+    --pos: 121, 185, 160; --neg: 232, 112, 79;
+    --tip: rgba(239, 231, 216, 0.97); --tip-fg: #1c1814; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --sea: #17130f; --water: #2a231c; --water-2: #332a21; --water-line: rgba(230, 210, 180, 0.18);
+  --panel: #1c1814; --panel-2: #26201a; --line: rgba(235, 222, 200, 0.11); --line-2: rgba(235, 222, 200, 0.26);
+  --fg: #efe7d8; --fg-2: #c0b6a5; --fg-3: #918777;
+  --gold: #d8b66c; --cinnabar: #e8704f; --malachite: #79b9a0; --ember: #ec7f50;
+  --c1: #ec7f50; --c2: #9a9182; --c3: #6a9ee0; --c4: #d0a24a; --mute: #625a4f;
+  --band: rgba(236, 127, 80, 0.14);
+  --pos: 121, 185, 160; --neg: 232, 112, 79;
+  --tip: rgba(239, 231, 216, 0.97); --tip-fg: #1c1814; color-scheme: dark;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { background: var(--panel); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.85; -webkit-font-smoothing: antialiased; }
+a { color: var(--malachite); text-underline-offset: 3px; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* 顶栏 */
+#bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 max(18px, env(safe-area-inset-right, 0px)) 0 max(18px, env(safe-area-inset-left, 0px)); background: var(--panel); border-bottom: 1px solid var(--line); }
+#bar .home { font-family: var(--serif); font-weight: 600; letter-spacing: .18em; font-size: 14px; color: var(--fg-2); text-decoration: none; white-space: nowrap; }
+#bar .home b { color: var(--fg); font-weight: 900; margin-left: .6em; letter-spacing: .1em; }
+#bar nav { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+#bar nav::-webkit-scrollbar { display: none; }
+#bar nav a { padding: 6px 10px; font-size: 14px; color: var(--fg-2); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+#bar nav a:hover { color: var(--fg); }
+#bar nav a.on { color: var(--fg); border-bottom-color: var(--gold); font-weight: 700; }
+#bar .go { flex: none; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--malachite); color: var(--malachite); text-decoration: none; font-size: 13.5px; white-space: nowrap; }
+#bar .go:hover { background: var(--malachite); color: var(--panel); }
+#bar .go.alt { border-color: transparent; padding: 6px 4px; font-weight: 700; }
+#bar .go.alt:hover { background: transparent; color: var(--malachite); text-decoration: underline; }
+
+/* 页首 */
+#hero { background: var(--sea); border-bottom: 1px solid var(--line-2); }
+#hero .in { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 64px; align-items: end; padding: clamp(32px, 7vh, 72px) max(22px, env(safe-area-inset-right, 0px)) clamp(30px, 6vh, 56px) max(22px, env(safe-area-inset-left, 0px)); }
+#hero h1 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(44px, 6.6vw, 84px); line-height: 1.08; letter-spacing: .08em; }
+#hero .lede { margin: 20px 0 0; max-width: 30em; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.9; color: var(--fg-2); }
+#hero .lede b { color: var(--fg); }
+#hero .how { margin: 16px 0 0; font-size: 13px; line-height: 1.75; color: var(--fg-3); max-width: 36em; }
+.sieve { margin: 0; padding: 0; list-style: none; }
+.sieve li { display: grid; grid-template-columns: 6.6em minmax(0, 1fr); gap: 0 14px; align-items: center; padding: 9px 0; border-top: 1px solid var(--water-line); }
+.sieve li:first-child { border-top: 0; }
+.sieve .n { font-family: var(--serif); font-weight: 900; font-size: clamp(24px, 2.8vw, 34px); line-height: 1.1; text-align: right; white-space: nowrap; }
+.sieve .n small { font-family: var(--sans); font-weight: 400; font-size: 12px; color: var(--fg-3); margin-left: 2px; }
+.sieve .bar { height: 10px; border-radius: 0 4px 4px 0; min-width: 4px; }
+.sieve .k { font-size: 13.5px; line-height: 1.55; color: var(--fg-2); margin-top: 5px; }
+.sieve .k b { color: var(--fg); font-weight: 700; }
+.sieve a { color: inherit; text-decoration: none; display: contents; }
+#sieveNote { margin: 10px 0 0; font-size: 12.5px; color: var(--fg-3); }
+
+/* 章节 */
+main { max-width: 1180px; margin: 0 auto; padding: 0 max(22px, env(safe-area-inset-right, 0px)) 0 max(22px, env(safe-area-inset-left, 0px)); }
+.ch { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 56px; padding: 72px 0 64px; border-bottom: 1px solid var(--line-2); }
+.ch > .txt { position: sticky; top: 76px; align-self: start; }
+.ch .step { font-size: 12.5px; letter-spacing: .16em; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
+.ch h2 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 56px; line-height: 1.05; letter-spacing: .12em; }
+.ch .claim { margin: 14px 0 0; font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.55; text-wrap: balance; }
+.ch .txt p { margin: 14px 0 0; color: var(--fg-2); }
+.ch .txt p b { color: var(--fg); font-weight: 700; }
+.ch .txt .note { font-size: 13px; line-height: 1.75; color: var(--fg-3); }
+.fig { margin: 0 0 48px; }
+.fig:last-child { margin-bottom: 0; }
+.fig h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 17px; line-height: 1.5; }
+.fig .sub { margin: 2px 0 10px; font-size: 13px; color: var(--fg-3); line-height: 1.6; max-width: 52em; }
+.plot { position: relative; }
+.plot svg { display: block; touch-action: pan-y; overflow: visible; }
+.axis text, .tick { font-size: 11.5px; fill: var(--fg-3); font-family: var(--sans); }
+.grid { stroke: var(--line); stroke-width: 1; shape-rendering: crispEdges; }
+.zero { stroke: var(--line-2); stroke-width: 1; shape-rendering: crispEdges; }
+.lab { font-size: 12.5px; fill: var(--fg); font-family: var(--sans); }
+.lab.dim { fill: var(--fg-2); font-size: 12px; }
+.lab.b { font-weight: 700; }
+.hp { paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.quad { font-size: 12px; fill: var(--fg-3); font-family: var(--serif); font-weight: 600; letter-spacing: .1em; }
+
+/* 控件、图例、数字 */
+.ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; font-size: 13.5px; color: var(--fg-2); }
+.seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: 5px 12px; font-size: 13.5px; color: var(--fg-2); }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--panel); }
+.chip { border: 1px solid var(--line-2); background: transparent; border-radius: 999px; padding: 3px 11px; font-size: 13px; color: var(--fg-2); }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--panel); border-color: var(--fg); }
+input[type=range] { accent-color: var(--malachite); width: 150px; height: 28px; }
+select, input[type=search] { border: 1px solid var(--line-2); background: var(--panel); border-radius: 8px; padding: 5px 10px; font-size: 13.5px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; font-size: 12.5px; color: var(--fg-2); }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
+.legend i.box { width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; }
+.legend i.dot { width: 9px; height: 9px; border-radius: 50%; vertical-align: 0; }
+.legend i.ring { width: 8px; height: 8px; border-radius: 50%; vertical-align: 0; background: transparent; border: 1.5px solid var(--fg-2); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; margin: 0 0 18px; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line); }
+.tile { padding: 12px 14px 12px 0; }
+.tile + .tile { padding-left: 14px; border-left: 1px solid var(--line); }
+.tile .v { font-size: 27px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.tile .k { font-size: 12.5px; color: var(--fg-3); line-height: 1.5; margin-top: 2px; }
+table.dt { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.dt th { text-align: right; font-weight: 500; color: var(--fg-3); font-size: 12.5px; padding: 6px 8px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+table.dt td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.dt th:first-child, table.dt td:first-child { text-align: left; padding-left: 0; }
+table.dt th.l, table.dt td.l { text-align: left; }
+table.dt td i.sw { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; }
+table.dt th button { border: 0; background: transparent; padding: 0; font-size: inherit; color: inherit; font-weight: inherit; }
+table.dt th button:hover { color: var(--fg); }
+table.dt th[aria-sort] button { color: var(--fg); font-weight: 700; }
+table.dt th[aria-sort="descending"] button::after { content: " ↓"; }
+table.dt th[aria-sort="ascending"] button::after { content: " ↑"; }
+table.dt tbody tr.pick { cursor: pointer; }
+table.dt tbody tr.pick:hover td { background: var(--panel-2); }
+table.dt tbody tr.sel td { background: var(--band); }
+details.more { margin-top: 10px; font-size: 13px; }
+details.more summary { cursor: pointer; color: var(--malachite); width: fit-content; }
+details.more .scroll { max-height: 420px; overflow: auto; margin-top: 8px; border-top: 1px solid var(--line); }
+.scrollx { overflow-x: auto; }
+.say { margin: 12px 0 0; font-size: 14px; color: var(--fg-2); max-width: 46em; }
+.say b { color: var(--fg); }
+.pill { display: inline-block; font-size: 11.5px; font-weight: 400; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--fg-2); white-space: nowrap; }
+.pill.warn { border-color: var(--cinnabar); color: var(--cinnabar); }
+.pill.dash { border-style: dashed; }
+
+/* 筛选 */
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 26px; margin: 0 0 12px; }
+.filters label { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--fg-2); }
+.filters label span.k { flex: none; min-width: 7.6em; }
+.filters label b { min-width: 3em; text-align: right; color: var(--fg); }
+.filters input[type=range] { flex: 1; min-width: 80px; width: auto; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 14px; }
+#resSum { margin: 0 0 10px; font-size: 14px; color: var(--fg-2); }
+#resSum b { color: var(--fg); }
+td .mini { display: inline-block; vertical-align: middle; }
+.co-n { font-weight: 700; }
+.co-c { font-size: 11.5px; color: var(--fg-3); margin-left: 6px; }
+#detail { margin-top: 26px; border-top: 2px solid var(--fg); padding-top: 14px; }
+#detail h3 { font-family: var(--serif); font-weight: 900; font-size: 26px; letter-spacing: .06em; margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+#detail h3 small { font-family: var(--sans); font-weight: 400; font-size: 13px; color: var(--fg-3); letter-spacing: 0; }
+#detail .lead { margin: 6px 0 12px; font-size: 14px; color: var(--fg-2); max-width: 50em; }
+#detail .lead b { color: var(--fg); }
+.trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px 26px; margin: 4px 0 6px; }
+.trio h5 { margin: 0 0 2px; font-size: 13px; font-weight: 700; }
+.trio .sub { margin: 0 0 4px; font-size: 12px; color: var(--fg-3); }
+ul.check { margin: 10px 0 0; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.7; color: var(--fg-2); }
+ul.check li { padding: 4px 0 4px 1.5em; position: relative; border-bottom: 1px solid var(--line); }
+ul.check li::before { content: ""; position: absolute; left: 3px; top: .82em; width: 7px; height: 7px; border-radius: 50%; background: var(--mute); }
+ul.check li.w::before { background: var(--cinnabar); border-radius: 1px; transform: rotate(45deg); }
+ul.check li.g::before { background: var(--malachite); }
+ul.check li b { color: var(--fg); }
+#suggest { position: absolute; z-index: 30; left: 0; top: calc(100% + 4px); min-width: 280px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.18); overflow: hidden; }
+#suggest button { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 7px 12px; font-size: 13.5px; }
+#suggest button:hover, #suggest button.on { background: var(--panel-2); }
+#suggest button span { color: var(--fg-3); font-size: 12px; margin-left: 8px; }
+
+.gates { margin: 0; padding: 0; list-style: none; }
+.gates li { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 4px 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--fg-2); }
+.gates li b.h { font-family: var(--serif); font-weight: 900; font-size: 17px; color: var(--fg); letter-spacing: .1em; }
+.gates li b { color: var(--fg); }
+
+#tt { position: fixed; z-index: 40; pointer-events: none; background: var(--tip); color: var(--tip-fg); padding: 8px 11px; border-radius: 8px; font-size: 12.5px; line-height: 1.55; max-width: 300px; box-shadow: 0 6px 22px rgba(0,0,0,.22); }
+#tt .t { font-weight: 700; font-size: 13.5px; }
+#tt .r { display: flex; justify-content: space-between; gap: 14px; }
+#tt .r b { font-weight: 700; }
+#tt .r i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
+#tt .s { opacity: .78; }
+
+footer { max-width: 1180px; margin: 0 auto; padding: 40px max(22px, env(safe-area-inset-right, 0px)) 64px max(22px, env(safe-area-inset-left, 0px)); font-size: 13px; line-height: 1.8; color: var(--fg-3); }
+footer h2 { font-family: var(--serif); font-size: 17px; color: var(--fg); margin: 0 0 8px; }
+footer ul { margin: 0; padding-left: 1.2em; max-width: 64em; }
+footer p { margin: 14px 0 0; }
+
+@media (max-width: 900px) {
+  #hero .in { grid-template-columns: 1fr; align-items: start; }
+  .ch { display: block; padding: 48px 0 44px; }
+  .ch > .txt { position: static; margin-bottom: 28px; }
+  .ch h2 { font-size: 44px; }
+  .ch .claim { font-size: 19px; }
+  #bar { gap: 8px; }
+  #bar .home span { display: none; }
+  #bar .home b { margin-left: 0; }
+  #bar .go.alt { display: none; }
+  .tile .v { font-size: 23px; }
+  .hide-s { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+#hero h1 { letter-spacing: .12em; }
+#hero .kick { font-size: 13px; letter-spacing: .2em; color: var(--gold); font-weight: 700; margin: 0 0 10px; }
+#strip .lab { font-size: 12px; }
+#stripNote { margin: 6px 0 0; font-size: 12.5px; color: var(--fg-3); line-height: 1.7; }
+/* 计算器 */
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 30px; align-items: start; }
+.calc .in label { display: grid; grid-template-columns: 8.4em minmax(0, 1fr) 4.2em; align-items: center; gap: 8px; font-size: 13.5px; color: var(--fg-2); margin: 0 0 6px; }
+.calc .in label b { text-align: right; color: var(--fg); }
+.calc .in input[type=range] { width: 100%; }
+.calc .out { border-top: 2px solid var(--fg); padding-top: 8px; }
+.calc .out .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--fg-2); }
+.calc .out .row b { font-size: 22px; color: var(--fg); font-weight: 700; }
+.calc .out .row.win b { color: var(--malachite); }
+.calc .out p { margin: 8px 0 0; font-size: 13.5px; color: var(--fg-2); line-height: 1.75; }
+.calc .out p b { color: var(--fg); }
+/* 有毒卡片 */
+.reefs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 30px; }
+.reef { min-width: 0; padding: 14px 0 16px; border-top: 1px solid var(--line-2); }
+.reef h4 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 18px; letter-spacing: .04em; display: flex; align-items: baseline; gap: 8px; }
+.reef h4 .no { font-family: var(--sans); font-size: 12px; color: var(--cinnabar); font-weight: 700; letter-spacing: 0; }
+.reef p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.75; color: var(--fg-2); display: grid; grid-template-columns: 3.4em minmax(0, 1fr); }
+.reef p b { color: var(--fg); }
+.reef .k { font-size: 12px; font-weight: 700; color: var(--fg-3); letter-spacing: .08em; }
+.flag { display: inline-block; font-size: 11px; line-height: 1.5; padding: 0 5px; border-radius: 4px; border: 1px solid var(--line-2); color: var(--fg-2); margin-left: 3px; vertical-align: 1px; white-space: nowrap; }
+.flag.no { border-color: var(--cinnabar); color: var(--cinnabar); }
+.flag.q { border-style: dashed; }
+.twin { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 26px; }
+.pager { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; max-width: 1180px; margin: 0 auto; padding: 32px max(22px, env(safe-area-inset-right, 0px)) 0 max(22px, env(safe-area-inset-left, 0px)); }
+.pager a { display: block; border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 16px; text-decoration: none; color: var(--fg); }
+.pager a:hover { border-color: var(--malachite); }
+.pager .k { font-size: 12px; color: var(--fg-3); }
+.pager b { font-family: var(--serif); font-size: 18px; font-weight: 900; letter-spacing: .08em; }
+.pager span { display: block; font-size: 12.5px; color: var(--fg-2); margin-top: 2px; }
+main .gates li { grid-template-columns: 6.4em minmax(0, 1fr); }
+@media (max-width: 900px) {
+  .calc { grid-template-columns: 1fr; }
+  }
+/* ---------------- 烟蒂股：灰烬与余火 ---------------- */
+#hero .lede { max-width: 31em; }
+#pHero .lab { font-size: 12px; }
+#heroNote { margin: 6px 0 0; font-size: 12.5px; color: var(--fg-3); line-height: 1.7; }
+#heroNote b { color: var(--fg); }
+/* 序 */
+#xu { border-bottom: 1px solid var(--line-2); }
+#xu .in { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px 64px; padding: 44px max(22px, env(safe-area-inset-right, 0px)) 40px max(22px, env(safe-area-inset-left, 0px)); }
+#xu .step { font-size: 12.5px; letter-spacing: .16em; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
+.xu-claim { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.6; text-wrap: balance; }
+.xu-p { margin: 12px 0 0; color: var(--fg-2); font-size: 14px; line-height: 1.85; }
+.xu-3 { margin: 0; padding: 0; list-style: none; counter-reset: x; align-self: center; }
+.xu-3 li { counter-increment: x; display: grid; grid-template-columns: 2.2em 7.4em minmax(0, 1fr); gap: 0 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--fg-2); line-height: 1.75; }
+.xu-3 li:first-child { border-top: 0; }
+.xu-3 li::before { content: counter(x); font-family: var(--serif); font-weight: 900; font-size: 26px; color: var(--ember); line-height: 1; }
+.xu-3 li b { font-family: var(--serif); font-weight: 900; font-size: 17px; color: var(--fg); letter-spacing: .06em; }
+/* 时间线 */
+ul.tl { margin: 0; padding: 0; list-style: none; position: relative; }
+ul.tl::before { content: ""; position: absolute; left: 5.6em; top: 6px; bottom: 6px; width: 1px; background: var(--line-2); }
+ul.tl li { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 0 1.6em; padding: 8px 0; font-size: 13.5px; line-height: 1.75; color: var(--fg-2); position: relative; }
+ul.tl li::before { content: ""; position: absolute; left: calc(5.6em - 4px); top: 15px; width: 9px; height: 9px; border-radius: 50%; background: var(--panel); border: 2px solid var(--ember); }
+ul.tl li .d { text-align: right; font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+ul.tl li b { color: var(--fg); }
+ul.tl li .m { display: block; color: var(--fg-3); font-size: 12.5px; }
+/* 练眼 */
+.quiz { border: 1px solid var(--line-2); border-radius: 14px; padding: 18px 20px 16px; background: var(--panel-2); }
+.quiz .qh { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.quiz .qh h4 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 22px; letter-spacing: .06em; }
+.quiz .qh span { font-size: 12.5px; color: var(--fg-3); }
+.quiz .qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 0 18px; margin: 12px 0 6px; }
+.quiz .qgrid div { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.quiz .qgrid .k { font-size: 12px; color: var(--fg-3); }
+.quiz .qgrid .v { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.quiz .qgrid .v small { font-size: 12px; font-weight: 400; color: var(--fg-3); margin-left: 4px; }
+.quiz .ask { margin: 14px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; font-size: 14px; color: var(--fg-2); }
+.quiz .ask input[type=range] { width: 100%; accent-color: var(--ember); }
+.quiz .ask .p { font-size: 26px; font-weight: 700; color: var(--fg); min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
+.quiz .ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--fg-3); grid-column: 1 / 2; margin-top: -6px; }
+.quiz .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.btn { border: 1px solid var(--fg); background: var(--fg); color: var(--panel); border-radius: 999px; padding: 6px 18px; font-size: 14px; }
+.btn.ghost { background: transparent; color: var(--fg); }
+.btn:disabled { opacity: .4; cursor: default; }
+.quiz .rev { margin-top: 14px; border-top: 2px solid var(--fg); padding-top: 10px; font-size: 14px; color: var(--fg-2); line-height: 1.8; }
+.quiz .rev h5 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 20px; color: var(--fg); letter-spacing: .04em; }
+.quiz .rev h5 small { font-family: var(--sans); font-weight: 400; font-size: 13px; color: var(--fg-3); letter-spacing: 0; margin-left: 8px; }
+.quiz .rev .verdict { display: inline-block; font-weight: 700; padding: 0 10px; border-radius: 999px; color: var(--panel); margin-right: 6px; }
+.quiz .rev b { color: var(--fg); }
+.quiz .score { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; color: var(--fg-3); }
+.quiz .score b { font-size: 18px; color: var(--fg); margin-left: 4px; font-variant-numeric: tabular-nums; }
+/* 结语 */
+ol.take { margin: 0; padding: 0; list-style: none; counter-reset: t; }
+ol.take li { counter-increment: t; position: relative; padding: 14px 0 14px 3.2em; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.85; color: var(--fg-2); }
+ol.take li:first-child { border-top: 2px solid var(--fg); }
+ol.take li::before { content: counter(t); position: absolute; left: 0; top: 10px; font-family: var(--serif); font-weight: 900; font-size: 28px; color: var(--ember); }
+ol.take li b { color: var(--fg); font-family: var(--serif); font-weight: 900; letter-spacing: .04em; margin-right: .3em; }
+/* 筛选 */
+.filters select { min-width: 9em; }
+#resSum { font-size: 14.5px; line-height: 1.85; }
+#resH { margin-top: 4px; }
+.bar-in { display: inline-block; height: 8px; border-radius: 2px; vertical-align: 1px; margin-right: 6px; }
+td .neg { color: var(--cinnabar); }
+td .pos { color: var(--malachite); }
+td a.co { color: var(--fg); text-decoration: none; font-weight: 700; }
+td a.co:hover { text-decoration: underline; }
+.reef p { grid-template-columns: 3.6em minmax(0, 1fr); }
+@media (max-width: 900px) {
+  #xu .in { grid-template-columns: 1fr; padding-top: 32px; }
+  .xu-3 li { grid-template-columns: 1.8em 6.4em minmax(0, 1fr); }
+  ul.tl li { grid-template-columns: 4.4em minmax(0, 1fr); gap: 0 1.4em; }
+  ul.tl::before { left: 4.95em; }
+  ul.tl li::before { left: calc(4.95em - 4px); }
+  .quiz { padding: 14px 14px 12px; }
+}
+</style>
+</head>
+<body>
+<header id="bar">
+  <a class="home" href="index.html"><span>A股疆域图</span><b>烟蒂股</b></a>
+  <nav aria-label="章节">
+    <a href="#ke">壳</a><a href="#liangzhong">两种</a><a href="#mingyun">命运</a><a href="#yikuang">一筐</a><a href="#shijian">时间</a><a href="#youdu">有毒</a><a href="#duian">对岸</a><a href="#dianhuo">点火</a><a href="#lianyan">练眼</a><a href="#shaixuan">筛选</a>
+  </nav>
+  <a class="go alt" href="zhencha.html">财报侦探</a>
+  <a class="go alt" href="faxian.html">好公司</a>
+  <a class="go" href="index.html">打开地图</a>
+</header>
+
+<section id="hero" aria-label="每个月末市值低于净资产的A股">
+  <div class="in">
+    <div>
+      <p class="kick">便宜货的学校 · 在A股和港股捡烟蒂</p>
+      <h1>烟蒂股</h1>
+      <p class="lede">格雷厄姆把这类股票比作街上捡到的烟蒂：几乎不要钱，还能再吸一口。在A股，最常见的烟蒂是“破净”，也就是市值低于账面净资产。这一页用2013年以来每个月末的全部A股，看清几件事：<b>烟蒂从哪里来，捡一筐的成绩怎样，哪些烟蒂会烧到手，什么能让它重新冒烟</b>；再看对岸的H股，最后用真实的历史练一练眼力。</p>
+      <p class="how">市净率 = 月末市值 ÷ 最近一期年报的归母净资产。统计只用“上市满一年、当天有交易”的公司，回报含分红；A股数据截至 <span id="hDay"></span>，港股是 <span id="hHk"></span> 的快照。文字里的判断由 AI 写成，会错，也会过时，不构成投资建议。</p>
+    </div>
+    <div>
+      <div class="plot" id="pHero"></div>
+      <p id="heroNote"></p>
+    </div>
+  </div>
+</section>
+
+<section id="xu" aria-label="为什么要研究烟蒂">
+  <div class="in">
+    <div class="xu-h">
+      <div class="step">序 · 为什么值得一看</div>
+      <p class="xu-claim">巴菲特后来不捡烟蒂了，但捡烟蒂的那些年，教会了他怎样认出好生意。</p>
+      <p class="xu-p">他在1989年致股东信里回顾头二十五年的错误：第一个就是买下伯克希尔那家纺织厂，一个看起来很便宜、却怎么投钱都没用的生意。他说，除非你是清算人，否则捡烟蒂是笨办法；时间是好生意的朋友，是平庸生意的敌人。也正是这些烟蒂，让他后来拥有喜诗糖果时，看得出两者的差别。（<a href="https://www.berkshirehathaway.com/letters/1989.html" target="_blank" rel="noopener">1989年致股东信</a>）</p>
+    </div>
+    <ol class="xu-3">
+      <li><b>价格纪律</b><span>烟蒂逼你先问：我付了多少，拿到的是什么。好公司买贵了一样亏钱，这一课在烟蒂里学得最快。</span></li>
+      <li><b>看见重力</b><span>烟蒂是被竞争磨平的公司。看过足够多被磨平的，才知道少数磨不平的公司有多难得。</span></li>
+      <li><b>能对答案的练习场</b><span>烟蒂的价值算得出来、样本多、一两年就见分晓。投资里能这样练出直觉的地方很少。</span></li>
+    </ol>
+  </div>
+</section>
+
+<main>
+  <section class="ch" id="ke">
+    <div class="txt">
+      <div class="step">第一章 · 来历</div>
+      <h2>壳</h2>
+      <p class="claim">A股曾经几乎没有烟蒂：再差的公司，也有一张“壳”的价格。</p>
+      <p id="tKe1"></p>
+      <p>2016年9月出台被称为“史上最严”的借壳新规（<a href="https://stock.stockstar.com/JC2017032700000308.shtml" target="_blank" rel="noopener">证券之星</a>），2019年起科创板、创业板先后试行注册制，2023年注册制全面实施，上市不再稀缺。借壳成功的案例从2014、2015年各31例，降到2020年的3例，2021年前11个月一例都没有（<a href="https://finance.huanqiu.com/article/45sBos2EF5H" target="_blank" rel="noopener">证券日报</a>）。2020年有并购人士说，壳价已经从四十亿、六十亿“腰斩”到二十五到三十亿（<a href="https://www.nbd.com.cn/articles/2020-08-24/1488432.html" target="_blank" rel="noopener">每日经济新闻</a>）。2024年4月的新“国九条”配套规则，又明确要削减“壳资源”价值（<a href="https://stcn.com/article/detail/1174487.html" target="_blank" rel="noopener">证券时报</a>）。</p>
+      <p class="note">壳垫在下面的时候，烟蒂跌不破净资产；壳没了，烟蒂才成群出现，归零的烟蒂也一起出现了。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>亏钱的公司，比赚钱的公司还贵</h3>
+        <p class="sub">每个月末，最近一年亏损的公司的市净率中位数，和全部公司的中位数。竖线是几次改变“壳”价格的规则。</p>
+        <div class="legend"><span><i style="background:var(--c1)"></i>亏损公司的市净率中位数</span><span><i style="background:var(--fg-3)"></i>全部公司的市净率中位数</span></div>
+        <div class="plot" id="pKe"></div>
+        <p class="say" id="sKe"></p>
+      </div>
+      <div class="fig">
+        <h3>每年离开地图的公司</h3>
+        <p class="sub">退市或被吸收合并，按离开地图的年份计；<span id="dlEnd"></span>。</p>
+        <div class="plot" id="pDelist"></div>
+        <p class="say" id="sDelist"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="liangzhong">
+    <div class="txt">
+      <div class="step">第二章 · 地形</div>
+      <h2>两种</h2>
+      <p class="claim">大烟蒂是银行和央企，小烟蒂是没人看的小公司。</p>
+      <p id="tLz1"></p>
+      <p>两种烟蒂要的本事不一样。大烟蒂的账一般是真的，难的是判断“便宜”会不会一直便宜；小烟蒂常常真的便宜，难的是确认净资产是不是真金白银、大股东会不会替小股东着想。</p>
+      <p class="note">纵轴的回报率是最近一年的归母净利润 ÷ 平均归母净资产，也就是净资产收益率。点一下右边的行业，图上只看这一行。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>今天的烟蒂：便宜多少，还冒不冒烟</h3>
+        <p class="sub" id="nowSub"></p>
+        <div class="tiles num" id="nowTiles"></div>
+        <div class="legend"><span><i class="dot" style="background:var(--c3)"></i>银行、证券、保险</span><span><i class="dot" style="background:var(--c4)"></i>地产和地产链（建筑、建材、钢铁）</span><span><i class="dot" style="background:var(--c1)"></i>其他</span><span>圆的大小是市值</span></div>
+        <div class="plot" id="pNow"></div>
+      </div>
+      <div class="fig">
+        <h3>每个行业有多少家破净</h3>
+        <p class="sub">破净家数 ÷ 这个行业的参照公司数；条右边是破净公司的市值。点一行可以筛选上图。</p>
+        <div class="plot" id="pSec"></div>
+        <p class="say" id="sSec"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="mingyun">
+    <div class="txt">
+      <div class="step">第三章 · 结局</div>
+      <h2>命运</h2>
+      <p class="claim">同样是破净，结局天差地别；把它们分开的，是此后的生意。</p>
+      <p>选一个起点：那一年5月末所有破净的公司，到今天各自怎样。横轴是净资产收益率此后升了还是降了，纵轴是含分红的回报。</p>
+      <p id="tMy1"></p>
+      <p class="note">“到今天”指到 <span class="lastM"></span> 末。日后退市的公司大多没有年报，不在破净名单里，所以图上看不到最惨的那些（见“一筐”一章的“看不见的烟蒂”）。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>起点之后，回报率往哪走，回报就往哪走</h3>
+        <div class="ctl"><span>起点</span><span class="seg" id="segFate"></span><button class="chip" id="fateFin" aria-pressed="false">含银行、证券、保险</button></div>
+        <p class="sub" id="fateSub"></p>
+        <div class="legend"><span><i class="dot" style="background:var(--malachite)"></i>今天市净率回到1以上</span><span><i class="dot" style="background:var(--c1)"></i>今天仍然破净</span><span><i class="dot" style="background:var(--mute)"></i>已离开地图</span><span>圆的大小是起点时的市值</span></div>
+        <div class="plot" id="pFate"></div>
+        <p class="say" id="sFate"></p>
+      </div>
+      <div class="fig">
+        <h3>那一年最大的十二家非金融破净公司</h3>
+        <div class="scrollx"><table class="dt num" id="fateTab"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="yikuang">
+    <div class="txt">
+      <div class="step">第四章 · 成绩</div>
+      <h2>一筐</h2>
+      <p class="claim">捡一支是抛硬币，捡一筐才是生意。</p>
+      <p>格雷厄姆捡烟蒂，主张一次买一大批，而不是重押一支。原因就在下面两张图里：单只烟蒂一年后跑赢的不到一半，赚钱靠的是少数涨得很多的；一筐烟蒂把这些少数都装了进来。</p>
+      <p id="tYk1"></p>
+      <p class="note">“一筐”每年5月末（年报披露完）买入当时全部符合条件的公司，每家一样多钱，持有一年再换；从2018年起算，因为在那之前破净的公司太少，2015年5月末只有两家。“全部A股”也按每家一样多钱算，小公司的分量比按市值算的大盘重。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>2018年5月起，每年买一筐</h3>
+        <div class="chips" id="bkChips"></div>
+        <div class="plot" id="pBasket"></div>
+        <p class="say" id="sBasket"></p>
+      </div>
+      <div class="fig">
+        <h3>逐年比全部A股多赚（少赚）多少</h3>
+        <p class="sub" id="exSub"></p>
+        <div class="plot" id="pEx"></div>
+      </div>
+      <div class="fig">
+        <h3>一支和一筐</h3>
+        <div class="ctl"><span>持有</span><span class="seg" id="segDist"></span></div>
+        <p class="sub" id="distSub"></p>
+        <div class="legend"><span><i class="box" style="background:var(--mute)"></i>随手捡一支</span><span><i class="box" style="background:var(--c1)"></i>随手捡一筐（30支）</span></div>
+        <div class="tiles num" id="distTiles"></div>
+        <div class="plot" id="pDist"></div>
+      </div>
+      <div class="fig">
+        <h3>看不见的烟蒂</h3>
+        <p class="sub">日后离开地图的公司大多没有年报，算不出当时是不是破净。假如它们当中有一部分其实是烟蒂，2018年5月以来那一筐的成绩会是：</p>
+        <div class="plot" id="pSens"></div>
+        <p class="say" id="sSens"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="shijian">
+    <div class="txt">
+      <div class="step">第五章 · 时间</div>
+      <h2>时间</h2>
+      <p class="claim">时间是好生意的朋友，是烧钱生意的敌人。</p>
+      <p>一只股票的回报可以拆成三块：净资产长了多少，市净率变了多少，再加上分红、减去增发。烟蒂的回报几乎全靠第二块，市净率从低处回来；好公司靠第一块，净资产自己长。</p>
+      <p id="tSj1"></p>
+      <p class="note">拆解用每年5月末买入、持有三年的全部样本，取几何平均；“好公司”指过去五年平均回报率15%以上。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>三年的回报，从哪里来</h3>
+        <div class="legend"><span><i class="box" style="background:var(--c4)"></i>净资产变成几倍</span><span><i class="box" style="background:var(--c3)"></i>市净率变成几倍</span><span><i class="box" style="background:var(--mute)"></i>分红与增发</span><span><i class="dot" style="background:var(--fg)"></i>合计</span></div>
+        <div class="plot" id="pDec"></div>
+        <p class="say" id="sDec"></p>
+      </div>
+      <div class="fig">
+        <h3>回到净资产，要等多久</h3>
+        <p class="sub">每年5月末破净的公司，此后股价第一次回到净资产以上（市净率 ≥ 1）用了多久。浅色部分是“净资产缩水、股价却没涨”回去的。</p>
+        <div class="plot" id="pGap"></div>
+        <p class="say" id="sGap"></p>
+      </div>
+      <div class="fig">
+        <h3>算一算：等得越久，赚得越少吗</h3>
+        <p class="sub">把一支烟蒂的回报写成：每年拿到股息，净资产每年变化一点，最后市净率回到你设的目标。这只是近似算法，用来体会时间的分量。</p>
+        <div class="calc">
+          <div class="in">
+            <label>买入市净率<input type="range" id="cPb0" min="0.2" max="1" step="0.05" value="0.6"><b id="vPb0"></b></label>
+            <label>目标市净率<input type="range" id="cPb1" min="0.5" max="1.5" step="0.05" value="1"><b id="vPb1"></b></label>
+            <label>净资产每年变化<input type="range" id="cG" min="-15" max="15" step="1" value="0"><b id="vG"></b></label>
+            <label>股息率<input type="range" id="cD" min="0" max="8" step="0.5" value="3"><b id="vD"></b></label>
+            <label>回到目标要几年<input type="range" id="cN" min="1" max="15" step="1" value="5"><b id="vN"></b></label>
+            <div class="plot" id="pCalc"></div>
+          </div>
+          <div class="out" id="calcOut"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="youdu">
+    <div class="txt">
+      <div class="step">第六章 · 排雷</div>
+      <h2>有毒</h2>
+      <p class="claim">便宜总有原因。先认出会烧手的烟蒂。</p>
+      <p>表里是2013年以来每个月末的全部破净公司，按特征分组：持有一年、三年后，这一组平均比全部A股多赚多少，单只跑赢的比例，以及腰斩（含分红亏一半以上）和翻倍的比例。</p>
+      <p id="tYd1"></p>
+      <p class="note">“亏损”一组看起来不差，有一半是幸存者偏差：亏到退市的公司大多没有年报，不在样本里。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>哪些烟蒂更容易烧手</h3>
+        <div class="ctl"><span>持有</span><span class="seg" id="segTrap"></span></div>
+        <div class="scrollx"><table class="dt num" id="trapTab"></table></div>
+      </div>
+      <div class="fig">
+        <h3>八种有毒的烟蒂</h3>
+        <div class="reefs" id="reefs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="duian">
+    <div class="txt">
+      <div class="step">第七章 · 港股</div>
+      <h2>对岸</h2>
+      <p class="claim">同一家公司，A股不算便宜，H股已经是烟蒂。</p>
+      <p id="tDa1"></p>
+      <p>H股更便宜，原因见<a href="ganggu.html#jiacha">港股通</a>：流动性差、投资者要求的回报高，港股通的个人投资者拿H股的股息还要先扣20%的税。所以H股烟蒂要算两笔账：比A股便宜多少，和股息扣税后还剩多少。</p>
+      <p class="note">H股市净率 = H股股价（按 <span id="ahFx"></span> 折成人民币）÷ 每股净资产；每股净资产由A股 <span class="lastM"></span> 末的股价和市净率反推。净资产含永续债等其他权益工具，银行和一些央企的市净率因此偏低。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>A+H公司：A股的市净率和H股的市净率</h3>
+        <p class="sub" id="ahSub"></p>
+        <div class="tiles num" id="ahTiles"></div>
+        <div class="legend"><span><i class="dot" style="background:var(--c3)"></i>银行、证券、保险</span><span><i class="dot" style="background:var(--c4)"></i>地产和地产链</span><span><i class="dot" style="background:var(--c1)"></i>其他</span><span>斜线上：两地一样贵</span></div>
+        <div class="plot" id="pAh"></div>
+      </div>
+      <div class="fig">
+        <h3>H股破净的A+H公司</h3>
+        <p class="sub">点表头排序；点名字去“港股通”页比一比两地。</p>
+        <div class="scrollx"><table class="dt num" id="ahTab"></table></div>
+        <details class="more" id="ahMore"><summary>看全部</summary><div class="scroll"><table class="dt num" id="ahTabAll"></table></div></details>
+      </div>
+      <div class="fig">
+        <h3>港股的烟蒂，常常是这样结束的</h3>
+        <ul class="gates">
+          <li><b class="h">私有化</b><span>大股东出价把公司买回去、退市。2025年港股有62家公司离场，其中29家自愿撤回上市地位，31家被取消上市地位（<a href="https://news.10jqka.com.cn/20260108/c673839262.shtml" target="_blank" rel="noopener">证券日报</a>）；2026年截至8月底又有31家除牌（<a href="https://finance.eastmoney.com/a/202609303887606969.html" target="_blank" rel="noopener">每日经济新闻</a>）。</span></li>
+          <li><b class="h">溢价≠公道</b><span>好孩子国际的注销价1.5港元，比9月25日的收盘价高38.89%（同上）。Z Fin 的注销价比最后交易日高约61%，却仍比每股资产净值低约72%（<a href="https://m.gelonghui.com/p/5678225" target="_blank" rel="noopener">格隆汇</a>）。对烟蒂来说，私有化溢价是按低迷的股价算的，不是按净资产算的。</span></li>
+          <li><b class="h">腾笼换鸟</b><span>东风集团股份宣布私有化前市净率约0.25倍。方案是把子公司岚图汽车的股权分给全体股东（作价每股4.17港元），再向其他股东支付每股6.68港元现金完成吸收合并，合计每股10.85港元；公告后股价盘中一度涨近70%（<a href="https://www.cls.cn/detail/2124476" target="_blank" rel="noopener">财联社</a>）。</span></li>
+          <li><b class="h">一直便宜</b><span>更多的港股烟蒂什么也没有发生：没有私有化，没有回购，股息不多，价格一年比一年低。在港股，这样的公司很常见。</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="dianhuo">
+    <div class="txt">
+      <div class="step">第八章 · 催化</div>
+      <h2>点火</h2>
+      <p class="claim">烟蒂不会自己回到净资产，得有人点火。</p>
+      <p>能让价差收窄的，只有几种力量：公司把钱还给股东（分红、回购注销），有人按净资产附近的价格买下整家公司（私有化、吸收合并），或者生意本身好转。近几年的规则，几乎每一条都在往这几个方向推。</p>
+      <p id="tDh1"></p>
+      <p class="note">“长期破净”指股票连续12个月每个交易日的收盘价，都低于最近一个会计年度经审计的每股净资产（<a href="https://www.nbd.com.cn/articles/2026-03-24/4305526.html" target="_blank" rel="noopener">每日经济新闻</a>）。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>这几年，规则往哪边推</h3>
+        <ul class="tl" id="timeline"></ul>
+      </div>
+      <div class="fig">
+        <h3>银行：一直破净，照样赚钱</h3>
+        <p class="sub">上市银行的市净率中位数，和含分红的回报（每家一样多钱）。拖动看任一段时间。</p>
+        <div class="ctl"><span>从</span><select id="bankFrom"></select><span>到 <span class="lastM"></span></span></div>
+        <div class="legend"><span><i style="background:var(--c3)"></i>银行含分红的回报</span><span><i style="background:var(--fg-3)"></i>全部A股（等权）</span><span><i style="background:var(--c4)"></i>银行市净率中位数（右轴）</span></div>
+        <div class="plot" id="pBank"></div>
+        <p class="say" id="sBank"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="lianyan">
+    <div class="txt">
+      <div class="step">第九章 · 练习</div>
+      <h2>练眼</h2>
+      <p class="claim">烟蒂是少有的、能在一年里对答案的练习场。</p>
+      <p>直觉只有在两种条件下才练得出来：环境有规律，反馈来得快、看得清。好公司要十年才见分晓；烟蒂一年就有答案。下面每一题都是一家真实的、当时破净的A股公司，名字和日期藏起来，只给当时能看到的数字。</p>
+      <p>你不用猜对，只要说出<b>有几成把握</b>它一年后跑赢同期全部A股。练久了看两件事：说“七成把握”的那些，是不是真有七成跑赢；以及你的分数有没有比一直说“五成”更好。</p>
+      <p class="note">题库 <span id="qN"></span> 道，从2013–2025年的破净公司里按年份均匀抽取；“跑赢”指一年后含分红的回报高于同月全部参照公司的平均（每家一样多钱）。成绩只存在这台设备上。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <div class="quiz" id="quiz"></div>
+      </div>
+      <div class="fig">
+        <h3>你的把握，准不准</h3>
+        <p class="sub" id="calSub"></p>
+        <div class="plot" id="pCal"></div>
+        <p class="say" id="sCal"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="shaixuan">
+    <div class="txt">
+      <div class="step">第十章 · 动手</div>
+      <h2>筛选</h2>
+      <p class="claim">今天的烟蒂，先看历史上同类的命运。</p>
+      <p>设好条件，下面会同时给出两样东西：<b>今天符合条件的公司</b>，和<b>2013年以来每个月末符合同样条件的公司后来怎样</b>。历史上的同类不能告诉你这一家会怎样，但能告诉你这一类的底子。</p>
+      <p class="note">“每月一筐”是每个月末买入全部符合条件的公司、各持有一年（三年），再对所有月份取平均；月份重叠，样本远不如看上去那么多，不同年代的结果差别也很大。日后退市的公司缺年报，不在样本里，结果偏乐观。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <div class="filters" id="filters"></div>
+        <div class="chips" id="fChips"></div>
+        <p id="resSum"></p>
+        <div class="tiles num" id="resTiles"></div>
+        <h3>历史上的同类，逐年的成绩</h3>
+        <p class="sub">每个起点年份里，各月一筐持有一年的平均超额；灰色是同期全部破净公司。</p>
+        <div class="plot" id="pHist"></div>
+      </div>
+      <div class="fig">
+        <h3 id="resH"></h3>
+        <div class="scrollx"><table class="dt num" id="resTab"></table></div>
+        <details class="more" id="resMore"><summary>看全部</summary><div class="scroll"><table class="dt num" id="resTabAll"></table></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="yujin">
+    <div class="txt">
+      <div class="step">结语</div>
+      <h2>余烬</h2>
+      <p class="claim">捡烟蒂，最后是为了认出不会熄的火。</p>
+    </div>
+    <div class="viz">
+      <ol class="take">
+        <li><b>先问净资产是什么。</b>现金、存货、应收、在建工程，打的折完全不同。地产的“净资产”是一块块地，银行的是一笔笔贷款，要分开看。</li>
+        <li><b>再问回报率往哪走。</b>回报率往上，你不必等估值回归，净资产自己会长；回报率往下，等得越久亏得越多。</li>
+        <li><b>捡一筐，不捡一支。</b>单只烟蒂跑赢的不到一半；能指望的是一筐的平均，前提是筐里的烟蒂彼此不太一样。</li>
+        <li><b>找点火的人。</b>分红、回购注销、私有化、吸收合并、估值提升计划。没有人点火的烟蒂，可以便宜很久很久。</li>
+        <li><b>用烟蒂练眼，然后去找好生意。</b>看过足够多被磨平的公司，才认得出磨不平的那几家。下一站：<a href="faxian.html">发现好公司</a>、<a href="zhencha.html">财报侦探</a>。</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<nav class="pager" aria-label="其他页面">
+  <a href="index.html"><div class="k">地图</div><b>A股疆域图</b><span>二十六年的行业版图</span></a>
+  <a href="guanchao.html"><div class="k">规律</div><b>观潮</b><span>从地图里读出的六条规律</span></a>
+  <a href="faxian.html"><div class="k">把注意力放在哪里</div><b>发现好公司</b><span>学科、产业、公司、价格筛四遍</span></a>
+  <a href="zhencha.html"><div class="k">先排除谁</div><b>财报侦探</b><span>财务指标与财报里的线索</span></a>
+  <a href="ganggu.html"><div class="k">精通港股</div><b>港股通</b><span>从港股通里挑公司</span></a>
+  <a href="guojiadui.html"><div class="k">看得见的那只手</div><b>国家队</b><span>它在什么水位出手、何时松手</span></a>
+  <a href="nanyi.html"><div class="k">要、不要、太难</div><b>难易</b><span>一千多家公司放进六个格子</span></a>
+  <a href="kanshu.html"><div class="k">查数字</div><b>看数</b><span>每只股票的29项指标与分位</span></a>
+</nav>
+
+<footer>
+  <h2>口径与边界</h2>
+  <ul>
+    <li>数据来自本项目的“看数”：2013年5月到 <span class="lastM"></span> 每个月末的全部A股。市净率 = 月末总市值 ÷ 最近一期已披露年报的归母净资产（1–4月用前年年报，5–12月用上一年年报）；总市值包含H股等境外股份并按A股价格折算。归母净资产含永续债、优先股等其他权益工具，银行和部分央企的市净率因此偏低。</li>
+    <li>“参照公司”是当月上市满一年、月末有交易的公司。回报用复权价，含分红；公司离开地图后按最后一个交易日的价格计。“超额”是相对同一个月全部参照公司的等权平均（每家一样多钱），不是相对沪深300。</li>
+    <li><b>幸存者偏差：</b>日后退市或被吸收合并的公司，大多没有年报数据，算不出市净率，所以不在“破净”里。2013年5月以来离开地图的公司，不到一成在离开前两年有市净率。破净组的回报、跑赢比例和“命运”一章都因此偏乐观；“一筐”一章给出了把它们按不同比例算作烟蒂的结果。</li>
+    <li>各章的统计用的是重叠的月份和年份，同一家公司会在许多个月里反复出现；不同年代（2015年前后的小盘股行情、2021年后的高股息行情）的结果差别很大。这些都是历史统计，不代表未来。</li>
+    <li>港股部分：A+H公司的H股股价来自 <span id="fHk"></span> 的快照（经济通网站，延迟报价），港元兑人民币按快照给出的汇率；私有化、退市、AH溢价指数等数字来自公开报道，出处标在正文里。港股通的规则、税率以交易所、中国结算和税务机关的最新规定为准。</li>
+    <li>“练眼”的题目从2013–2025年的破净公司里随机抽取（种子固定），只给当时能看到的数字；你的作答只存在这台设备的浏览器里，不会上传。</li>
+    <li>政策和案例的概括、“八种有毒的烟蒂”和各章的判断由 AI（Claude）编写，会错，也会过时。名单只是研究的起点，<b>不构成投资建议</b>。</li>
+  </ul>
+  <p>本页不构成投资建议。 <a href="index.html">回到地图</a> · <a href="guanchao.html">观潮</a> · <a href="faxian.html">发现好公司</a> · <a href="zhencha.html">财报侦探</a> · <a href="ganggu.html">港股通</a> · <a href="guojiadui.html">国家队</a> · <a href="nanyi.html">难易</a> · <a href="chiyou.html">持有一月</a> · <a href="sanyue.html">持有三月</a> · <a href="yinian.html">持有一年</a> · <a href="kanshu.html">看数</a> · <a href="https://github.com/wanglu2016/agu-jiangyu" target="_blank" rel="noopener">源代码、数据来源与离线版</a></p>
+</footer>
+<div id="tt" hidden></div>
+
+<script src="assets/lib/d3.min.js"></script>
+<script src="assets/yandi.js"></script>
+<script src="assets/yandi-page.js"></script>
+</body>
+</html>

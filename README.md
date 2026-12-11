@@ -15,6 +15,7 @@
 **在线体验 · 持有三月：** https://wanglu2016.github.io/agu-jiangyu/sanyue.html
 **在线体验 · 持有一年：** https://wanglu2016.github.io/agu-jiangyu/yinian.html
 **在线体验 · 看数（每只股票的29项指标与分位）：** https://wanglu2016.github.io/agu-jiangyu/kanshu.html
+**在线体验 · 烟蒂股（破净公司的来历、成绩与陷阱）：** https://wanglu2016.github.io/agu-jiangyu/yandi.html
 **使用讲解视频（4分38秒）：** https://wanglu2016.github.io/agu-jiangyu/video.html （录制于加入候选国、海平面和后面几个页面之前）
 
 ![A股疆域图截图](assets/preview.jpg)
@@ -36,6 +37,8 @@
 ![持有一年截图](assets/preview-yinian.jpg)
 
 ![看数截图](assets/preview-kanshu.jpg)
+
+![烟蒂股截图](assets/preview-yandi.jpg)
 
 ## 能做什么
 
@@ -208,9 +211,29 @@ GitHub Pages 只能放静态网页，记录所有玩家的对局需要一个数�
 
 数值和分位的算法与三个小游戏完全相同，游戏题库里的 7,225 道题逐项核对过。地址栏会记住选择，收藏或发出链接，打开就是同一张表；地图上点开一家公司、游戏揭晓的卡片里，都有直达它这一天看数的链接。港股没有逐月历史数据：A+H 公司的指标来自它的A股，另附 2026年11月13日的 H 股股价和价差；只在港股上市的公司只显示那一天的快照，不能打分。**不构成投资建议**。
 
+## 烟蒂股：在A股和港股捡烟蒂
+
+[烟蒂股](https://wanglu2016.github.io/agu-jiangyu/yandi.html)讲便宜货。格雷厄姆把市值低于净资产的股票比作街上捡到的烟蒂：几乎不要钱，还能再吸一口。巴菲特后来不捡了，但捡烟蒂的那些年教会了他怎样认出好生意。这一页用“看数”的数据（2013年5月以来每个月末的全部A股）把A股的烟蒂（破净公司）从头到尾算一遍，再看对岸的H股，最后给一个能对答案的练习和一个带历史成绩的筛选器。下面的数字按2026年10月末的数据计算（港股是11月13日的快照），页面上是实时算的。
+
+| 章 | 讲的是什么 | 图上的一个数字 |
+|---|---|---|
+| 页首 | 每个月末，多少A股的市值低于净资产 | 2015年4月末一家都没有，2024年8月末760家（15%），2026年10月末546家（10.6%），市值占25% |
+| 壳 | A股曾经几乎没有烟蒂：再差的公司也有一张“壳”的价格 | 今天亏损公司的市净率中位数2.75倍，比全部公司的2.31倍还高；每年离开地图的公司，2019年以前不超过17家，2022–2024年每年42–50家 |
+| 两种 | 大烟蒂是银行和央企，小烟蒂是没人看的小公司 | 45家上市银行里43家破净，市值占全部破净公司的64%；市值50亿以下的破净公司193家 |
+| 命运 | 同样破净，结局由此后的生意决定 | 2014–2021年每年5月的破净公司：此后回报率升3个百分点以上的，含分红回报中位数×1.88、13%亏钱；降3个百分点以上的×1.01、49%亏钱 |
+| 一筐 | 捡一支是抛硬币，捡一筐才是生意 | 2018年5月起每年买一筐破净公司×2.11，全部A股（等权）×1.75；单支一年后跑赢46%，30支一筐59%；“看不见的烟蒂”：日后退市、缺年报的公司里只要约19%其实是烟蒂，这点优势就没了 |
+| 时间 | 时间是好生意的朋友，是烧钱生意的敌人 | 三年回报拆成净资产、市净率、分红与增发三块：回报率8%以上的烟蒂，净资产×1.23、市净率×1.02；亏损的烟蒂净资产×0.72；市净率0.7以下的，一年内回到净资产以上的只有20%；附等待时间计算器 |
+| 有毒 | 八种烧手的烟蒂 | 破净的地产股持有三年平均少赚19.6个百分点，只有24%跑赢；利润含金量不到一半的几乎没有超额 |
+| 对岸 | 同一家公司，A股不算便宜，H股已经是烟蒂 | 209对A+H公司，A股破净54家，H股破净109家；H股市净率中位数0.97倍，A股1.78倍；港股私有化、除牌的例子 |
+| 点火 | 什么能让烟蒂重新冒烟 | 2016年以来八条规则（借壳新规、中特估、市值管理、分红ST、并购六条、估值提升计划……）；银行从2022年11月末起含分红×1.55，市净率中位数仍是0.60倍 |
+| 练眼 | 能在一年里对答案的练习场 | 780道真实的破净公司题，名字和日期藏起来，说出有几成把握，看布里尔分数和校准图 |
+| 筛选 | 今天的烟蒂，先看历史上同类的命运 | 改条件，同时列出今天符合条件的公司和2013年以来同类公司的一年、三年成绩 |
+
+退市或被吸收合并的公司大多没有年报，算不出市净率，不在“破净”里，所以破净组的结果偏乐观，页面单列了这种幸存者偏差的大小。政策、案例的概括和“八种有毒的烟蒂”由 AI（Claude）编写，出处逐条标在页面上；名单只是研究的起点，**不构成投资建议**。
+
 ## 下载
 
-- **离线版网页（约80 MB，其中看数的数据约70 MB）：** [agu-jiangyu-site.zip](https://github.com/wanglu2016/agu-jiangyu/raw/main/download/agu-jiangyu-site.zip)。解压后双击 `index.html`（地图）、`guanchao.html`（观潮）、`faxian.html`（发现好公司）、`zhencha.html`（财报侦探）、`ganggu.html`（港股通）、`guojiadui.html`（国家队）、`nanyi.html`（难易）、`chiyou.html`（持有一月）、`sanyue.html`（持有三月）、`yinian.html`（持有一年）或 `kanshu.html`（看数）即可使用，不需要安装任何软件；三个小游戏的排行榜需要联网。
+- **离线版网页（约80 MB，其中看数的数据约70 MB）：** [agu-jiangyu-site.zip](https://github.com/wanglu2016/agu-jiangyu/raw/main/download/agu-jiangyu-site.zip)。解压后双击 `index.html`（地图）、`guanchao.html`（观潮）、`faxian.html`（发现好公司）、`zhencha.html`（财报侦探）、`ganggu.html`（港股通）、`guojiadui.html`（国家队）、`nanyi.html`（难易）、`chiyou.html`（持有一月）、`sanyue.html`（持有三月）、`yinian.html`（持有一年）、`kanshu.html`（看数）或 `yandi.html`（烟蒂股）即可使用，不需要安装任何软件；三个小游戏的排行榜需要联网。
 - **讲解视频（46 MB）：** [agu-jiangyu-guide.mp4](https://github.com/wanglu2016/agu-jiangyu/raw/main/video/agu-jiangyu-guide.mp4)，也可以在[视频页](https://wanglu2016.github.io/agu-jiangyu/video.html)点“下载视频”。
 - **全部源代码：** 页面右上角绿色的 **Code → Download ZIP**。
 
@@ -254,6 +277,7 @@ GitHub Pages 只能放静态网页，记录所有玩家的对局需要一个数�
 | 国家队的历次出手、持仓与资金来源 | 中央汇金、中国人民银行、中国证监会公告与答记者问；中国人民银行货币当局资产负债表；基金定期报告；财联社、证券时报、第一财经、每日经济新闻、《财经》、彭博等公开报道（逐条列在页面上） | 公开信息 |
 | 香港、台湾、日本的政府入市 | 香港金管局《汇思》；台湾商业周刊、三立新闻；大和总研、日经新闻 | 公开信息 |
 | 沪深300成分（难易页的候选池） | [yfiua/index-constituents](https://github.com/yfiua/index-constituents)：每月自动抓取的公开名单，存为 `tools/nanyi/csi300_20261202.csv` | MIT |
+| 烟蒂股页的政策、退市、私有化、AH溢价指数与估值提升计划 | 中国证监会、国务院国资委公告与答记者问；中国证券报、证券时报、证券日报、第一财经、每日经济新闻、财联社、界面新闻、格隆汇、财华社、英为财情等公开报道；清华大学经济管理学院关于壳价值的论文；巴菲特1989年致股东信（逐条列在页面上） | 公开信息 |
 | 财务造假案例 | 中国证监会行政处罚决定、法院判决、公司公告及公开报道 | 公开信息 |
 | 绘图库 | [d3](https://github.com/d3/d3)、[d3-weighted-voronoi](https://github.com/Kcnarf/d3-weighted-voronoi)、[d3-voronoi-map](https://github.com/Kcnarf/d3-voronoi-map) | ISC、BSD-3-Clause（见 `assets/lib/`） |
 | 字体 | Noto Serif SC / Noto Sans SC，按本项目用字裁剪 | SIL OFL 1.1（见 `assets/fonts/OFL.txt`） |
@@ -274,6 +298,7 @@ chiyou.html         “持有一月”小游戏（脚本在 assets/chiyou.js，�
 sanyue.html         “持有三月”小游戏（和持有一月共用脚本与题库，另加 assets/chiyou-ext.js）
 yinian.html         “持有一年”小游戏（同上）
 kanshu.html         “看数”：每只股票的29项指标与分位（脚本在 assets/kanshu.js，数据在 assets/ks/）
+yandi.html          “烟蒂股”页面：破净公司的来历、成绩与陷阱（脚本在 assets/yandi-page.js，数据 assets/yandi.js 由 tools/make_yandi.py 从看数的数据算出）
 video.html          讲解视频页
 assets/             数据（data.js）、候选国版图（candidates.js）、GDP与名单（extra.js）、年报摘要与复权价（quality.js）、港股快照（hk.js）、“持有一月”题库（chiyou-data.js）和三个月、一年的答案（chiyou-ext.js）、看数的逐月指标（ks/：index.js 索引，s/ 每只股票一个文件，m/ 每个月一个文件）、绘图库、字体、图标与截图
 download/           离线版压缩包
@@ -281,4 +306,4 @@ video/              讲解视频
 tools/              数据处理脚本，见 tools/README.md
 ```
 
-本地运行：直接双击 `index.html`、`guanchao.html`、`faxian.html`、`zhencha.html`、`ganggu.html`、`guojiadui.html`、`nanyi.html`、`chiyou.html`、`sanyue.html`、`yinian.html` 或 `kanshu.html`；或在项目目录运行 `python3 -m http.server`，再打开 http://localhost:8000 。
+本地运行：直接双击 `index.html`、`guanchao.html`、`faxian.html`、`zhencha.html`、`ganggu.html`、`guojiadui.html`、`nanyi.html`、`chiyou.html`、`sanyue.html`、`yinian.html`、`kanshu.html` 或 `yandi.html`；或在项目目录运行 `python3 -m http.server`，再打开 http://localhost:8000 。

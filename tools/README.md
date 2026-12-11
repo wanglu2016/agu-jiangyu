@@ -33,6 +33,7 @@ python3 make_chiyou_sql.py   # 10d. 排行榜后端：chiyou-schema.sql + 题库
 python3 make_kanshu.py       # 10e. 看数：全部公司每个月末的 28 项指标与分位，并与题库逐项核对 → ../assets/ks/（要先 pip install pypinyin）
 python3 make_kanshu_ext.py   # 10e'. 看数：补上异常换手、同行业分位，只读写 ../assets/ks/（make_kanshu.py 最后会自动调用；单独重跑也可以）
 python3 make_nanyi.py        # 10f. 难易：A股800家、港股通约250家的六格判断与回测 → ../assets/nanyi.js（只读 ../assets/ks、../assets/hk.js 和 nanyi/csi300_*.csv）
+python3 make_yandi.py        # 10g. 烟蒂股：破净公司的逐月统计、回测、题库和筛选用的数据 → ../assets/yandi.js（只读 ../assets/ks、../assets/data.js 和 ../assets/hk.js，约半分钟）
 python3 make_chars.py        # 11. 统计页面和数据用字
 python3 make_fonts.py        # 12. 裁剪字体 → ../assets/fonts/*.woff2
 python3 make_zip.py          # 13. 打包离线版 → ../download/agu-jiangyu-site.zip
@@ -57,6 +58,7 @@ python3 make_zip.py          # 13. 打包离线版 → ../download/agu-jiangyu-s
 - `make_hk.py`：读 `hk/ah_YYYYMMDD.csv`（A+H公司的两地股价，从经济通“AH股表现”页抄录，脚本用页面给出的溢价逐行校验）和 `hk/hk_YYYYMMDD.csv`（港股大公司的股价、市值、周息率、市盈率），加上脚本里手工标注的公司类型、所属的国、股权结构（W/V/S）、是否在港股通、分类，生成 `../assets/hk.js`。更新快照时换掉两个 CSV、改脚本开头的日期和汇率即可。
 - “财报侦探”的卷宗、附注线索，“港股通”的规则、暗礁和分类说明写在 `../assets/zhencha.js`、`../assets/ganggu.js` 和对应的 html 里，不由脚本生成。
 - `make_nanyi.py`：“难易”页的数据。候选池是 `nanyi/` 里的沪深300名单（来自 github.com/yfiua/index-constituents）加上按近12个月平均市值补足的800家，以及 hk.js 里的 A+H 公司和港股通内的港股大公司。六个格子各是一个逻辑回归（34个特征都换成候选池里的百分位），景气格子用每年10月末的截面、股价格子用每个月末的截面；按年份留出检验和滚动检验都要“三次对两次”、样本不少于200个，才写正面或负面，否则写太难。门槛、逐年命中率和每家公司的理由都写进 nanyi.js。只依赖 numpy；换新的沪深300名单时改脚本开头的 CSI300 路径。
+- `make_yandi.py`：“烟蒂股”页的数据，只读已经生成的看数（市净率、净资产收益率、疑点、复权价……）、地图和港股快照，不需要原始行情。破净 = 市净率 < 1，统计只在看数的参照公司里做；“超额”相对同月全部参照公司的等权平均。算出页首的逐月破净家数、亏损公司的市净率、每年退市家数、今天的破净名单、每年5月起点的“命运”、2018年起每年买一筐的累计回报（含把缺年报公司按不同比例算作烟蒂的敏感性）、单只与一筐的分布、三年回报的拆解、回到净资产的时间、按特征分组的成绩、A+H 公司的H股市净率、银行的市净率与回报、练眼的题库（每年最多60道，种子固定），以及筛选用的全部“参照公司×月”破净行（zlib 压缩后 base64，格式见脚本里的 cols）。政策时间线、案例和“八种有毒的烟蒂”写在 `../assets/yandi-page.js` 里，不由脚本生成。
 - “国家队”页（../guojiadui.html）的历次出手、出处和几组报告里的数字写在 ../assets/guojiadui.js 开头的 S、EVENTS、ETF_ROWS 里，不由脚本生成；水位、涨跌和大小公司的分组由页面用 data.js 实时计算。改了这一页的文字后，从第11步（用字、字体）重新运行即可。
 - “发现好公司”页里的前沿卡片（学科、节点、判断）和高校专业数字写在 `../assets/faxian.js` 里，不由脚本生成。
 - 处理方法和已知问题见网页里的“资料与边界”和“发现好公司”页末的“口径与边界”。
