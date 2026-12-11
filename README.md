@@ -16,6 +16,7 @@
 **在线体验 · 持有一年：** https://wanglu2016.github.io/agu-jiangyu/yinian.html
 **在线体验 · 看数（每只股票的29项指标与分位）：** https://wanglu2016.github.io/agu-jiangyu/kanshu.html
 **在线体验 · 烟蒂股（破净公司的来历、成绩与陷阱）：** https://wanglu2016.github.io/agu-jiangyu/yandi.html
+**在线体验 · 表里（市盈率、市净率、换手率、净资产收益率、股息率背后的逻辑）：** https://wanglu2016.github.io/agu-jiangyu/biaoli.html
 **使用讲解视频（4分38秒）：** https://wanglu2016.github.io/agu-jiangyu/video.html （录制于加入候选国、海平面和后面几个页面之前）
 
 ![A股疆域图截图](assets/preview.jpg)
@@ -39,6 +40,8 @@
 ![看数截图](assets/preview-kanshu.jpg)
 
 ![烟蒂股截图](assets/preview-yandi.jpg)
+
+![表里截图](assets/preview-biaoli.jpg)
 
 ## 能做什么
 
@@ -231,9 +234,28 @@ GitHub Pages 只能放静态网页，记录所有玩家的对局需要一个数�
 
 退市或被吸收合并的公司大多没有年报，算不出市净率，不在“破净”里，所以破净组的结果偏乐观，页面单列了这种幸存者偏差的大小。政策、案例的概括和“八种有毒的烟蒂”由 AI（Claude）编写，出处逐条标在页面上；名单只是研究的起点，**不构成投资建议**。
 
+## 表里：五个数背后的底层逻辑
+
+[表里](https://wanglu2016.github.io/agu-jiangyu/biaoli.html)只讲行情软件上人人都看的五个数：市盈率、市净率、换手率、净资产收益率、股息率。不讲定义，用“看数”的数据（2013年5月以来每个月末的全部A股）和2010–2025年的年报，回答它们之间是什么关系、市场到底为什么付钱、好生意能好多久、哪个数能预告未来。五个数里真正独立的只有三个半：市净率 = 市盈率 × 净资产收益率，股息率 = 分红率 ÷ 市盈率，换手率描述的不是公司，是拿着它的人。下面的数字按2026年10月末的数据计算，页面上是实时算的。
+
+| 章 | 讲的是什么 | 图上的一个数字 |
+|---|---|---|
+| 页首 | 五个数今天在历史上的位置 | 整体法市盈率20.0倍、市净率1.52倍、回报率7.6%（比2013年以来99%的月份低）、股息率2.46%、一年换手3.5遍 |
+| 方程 | 市场只为一部分回报率付钱 | 回报率高一倍，市盈率平均只有另一家的0.61倍，市净率只高23%：市场默认高回报率会往下掉 |
+| 质量价 | 市场为“好生意”付的钱忽多忽少，而且会回头 | 回报率高一倍，市净率高多少：2015年6月3%，2021年4月38%；此后三年买高卖低，前者多赚22.9个百分点，后者亏14.3个百分点 |
+| 重力 | 高回报率会往下掉，掉多快看行业 | 回报率30%以上的公司，第二年中位数23.1%，五年后9.3%；20%以上的，五年后还守在15%以上的只有19%；家电、白酒守得住，煤炭、证券、石油石化守不住 |
+| 一元 | 留下的每一元，市场按回报率重新标价 | 2015年末到2025年末，2,578家公司净资产增加31.3万亿，市值只增加24.1万亿（每1元换0.77元）；跨过1元的门槛在回报率11%左右；附“留还是分”计算器 |
+| 分母 | 低市盈率常常是市场在预告利润要掉 | 市盈率最低的一成，第二年55%利润下滑，此后一年少赚2.7个百分点，三年多赚3.6个百分点；换成五年平均利润，两头拉得更开 |
+| 股息 | 唯一要公司掏现金的指标 | 全部A股（等权）含分红×3.85、不含×3.39；股息率最高一档此后三年多赚12.5个百分点，不分红的少赚6.2；股价跌出来的高股息三年只多赚0.5 |
+| 换手 | 换手率量的是人 | 最冷清的一成平均拿334个交易日，最热闹的一成18天，后者市净率、市盈率是前者的1.8倍、3.5倍，此后一年少赚8.2个百分点；同样大小的公司里也是这样 |
+| 赛马 | 谁能预告未来 | 每个月按指标排队、看此后回报的秩相关：净资产收益率一年−0.017（43%的月份为正），市净率+0.125、换手率+0.119；三年的尺度上，股息率每个月都说对了方向 |
+| 解剖 | 任选一只股票，把回报拆成生意、估值和分红 | 搜代码、名称或拼音首字母，选区间，看每股利润、市盈率（或每股净资产、市净率）和分红各贡献多少，以及它相对“同样回报率”的公司贵不贵 |
+
+股息率不是交易所公布的数，是用复权因子的跳动还原的现金分红（送转按总股本的变动扣除），本页核对过工商银行、贵州茅台、长江电力。日后退市的公司大多没有年报，不在“重力”“一元”“分母”的样本里，这几章偏乐观。解读由 AI（Claude）编写，都是历史统计，**不构成投资建议**。
+
 ## 下载
 
-- **离线版网页（约80 MB，其中看数的数据约70 MB）：** [agu-jiangyu-site.zip](https://github.com/wanglu2016/agu-jiangyu/raw/main/download/agu-jiangyu-site.zip)。解压后双击 `index.html`（地图）、`guanchao.html`（观潮）、`faxian.html`（发现好公司）、`zhencha.html`（财报侦探）、`ganggu.html`（港股通）、`guojiadui.html`（国家队）、`nanyi.html`（难易）、`chiyou.html`（持有一月）、`sanyue.html`（持有三月）、`yinian.html`（持有一年）、`kanshu.html`（看数）或 `yandi.html`（烟蒂股）即可使用，不需要安装任何软件；三个小游戏的排行榜需要联网。
+- **离线版网页（约80 MB，其中看数的数据约70 MB）：** [agu-jiangyu-site.zip](https://github.com/wanglu2016/agu-jiangyu/raw/main/download/agu-jiangyu-site.zip)。解压后双击 `index.html`（地图）、`guanchao.html`（观潮）、`faxian.html`（发现好公司）、`zhencha.html`（财报侦探）、`ganggu.html`（港股通）、`guojiadui.html`（国家队）、`nanyi.html`（难易）、`chiyou.html`（持有一月）、`sanyue.html`（持有三月）、`yinian.html`（持有一年）、`kanshu.html`（看数）、`yandi.html`（烟蒂股）或 `biaoli.html`（表里）即可使用，不需要安装任何软件；三个小游戏的排行榜需要联网。
 - **讲解视频（46 MB）：** [agu-jiangyu-guide.mp4](https://github.com/wanglu2016/agu-jiangyu/raw/main/video/agu-jiangyu-guide.mp4)，也可以在[视频页](https://wanglu2016.github.io/agu-jiangyu/video.html)点“下载视频”。
 - **全部源代码：** 页面右上角绿色的 **Code → Download ZIP**。
 
@@ -299,6 +321,7 @@ sanyue.html         “持有三月”小游戏（和持有一月共用脚本与
 yinian.html         “持有一年”小游戏（同上）
 kanshu.html         “看数”：每只股票的29项指标与分位（脚本在 assets/kanshu.js，数据在 assets/ks/）
 yandi.html          “烟蒂股”页面：破净公司的来历、成绩与陷阱（脚本在 assets/yandi-page.js，数据 assets/yandi.js 由 tools/make_yandi.py 从看数的数据算出）
+biaoli.html         “表里”页面：五个常用指标背后的逻辑（脚本在 assets/biaoli-page.js，数据 assets/biaoli.js 由 tools/make_biaoli.py 从看数和年报摘要算出）
 video.html          讲解视频页
 assets/             数据（data.js）、候选国版图（candidates.js）、GDP与名单（extra.js）、年报摘要与复权价（quality.js）、港股快照（hk.js）、“持有一月”题库（chiyou-data.js）和三个月、一年的答案（chiyou-ext.js）、看数的逐月指标（ks/：index.js 索引，s/ 每只股票一个文件，m/ 每个月一个文件）、绘图库、字体、图标与截图
 download/           离线版压缩包
@@ -306,4 +329,4 @@ video/              讲解视频
 tools/              数据处理脚本，见 tools/README.md
 ```
 
-本地运行：直接双击 `index.html`、`guanchao.html`、`faxian.html`、`zhencha.html`、`ganggu.html`、`guojiadui.html`、`nanyi.html`、`chiyou.html`、`sanyue.html`、`yinian.html`、`kanshu.html` 或 `yandi.html`；或在项目目录运行 `python3 -m http.server`，再打开 http://localhost:8000 。
+本地运行：直接双击 `index.html`、`guanchao.html`、`faxian.html`、`zhencha.html`、`ganggu.html`、`guojiadui.html`、`nanyi.html`、`chiyou.html`、`sanyue.html`、`yinian.html`、`kanshu.html`、`yandi.html` 或 `biaoli.html`；或在项目目录运行 `python3 -m http.server`，再打开 http://localhost:8000 。

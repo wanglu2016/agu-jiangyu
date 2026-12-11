@@ -1,5 +1,5 @@
 """打包离线版 → ../download/agu-jiangyu-site.zip
-包内是能双击打开的地图、“观潮”“发现好公司”“财报侦探”“港股通”“国家队”“难易”“持有一月”“持有三月”“持有一年”“看数”和“烟蒂股”十二页；讲解视频太大不放进包，页面里的视频链接改指向在线地址。
+包内是能双击打开的地图、“观潮”“发现好公司”“财报侦探”“港股通”“国家队”“难易”“持有一月”“持有三月”“持有一年”“看数”“烟蒂股”和“表里”十三页；讲解视频太大不放进包，页面里的视频链接改指向在线地址。
 """
 import os, re, zipfile
 H = os.path.dirname(os.path.abspath(__file__))
@@ -11,7 +11,7 @@ NOTE = """A股疆域图 · 离线版
 双击 index.html 打开地图；guanchao.html 是“观潮”，faxian.html 是“发现好公司”，
 zhencha.html 是“财报侦探”，ganggu.html 是“港股通”，guojiadui.html 是“国家队”，nanyi.html 是“难易”，
 chiyou.html、sanyue.html、yinian.html 是“持有一月”“持有三月”“持有一年”三个小游戏，
-kanshu.html 是“看数”，yandi.html 是“烟蒂股”。
+kanshu.html 是“看数”，yandi.html 是“烟蒂股”，biaoli.html 是“表里”。
 不需要安装任何软件；除了小游戏的排行榜，都不需要联网。
 需要较新的 Chrome、Edge、Safari 或 Firefox。
 
@@ -50,6 +50,10 @@ kanshu.html 是“看数”，yandi.html 是“烟蒂股”。
 H股为什么更便宜；附等待时间计算器、用真实历史练眼力的小测验（成绩存在这台电脑的浏览器里）
 和带历史同类成绩的筛选器。
 
+表里：市盈率、市净率、换手率、净资产收益率、股息率五个数背后的逻辑——它们之间的方程、
+市场为好生意付多少钱、回报率的重力、留下的一元值多少、哪个数能预告未来；
+最后一章可以任选一只股票，把它的回报拆成生意、估值和分红（读 assets/ks 里的数据）。
+
 在线版与讲解视频：https://wanglu2016.github.io/agu-jiangyu/
 源代码：https://github.com/wanglu2016/agu-jiangyu
 
@@ -74,6 +78,7 @@ with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
     z.writestr(TOP + 'yinian.html', page('yinian.html'))
     z.writestr(TOP + 'kanshu.html', page('kanshu.html'))
     z.writestr(TOP + 'yandi.html', page('yandi.html'))
+    z.writestr(TOP + 'biaoli.html', page('biaoli.html'))
     z.write(os.path.join(R, 'README.md'), TOP + 'README.md')
     for d, _, fs in sorted(os.walk(os.path.join(R, 'assets'))):
         for f in sorted(fs):
