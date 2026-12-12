@@ -17,6 +17,7 @@
 **在线体验 · 看数（每只股票的29项指标与分位）：** https://wanglu2016.github.io/agu-jiangyu/kanshu.html
 **在线体验 · 烟蒂股（破净公司的来历、成绩与陷阱）：** https://wanglu2016.github.io/agu-jiangyu/yandi.html
 **在线体验 · 表里（市盈率、市净率、换手率、净资产收益率、股息率背后的逻辑）：** https://wanglu2016.github.io/agu-jiangyu/biaoli.html
+**在线体验 · 体检（你的投资判断在赌什么，历史上赢过几次）：** https://wanglu2016.github.io/agu-jiangyu/tijian.html
 **使用讲解视频（4分38秒）：** https://wanglu2016.github.io/agu-jiangyu/video.html （录制于加入候选国、海平面和后面几个页面之前）
 
 ![A股疆域图截图](assets/preview.jpg)
@@ -42,6 +43,8 @@
 ![烟蒂股截图](assets/preview-yandi.jpg)
 
 ![表里截图](assets/preview-biaoli.jpg)
+
+![体检截图](assets/preview-tijian.jpg)
 
 ## 能做什么
 
@@ -253,9 +256,23 @@ GitHub Pages 只能放静态网页，记录所有玩家的对局需要一个数�
 
 股息率不是交易所公布的数，是用复权因子的跳动还原的现金分红（送转按总股本的变动扣除），本页核对过工商银行、贵州茅台、长江电力。日后退市的公司大多没有年报，不在“重力”“一元”“分母”的样本里，这几章偏乐观。解读由 AI（Claude）编写，都是历史统计，**不构成投资建议**。
 
+## 体检：你的投资判断在赌什么
+
+[体检](https://wanglu2016.github.io/agu-jiangyu/tijian.html)不讲指标，讲判断。用一句话写下一个买入理由：以多少倍市盈率买入哪个行业、回报率多少、去年利润增长多少、市值多大的公司，持有几年，期望年化多少。页面先由价格反推这个判断要求什么（利润要年增多少、不增发时回报率要多高、到期时市场还得给多少倍市盈率），再拿2013—2025年每年5月末的全部参照公司（44,520家次，含日后退市的）里“像它的公司”逐条对答案。下面的数字按2026年10月末的数据计算，页面上是实时算的。
+
+| 章 | 讲的是什么 | 图上的一个数字 |
+|---|---|---|
+| 拆 | 一个判断成立，等于几件事同时成立 | 回报率25%、40倍市盈率的食品饮料公司，期望五年年化10%：利润得每年涨10.5%，五年后市场还得给36.9倍市盈率；历史上两件事同时做到的3%–16%，回报达标的19%–27% |
+| 比 | “像它的公司”有好几种找法，几种找法说法不一就是“太难” | 11种参考类（全市场、同行业、规模、回报率、估值、增速及其组合），每格给估计和缺数据区间；点一行看各起点年份的结果和两头各5家公司 |
+| 三例 | 好公司、便宜货、高增长三种买入理由各在赌什么 | 破净银行：利润做到的85%，五年后市盈率守住的58%，回报达标与否几乎全看起点年份；高增长科技股：利润得每年涨34%，按“半导体”找约48%达标，按“80倍市盈率的公司”找只有一成上下 |
+| 基准 | 二十条常见说法，精确成命题后历史上成立过几次 | 回报率20%以上的公司此后五年每年守住15%的20%（全部公司3%）；去年高增长的公司此后五年保持15%以上增速的28%（全部公司30%）；“强者恒强”36%、“跌多了会反弹”37%（全部股票42%）；随便一只股票五年跑赢大盘32%、不亏钱51% |
+| 结语 | 外部视角 | 先看像它的公司通常怎样，再问它凭什么不一样 |
+
+判定是三值的：除“全市场”外、样本够大的参考类全部上界不超过三分之一，记“多半没做到”；全部下界不低于三分之二，记“多半做到了”；各类估计相差25个百分点以上，记“取决于拿谁比”；其余记“说不清”。日后退市的公司大多没有年报，按年报条件找“像它”的公司时看不见它们，页面按比例把它们分摊进来，给出敏感性区间。利润用的是归母净利润总额，增发会摊薄每股利润，所以“利润做到了”的比例偏乐观。文字由 AI（Claude）编写，都是历史统计，**不构成投资建议**。
+
 ## 下载
 
-- **离线版网页（约80 MB，其中看数的数据约70 MB）：** [agu-jiangyu-site.zip](https://github.com/wanglu2016/agu-jiangyu/raw/main/download/agu-jiangyu-site.zip)。解压后双击 `index.html`（地图）、`guanchao.html`（观潮）、`faxian.html`（发现好公司）、`zhencha.html`（财报侦探）、`ganggu.html`（港股通）、`guojiadui.html`（国家队）、`nanyi.html`（难易）、`chiyou.html`（持有一月）、`sanyue.html`（持有三月）、`yinian.html`（持有一年）、`kanshu.html`（看数）、`yandi.html`（烟蒂股）或 `biaoli.html`（表里）即可使用，不需要安装任何软件；三个小游戏的排行榜需要联网。
+- **离线版网页（约80 MB，其中看数的数据约70 MB）：** [agu-jiangyu-site.zip](https://github.com/wanglu2016/agu-jiangyu/raw/main/download/agu-jiangyu-site.zip)。解压后双击 `index.html`（地图）、`guanchao.html`（观潮）、`faxian.html`（发现好公司）、`zhencha.html`（财报侦探）、`ganggu.html`（港股通）、`guojiadui.html`（国家队）、`nanyi.html`（难易）、`chiyou.html`（持有一月）、`sanyue.html`（持有三月）、`yinian.html`（持有一年）、`kanshu.html`（看数）、`yandi.html`（烟蒂股）、`biaoli.html`（表里）或 `tijian.html`（体检）即可使用，不需要安装任何软件；三个小游戏的排行榜需要联网。
 - **讲解视频（46 MB）：** [agu-jiangyu-guide.mp4](https://github.com/wanglu2016/agu-jiangyu/raw/main/video/agu-jiangyu-guide.mp4)，也可以在[视频页](https://wanglu2016.github.io/agu-jiangyu/video.html)点“下载视频”。
 - **全部源代码：** 页面右上角绿色的 **Code → Download ZIP**。
 
@@ -322,6 +339,7 @@ yinian.html         “持有一年”小游戏（同上）
 kanshu.html         “看数”：每只股票的29项指标与分位（脚本在 assets/kanshu.js，数据在 assets/ks/）
 yandi.html          “烟蒂股”页面：破净公司的来历、成绩与陷阱（脚本在 assets/yandi-page.js，数据 assets/yandi.js 由 tools/make_yandi.py 从看数的数据算出）
 biaoli.html         “表里”页面：五个常用指标背后的逻辑（脚本在 assets/biaoli-page.js，数据 assets/biaoli.js 由 tools/make_biaoli.py 从看数和年报摘要算出）
+tijian.html         “体检”页面：把投资判断拆成命题、对照历史基准率（脚本在 assets/tijian-page.js，数据 assets/tijian.js 由 tools/make_tijian.py 从看数、地图和年报摘要算出）
 video.html          讲解视频页
 assets/             数据（data.js）、候选国版图（candidates.js）、GDP与名单（extra.js）、年报摘要与复权价（quality.js）、港股快照（hk.js）、“持有一月”题库（chiyou-data.js）和三个月、一年的答案（chiyou-ext.js）、看数的逐月指标（ks/：index.js 索引，s/ 每只股票一个文件，m/ 每个月一个文件）、绘图库、字体、图标与截图
 download/           离线版压缩包
@@ -329,4 +347,4 @@ video/              讲解视频
 tools/              数据处理脚本，见 tools/README.md
 ```
 
-本地运行：直接双击 `index.html`、`guanchao.html`、`faxian.html`、`zhencha.html`、`ganggu.html`、`guojiadui.html`、`nanyi.html`、`chiyou.html`、`sanyue.html`、`yinian.html`、`kanshu.html`、`yandi.html` 或 `biaoli.html`；或在项目目录运行 `python3 -m http.server`，再打开 http://localhost:8000 。
+本地运行：直接双击 `index.html`、`guanchao.html`、`faxian.html`、`zhencha.html`、`ganggu.html`、`guojiadui.html`、`nanyi.html`、`chiyou.html`、`sanyue.html`、`yinian.html`、`kanshu.html`、`yandi.html`、`biaoli.html` 或 `tijian.html`；或在项目目录运行 `python3 -m http.server`，再打开 http://localhost:8000 。

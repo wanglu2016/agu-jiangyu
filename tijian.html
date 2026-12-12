@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>体检 · A股疆域图</title>
+<meta name="description" content="投资逻辑体检：写下一个买入判断，页面由价格反推它要求利润和估值做到什么，再拿2013年以来A股的历史逐条对照，给出基准率、缺数据区间和三值判定；附三个典型判断和二十条常见说法的基准率。">
+<meta property="og:title" content="体检 · 你的投资判断在赌什么">
+<meta property="og:description" content="一个判断成立，等于几件事同时成立。先问价格要求什么，再看历史上像它的公司做到过几次。">
+<meta property="og:image" content="assets/preview-tijian.jpg">
+<meta name="theme-color" content="#e3e9e5">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}*{box-sizing:border-box;min-width:0}</style>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+/* 体检：一册“化验单”。纸是青瓷，线是墨；石绿是做到了，朱砂是没做到，金是那个关键的数。 */
+:root {
+  --sea: #e3e9e5; --water: #cdd8d1; --water-line: rgba(36, 60, 50, 0.20);
+  --panel: #f7f6f2; --panel-2: #edece6; --line: rgba(34, 42, 40, 0.13); --line-2: rgba(34, 42, 40, 0.28);
+  --fg: #1c2421; --fg-2: #47524e; --fg-3: #737d79;
+  --gold: #946715; --cinnabar: #b5452a; --malachite: #2f7a63; --ember: #3d5a98;
+  --band: rgba(148, 103, 21, 0.16);
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+  --sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sea: #121a17; --water: #1b2622; --water-line: rgba(200, 225, 214, 0.16);
+    --panel: #141917; --panel-2: #1c2220; --line: rgba(220, 236, 228, 0.11); --line-2: rgba(220, 236, 228, 0.26);
+    --fg: #e8ebe6; --fg-2: #b7c1bc; --fg-3: #89938e;
+    --gold: #dbb466; --cinnabar: #e8704f; --malachite: #79b9a0; --ember: #8aa6e6;
+    --band: rgba(219, 180, 102, 0.18); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --sea: #121a17; --water: #1b2622; --water-line: rgba(200, 225, 214, 0.16);
+  --panel: #141917; --panel-2: #1c2220; --line: rgba(220, 236, 228, 0.11); --line-2: rgba(220, 236, 228, 0.26);
+  --fg: #e8ebe6; --fg-2: #b7c1bc; --fg-3: #89938e;
+  --gold: #dbb466; --cinnabar: #e8704f; --malachite: #79b9a0; --ember: #8aa6e6;
+  --band: rgba(219, 180, 102, 0.18); color-scheme: dark;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { background: var(--panel); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.85; -webkit-font-smoothing: antialiased; overflow-x: clip; font-variant-numeric: tabular-nums; }
+a { color: var(--malachite); text-underline-offset: 3px; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* 顶栏（与其他页同一套） */
+#bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 max(18px, env(safe-area-inset-right, 0px)) 0 max(18px, env(safe-area-inset-left, 0px)); background: var(--panel); border-bottom: 1px solid var(--line-2); }
+#bar .home { font-family: var(--serif); font-weight: 600; letter-spacing: .18em; font-size: 14px; color: var(--fg-2); text-decoration: none; white-space: nowrap; }
+#bar .home b { color: var(--fg); font-weight: 900; margin-left: .6em; letter-spacing: .1em; }
+#bar nav { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+#bar nav::-webkit-scrollbar { display: none; }
+#bar nav a { padding: 6px 10px; font-size: 14px; color: var(--fg-2); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+#bar nav a:hover { color: var(--fg); }
+#bar .go { flex: none; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--malachite); color: var(--malachite); text-decoration: none; font-size: 13.5px; white-space: nowrap; }
+#bar .go:hover { background: var(--malachite); color: var(--panel); }
+#bar .go.alt { border-color: transparent; padding: 6px 4px; font-weight: 700; }
+#bar .go.alt:hover { background: transparent; color: var(--malachite); text-decoration: underline; }
+
+/* 页首：左边是题目，右边是你的判断 */
+#hero { background: var(--sea); border-bottom: 1px solid var(--line-2); }
+#hero .in { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 24px 56px; align-items: center; padding: clamp(28px, 6vh, 64px) max(22px, env(safe-area-inset-right, 0px)) clamp(28px, 6vh, 56px) max(22px, env(safe-area-inset-left, 0px)); }
+#hero .kick { font-size: 13px; letter-spacing: .2em; color: var(--gold); font-weight: 700; margin: 0 0 10px; }
+#hero h1 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(44px, 6.6vw, 84px); line-height: 1.08; letter-spacing: .12em; }
+#hero .lede { margin: 18px 0 0; max-width: 28em; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.9; color: var(--fg-2); }
+#hero .lede b { color: var(--fg); }
+#hero .how { margin: 14px 0 0; font-size: 13px; line-height: 1.75; color: var(--fg-3); max-width: 34em; }
+.form { background: var(--panel); border: 1px solid var(--line-2); border-radius: 14px; padding: clamp(16px, 2.4vw, 26px); }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; font-size: 13px; color: var(--fg-3); }
+.chip { border: 1px solid var(--line-2); background: transparent; border-radius: 999px; padding: 0 14px; min-height: 40px; font-size: 14px; color: var(--fg-2); }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--panel); border-color: var(--fg); }
+.sent { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(17px, 1.9vw, 21px); line-height: 2.35; }
+.sent input, .sent select { font-family: var(--sans); font-size: 16px; font-weight: 700; height: 40px; border: 0; border-bottom: 2px solid var(--fg); background: var(--panel-2); border-radius: 6px 6px 0 0; padding: 0 6px; text-align: center; vertical-align: baseline; }
+.sent input { width: 4.6em; }
+.sent select { text-align: left; max-width: 11em; }
+.quick { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin-top: 6px; font-size: 13px; color: var(--fg-3); }
+.quick button { min-height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line-2); background: transparent; font-size: 13px; color: var(--fg-2); }
+.quick button:hover { border-color: var(--fg-2); }
+.err { margin: 8px 0 0; color: var(--cinnabar); font-weight: 700; font-size: 14px; }
+
+/* 章节（与其他页同一套） */
+main { max-width: 1180px; margin: 0 auto; padding: 0 max(22px, env(safe-area-inset-right, 0px)) 0 max(22px, env(safe-area-inset-left, 0px)); }
+.ch { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 56px; padding: 64px 0 60px; border-bottom: 1px solid var(--line-2); }
+.ch > .txt { position: sticky; top: 76px; align-self: start; }
+.ch .step { font-size: 12.5px; letter-spacing: .16em; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
+.ch h2 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 56px; line-height: 1.05; letter-spacing: .12em; }
+.ch .claim { margin: 14px 0 0; font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.55; text-wrap: balance; }
+.ch .txt p { margin: 14px 0 0; color: var(--fg-2); }
+.ch .txt p b { color: var(--fg); font-weight: 700; }
+.ch .txt .note { font-size: 13px; line-height: 1.75; color: var(--fg-3); }
+.fig h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 17px; line-height: 1.5; }
+.fig .sub { margin: 2px 0 10px; font-size: 13px; color: var(--fg-3); line-height: 1.6; max-width: 52em; }
+.fig + .fig { margin-top: 40px; }
+.scrollx { overflow-x: auto; }
+
+/* 关键数 */
+.key { margin-top: 26px; border-top: 2px solid var(--fg); padding-top: 12px; }
+.key .big { font-family: var(--serif); font-weight: 900; font-size: clamp(64px, 8vw, 96px); line-height: 1; color: var(--gold); letter-spacing: -0.01em; }
+.key .cap { margin: 8px 0 0; font-family: var(--serif); font-weight: 600; font-size: 17px; line-height: 1.5; color: var(--fg); }
+.key .sub { margin: 6px 0 0; font-size: 13px; line-height: 1.7; color: var(--fg-3); }
+.ch .txt .sum { margin: 16px 0 0; font-size: 14.5px; line-height: 1.85; color: var(--fg-2); }
+.sum b { color: var(--fg); }
+.copy { margin-top: 14px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--malachite); background: transparent; color: var(--malachite); font-size: 13.5px; }
+.copy:hover { background: var(--malachite); color: var(--panel); }
+
+/* 命题与刻度 */
+ol.props { list-style: none; margin: 0; padding: 0; }
+ol.props li { padding: 14px 0 12px; border-top: 1px solid var(--line); }
+ol.props li:first-child { border-top: 2px solid var(--fg); }
+.ph { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+.ph b { font-family: var(--serif); font-weight: 900; font-size: 17px; letter-spacing: .02em; }
+.vd { display: inline-block; font-size: 12.5px; font-weight: 700; line-height: 1.6; padding: 1px 10px; border-radius: 999px; white-space: nowrap; border: 1.5px solid var(--line-2); color: var(--fg-3); }
+.vd.yes { background: var(--malachite); border-color: var(--malachite); color: var(--panel); }
+.vd.no { border-color: var(--cinnabar); color: var(--cinnabar); }
+.vd.split { border-style: dashed; border-color: var(--gold); color: var(--gold); }
+.scale { position: relative; height: 28px; margin: 8px 0 2px; }
+.scale .tr { position: absolute; left: 0; right: 0; top: 13px; height: 2px; background: var(--line-2); }
+.scale .t3 { position: absolute; top: 5px; width: 1px; height: 18px; background: var(--line-2); }
+.scale .iv { position: absolute; top: 8px; height: 12px; background: var(--band); border-radius: 3px; }
+.scale .dt { position: absolute; top: 9px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--fg-3); opacity: .75; }
+.scale .bt { position: absolute; top: 5px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--fg); border: 3px solid var(--panel); }
+.ax { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--fg-3); }
+.pn { margin: 4px 0 0; font-size: 13px; color: var(--fg-2); }
+.pn b { color: var(--fg); }
+.fx { margin: 14px 0 0; font-size: 13px; line-height: 1.75; color: var(--fg-3); }
+
+/* 参考类表 */
+table.dt { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 760px; }
+table.dt th { text-align: right; font-weight: 500; color: var(--fg-3); font-size: 12.5px; padding: 6px 8px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+table.dt td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.dt th:first-child, table.dt td:first-child { text-align: left; padding-left: 0; }
+table.dt th.l, table.dt td.l { text-align: left; }
+table.dt td small { display: block; font-size: 11.5px; color: var(--fg-3); line-height: 1.4; }
+table.dt td.how { font-size: 12.5px; color: var(--fg-3); max-width: 15em; line-height: 1.55; }
+table.dt td:first-child button { border: 0; background: transparent; padding: 0; text-align: left; font-weight: 700; color: var(--fg); min-height: 30px; }
+table.dt tbody tr.off td { color: var(--fg-3); }
+table.dt tbody tr.off td:first-child button { color: var(--fg-3); font-weight: 500; }
+table.dt tbody tr:hover td { background: var(--panel-2); }
+table.dt tbody tr.sel td { background: var(--band); }
+.twin { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px 30px; margin-top: 30px; }
+.twin h5 { margin: 0 0 2px; font-size: 13.5px; font-weight: 700; }
+.twin .sub { margin: 0 0 8px; font-size: 12.5px; color: var(--fg-3); line-height: 1.6; }
+.yrs { display: grid; gap: 5px; }
+.yr { display: grid; grid-template-columns: 3em minmax(0, 1fr) 5.4em; gap: 10px; align-items: center; font-size: 13px; }
+.yr .b { height: 12px; background: var(--panel-2); border-radius: 2px; overflow: hidden; }
+.yr .b i { display: block; height: 100%; background: var(--malachite); }
+.yr span:last-child { color: var(--fg-3); text-align: right; }
+ul.ex { list-style: none; margin: 4px 0 14px; padding: 0; font-size: 13px; }
+ul.ex li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+ul.ex li .c { font-size: 11.5px; color: var(--fg-3); margin-left: 6px; }
+ul.ex li > span:last-child { color: var(--fg-3); }
+
+/* 三例 */
+.cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 26px; }
+.case { padding: 14px 0 18px; border-top: 2px solid var(--fg); display: flex; flex-direction: column; gap: 8px; }
+.case h4 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 20px; letter-spacing: .06em; }
+.case .q { margin: 0; font-size: 13.5px; color: var(--fg-2); line-height: 1.75; }
+.case dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; margin: 4px 0 0; font-size: 13.5px; }
+.case dt { color: var(--fg-3); }
+.case dd { margin: 0; text-align: right; font-weight: 700; }
+.case p.t { margin: 0; font-size: 13.5px; line-height: 1.8; color: var(--fg-2); }
+.case button { margin-top: auto; align-self: flex-start; min-height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--malachite); background: transparent; color: var(--malachite); font-size: 13.5px; }
+.case button:hover { background: var(--malachite); color: var(--panel); }
+
+/* 基准率之书 */
+.bk { border-top: 2px solid var(--fg); margin-top: 10px; }
+.bk details { border-bottom: 1px solid var(--line); }
+.bk summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 2fr) minmax(0, 1.2fr) 11.5em; gap: 4px 18px; padding: 12px 0; align-items: center; }
+.bk summary::-webkit-details-marker { display: none; }
+.bk summary:hover { background: var(--panel-2); }
+.bk .s { font-family: var(--serif); font-weight: 900; font-size: 16px; letter-spacing: .04em; }
+.bk .p { font-size: 12.5px; color: var(--fg-3); line-height: 1.6; }
+.bk .nb { font-size: 12.5px; color: var(--fg-3); line-height: 1.6; }
+.bk .nb b { color: var(--fg); }
+.bk .v { text-align: right; }
+.bk .in { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 30px; padding: 2px 0 16px; }
+.bars { display: grid; gap: 4px; font-size: 13px; }
+.bars div { display: grid; grid-template-columns: 7.4em minmax(0, 1fr) 3.2em; gap: 8px; align-items: center; }
+.bars i { display: block; height: 10px; border-radius: 2px; background: var(--fg-2); }
+.bars span:last-child { text-align: right; color: var(--fg-3); }
+.filt { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 6px; }
+
+/* 结语 */
+ol.take { margin: 0; padding: 0; list-style: none; counter-reset: t; }
+ol.take li { counter-increment: t; position: relative; padding: 14px 0 14px 3.2em; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.85; color: var(--fg-2); }
+ol.take li:first-child { border-top: 2px solid var(--fg); }
+ol.take li::before { content: counter(t); position: absolute; left: 0; top: 10px; font-family: var(--serif); font-weight: 900; font-size: 28px; color: var(--gold); }
+ol.take li b { color: var(--fg); font-family: var(--serif); font-weight: 900; letter-spacing: .04em; margin-right: .3em; }
+
+.pager { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; max-width: 1180px; margin: 0 auto; padding: 32px max(22px, env(safe-area-inset-right, 0px)) 0 max(22px, env(safe-area-inset-left, 0px)); }
+.pager a { display: block; border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 16px; text-decoration: none; color: var(--fg); }
+.pager a:hover { border-color: var(--malachite); }
+.pager .k { font-size: 12px; color: var(--fg-3); }
+.pager b { font-family: var(--serif); font-size: 18px; font-weight: 900; letter-spacing: .08em; }
+.pager span { display: block; font-size: 12.5px; color: var(--fg-2); margin-top: 2px; }
+footer { max-width: 1180px; margin: 0 auto; padding: 40px max(22px, env(safe-area-inset-right, 0px)) 64px max(22px, env(safe-area-inset-left, 0px)); font-size: 13px; line-height: 1.8; color: var(--fg-3); }
+footer h2 { font-family: var(--serif); font-size: 17px; color: var(--fg); margin: 0 0 8px; }
+footer ul { margin: 0; padding-left: 1.2em; max-width: 64em; }
+footer p { margin: 14px 0 0; }
+.loading { color: var(--fg-3); font-size: 14px; }
+
+@media (max-width: 900px) {
+  #hero .in { grid-template-columns: 1fr; }
+  .ch { display: block; padding: 44px 0 40px; }
+  .ch > .txt { position: static; margin-bottom: 24px; }
+  .ch h2 { font-size: 44px; }
+  .ch .claim { font-size: 19px; }
+  #bar { gap: 8px; }
+  #bar .home span { display: none; }
+  #bar .home b { margin-left: 0; }
+  #bar .go.alt { display: none; }
+  .bk summary { grid-template-columns: minmax(0, 1fr) auto; }
+  .bk summary .sc, .bk summary .nb { grid-column: 1 / -1; }
+  .bk summary .v { grid-row: 1; grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header id="bar">
+  <a class="home" href="index.html"><span>A股疆域图</span><b>体检</b></a>
+  <nav aria-label="章节">
+    <a href="#chai">拆</a><a href="#bi">比</a><a href="#sanli">三例</a><a href="#jizhun">基准</a><a href="#jieyu">结语</a>
+  </nav>
+  <a class="go alt" href="biaoli.html">表里</a>
+  <a class="go alt" href="nanyi.html">难易</a>
+  <a class="go" href="index.html">打开地图</a>
+</header>
+
+<section id="hero" aria-label="写下你的判断">
+  <div class="in">
+    <div>
+      <p class="kick">价格反推 · 参考类 · 三值判定</p>
+      <h1>体检</h1>
+      <p class="lede">写下你的判断。它会被拆成几条能对答案的命题，再拿A股2013年以来的历史逐条对照：<b>你在赌什么，历史上这种赌赢过几次</b>。</p>
+      <p class="how">每年5月末一个起点，只用当时已经披露的年报；样本是当天的全部参照公司，含日后退市的。数字由页面当场计算，文字由 AI 写成，会错，也会过时，不构成投资建议。</p>
+    </div>
+    <div class="form">
+      <div class="presets"><span>载入一个例子</span><span id="presets"></span></div>
+      <p class="sent">
+        以 <input id="pe" inputmode="decimal" aria-label="现在的市盈率"> 倍市盈率，买入
+        <select id="sec" aria-label="行业"></select> 行业一家净资产收益率 <input id="roe" inputmode="decimal" aria-label="去年净资产收益率">%、去年利润增长 <input id="g" inputmode="decimal" aria-label="去年利润增速">%、市值约 <input id="cap" inputmode="decimal" aria-label="市值，亿元"> 亿元的公司，持有 <select id="n" aria-label="持有年数"><option value="3">3</option><option value="5">5</option><option value="10">10</option></select> 年，期望年化回报 <input id="r" inputmode="decimal" aria-label="期望年化回报">%。假设分红率 <input id="d" inputmode="decimal" aria-label="分红率">%，到期时市盈率 <input id="pen" inputmode="decimal" aria-label="到期时的市盈率"> 倍。
+      </p>
+      <div class="quick"><span>到期市盈率</span><button type="button" id="qKeep">保持现在</button><button type="button" id="qHist">2013年以来全市场中位数</button><button type="button" id="qSec">行业现在的中位数</button></div>
+      <p class="err" id="err" hidden></p>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="ch" id="chai">
+    <div class="txt">
+      <div class="step">第一步 · 精确化</div>
+      <h2>拆</h2>
+      <p class="claim">一个判断成立，等于几件事同时成立。先问价格要求什么，再问公司做不做得到。</p>
+      <div class="key">
+        <div class="big" id="kBig">…</div>
+        <p class="cap" id="kCap">正在载入历史数据</p>
+        <p class="sub" id="kSub"></p>
+      </div>
+      <p class="sum" id="sum"></p>
+      <button class="copy" id="copy" type="button" hidden>复制这份体检</button>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>你的判断等于下面几件事</h3>
+        <p class="sub">每条下面的刻度：黑点是最贴近的参考类，灰点是其余参考类，金色带是缺数据区间；两条竖线在三分之一和三分之二。</p>
+        <ol class="props" id="props"><li class="loading" id="prog">正在载入历史数据……</li></ol>
+        <p class="fx" id="fx"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="bi">
+    <div class="txt">
+      <div class="step">第二步 · 参考类</div>
+      <h2>比</h2>
+      <p class="claim">“像它的公司”有好几种找法。几种找法说法一致，基准率才可靠；差得很远，就是“太难”。</p>
+      <p>按行业、规模、回报率、估值、增速找，各有道理。你认为它首先是“一家半导体公司”，还是首先是“一家八十倍市盈率的公司”，答案可以差好几倍。这个问题历史替你回答不了，但它会告诉你，你的答案取决于这个选择。</p>
+      <p class="note">点表格里的一行，看这一类公司在各个起点年份的结果和具体是谁。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>换一种“像它”，答案会不会变</h3>
+        <p class="sub">每格上面是估计，下面是缺数据区间。灰色的行样本太少（不到30家次或10家公司），不参与判定。</p>
+        <div class="scrollx"><table class="dt" id="tbl"><thead><tr><th>参考类</th><th class="l">怎么算相似</th><th>家次 / 公司</th><th>① 利润</th><th>② 回报率</th><th>③ 估值</th><th>①且③</th><th>④ 回报</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div class="twin">
+        <div><h5 id="dt1">各起点年份</h5><p class="sub" id="dt1s"></p><div class="yrs" id="yrs"></div></div>
+        <div><h5 id="dt2">具体是谁</h5><p class="sub" id="dt2s"></p><div id="exs"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="sanli">
+    <div class="txt">
+      <div class="step">三个典型判断</div>
+      <h2>三例</h2>
+      <p class="claim">好公司、便宜货、高增长，三种最常见的买入理由，各自在赌什么。</p>
+      <p>数字由页面当场算出。按“代入体检”，可以回到上面改条件。</p>
+    </div>
+    <div class="viz"><div class="cases" id="cases"><p class="loading">正在载入……</p></div></div>
+  </section>
+
+  <section class="ch" id="jizhun">
+    <div class="txt">
+      <div class="step">基准率之书</div>
+      <h2>基准</h2>
+      <p class="claim">二十条常见说法，精确成能对答案的命题以后，历史上成立过几次。</p>
+      <p>每条都在2013—2025年每年5月末的全部参照公司里数一数。旁边的“全部公司”是同一个结局在所有公司里的比例：说法若是“更容易”“更危险”，要和它比，而不是和一半比。</p>
+      <p class="note">点开一条，看按规模和行业大类的分解。</p>
+    </div>
+    <div class="viz">
+      <div class="filt" id="filt"></div>
+      <div class="bk" id="bk"><p class="loading" style="padding:12px 0">正在载入……</p></div>
+    </div>
+  </section>
+
+  <section class="ch" id="jieyu">
+    <div class="txt">
+      <div class="step">结语</div>
+      <h2>外部视角</h2>
+      <p class="claim">先看像它的公司通常怎样，再问它凭什么不一样。</p>
+    </div>
+    <div class="viz">
+      <ol class="take">
+        <li><b>先问价格要求什么，再问公司好不好。</b>好公司配上高价格，要利润和估值两件事同时做到；回报率25%、40倍市盈率的公司，历史上两件事一起做到的不到两成。</li>
+        <li><b>找最弱的一环。</b>一个判断由几条命题串起来，整笔买卖的成败取决于最难的那一条，而不是你最有把握的那一条。</li>
+        <li><b>参考类各说各话，就是“太难”。</b>不同的“像它”给出差距很大的答案时，诚实的结论是历史给不出答案，你押的其实是“它属于哪一类”。</li>
+        <li><b>生意的持续性比直觉弱。</b>回报率20%以上的公司，此后五年每年守住15%的只有两成；去年高增长的公司，此后五年保持高增长的比例和全部公司差不多。</li>
+        <li><b>涨跌本身几乎不提供优势。</b>“强者恒强”和“跌多了会反弹”在A股都不成立；随便一只股票拿五年，跑赢大盘的只有三成左右，因为少数大赢家撑起了大盘。</li>
+        <li><b>便宜和干净有一点点用。</b>低市盈率、破净的公司跑赢大盘的比例比全部公司高约十个百分点，财报疑点多的公司日后亏损的比例高得多。但一点点优势要靠很多次下注才兑现，单押一只仍然多半输。下一站：<a href="biaoli.html">表里</a>、<a href="yandi.html">烟蒂股</a>、<a href="nanyi.html">难易</a>。</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<nav class="pager" aria-label="其他页面">
+  <a href="index.html"><div class="k">地图</div><b>A股疆域图</b><span>二十六年的行业版图</span></a>
+  <a href="guanchao.html"><div class="k">规律</div><b>观潮</b><span>从地图里读出的六条规律</span></a>
+  <a href="faxian.html"><div class="k">把注意力放在哪里</div><b>发现好公司</b><span>学科、产业、公司、价格筛四遍</span></a>
+  <a href="zhencha.html"><div class="k">先排除谁</div><b>财报侦探</b><span>财务指标与财报里的线索</span></a>
+  <a href="yandi.html"><div class="k">便宜货的学校</div><b>烟蒂股</b><span>破净公司的来历、成绩与陷阱</span></a>
+  <a href="biaoli.html"><div class="k">五个数的底层</div><b>表里</b><span>市盈率、市净率、换手率、回报率、股息率</span></a>
+  <a href="nanyi.html"><div class="k">要、不要、太难</div><b>难易</b><span>一千多家公司放进六个格子</span></a>
+  <a href="kanshu.html"><div class="k">查数字</div><b>看数</b><span>每只股票的29项指标与分位</span></a>
+</nav>
+
+<footer>
+  <h2>口径与边界</h2>
+  <ul>
+    <li>数据来自本项目的“看数”（2013年5月到 <span class="lastM"></span> 每个月末的指标与含分红的复权价）、地图的逐月行业和2010–2025年报摘要。每年5月末是一个起点，只用当时已经披露的上一年年报；样本是当天的参照公司（上市满一年、当天有交易），含日后退市的，共 <span id="nRows"></span> 家次（同一家公司在不同年份各算一次）。</li>
+    <li>回报含分红。期间退市的公司按最后一个交易日的价格计，这偏乐观，所以区间的下界把这些“成功”按失败算。“大盘”是图上全部公司按市值加权、买入后不再调整；单只股票跑赢它的比例天然低于一半，因为少数大赢家把大盘撑了上去。</li>
+    <li><b>价格反推：</b>年化回报 ≈（1 + 利润增速）×（到期市盈率 ÷ 现在市盈率）^(1/年数) − 1 + 股息率，股息率 = 分红率 ÷ √（现在市盈率 × 到期市盈率），由期望回报反解出①要求的利润增速，误差在半个百分点上下。②由会计恒等式推出：不增发时，利润只能靠留下的那部分增长，平均回报率至少要到 增速 ÷（1 − 分红率）。利润用的是归母净利润总额，增发会摊薄每股利润，所以①的成功率偏乐观。市盈率是静态的。</li>
+    <li><b>缺数据区间：</b>年报摘要只覆盖到今天还在上市的公司，日后退市的公司（每个起点约5%–8%）没有年报，按年报条件找“像它”的公司时看不见它们。页面按本类在有年报公司里的占比把它们分摊进来：估计值按它们的平均结局计（回报是知道的），区间取最坏和最好的结局。这是敏感性区间，不是严格的界：退市公司多半是差公司，在高质量的参考类里真实占比应当更低。</li>
+    <li><b>三值判定：</b>只看除“全市场”外、样本不少于30家次且10家公司的参考类。全部上界不超过三分之一，记“多半没做到”；全部下界不低于三分之二，记“多半做到了”；各类估计相差25个百分点以上，记“取决于拿谁比”；其余记“说不清”。门槛和“难易”页的“三次对两次”同一个意思。</li>
+    <li>五年窗口逐年起步、互相重叠，真正独立的经验只有十来个起点年份，所以要看“各起点年份”差多少。十年期只有4个起点，也看不到十年后的估值和回报。基准率说的是“像它的公司”，不是这一家；它回答你在赌什么、这种赌历史上赢过几次，不告诉你该不该买。</li>
+    <li>各章的文字由 AI（Claude）编写，会错，也会过时；这些都是历史统计，不代表未来，<b>不构成投资建议</b>。你的输入只存在这台设备的浏览器里。</li>
+  </ul>
+  <p>本页不构成投资建议。 <a href="index.html">回到地图</a> · <a href="guanchao.html">观潮</a> · <a href="faxian.html">发现好公司</a> · <a href="zhencha.html">财报侦探</a> · <a href="yandi.html">烟蒂股</a> · <a href="biaoli.html">表里</a> · <a href="ganggu.html">港股通</a> · <a href="guojiadui.html">国家队</a> · <a href="nanyi.html">难易</a> · <a href="chiyou.html">持有一月</a> · <a href="sanyue.html">持有三月</a> · <a href="yinian.html">持有一年</a> · <a href="kanshu.html">看数</a> · <a href="https://github.com/wanglu2016/agu-jiangyu" target="_blank" rel="noopener">源代码、数据来源与离线版</a></p>
+</footer>
+
+<script src="assets/tijian.js"></script>
+<script src="assets/tijian-page.js"></script>
+</body>
+</html>
