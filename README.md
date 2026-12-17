@@ -18,6 +18,7 @@
 **在线体验 · 烟蒂股（破净公司的来历、成绩与陷阱）：** https://wanglu2016.github.io/agu-jiangyu/yandi.html
 **在线体验 · 表里（市盈率、市净率、换手率、净资产收益率、股息率背后的逻辑）：** https://wanglu2016.github.io/agu-jiangyu/biaoli.html
 **在线体验 · 体检（你的投资判断在赌什么，历史上赢过几次）：** https://wanglu2016.github.io/agu-jiangyu/tijian.html
+**在线体验 · 分红（A股与H股的分红账本：谁分、分多少、到手多少）：** https://wanglu2016.github.io/agu-jiangyu/fenhong.html
 **使用讲解视频（4分38秒）：** https://wanglu2016.github.io/agu-jiangyu/video.html （录制于加入候选国、海平面和后面几个页面之前）
 
 ![A股疆域图截图](assets/preview.jpg)
@@ -45,6 +46,8 @@
 ![表里截图](assets/preview-biaoli.jpg)
 
 ![体检截图](assets/preview-tijian.jpg)
+
+![分红截图](assets/preview-fenhong.jpg)
 
 ## 能做什么
 
@@ -270,9 +273,27 @@ GitHub Pages 只能放静态网页，记录所有玩家的对局需要一个数�
 
 判定是三值的：除“全市场”外、样本够大的参考类全部上界不超过三分之一，记“多半没做到”；全部下界不低于三分之二，记“多半做到了”；各类估计相差25个百分点以上，记“取决于拿谁比”；其余记“说不清”。日后退市的公司大多没有年报，按年报条件找“像它”的公司时看不见它们，页面按比例把它们分摊进来，给出敏感性区间。利润用的是归母净利润总额，增发会摊薄每股利润，所以“利润做到了”的比例偏乐观。文字由 AI（Claude）编写，都是历史统计，**不构成投资建议**。
 
+## 分红：钱回到股东手里的那段路
+
+[分红](https://wanglu2016.github.io/agu-jiangyu/fenhong.html)跟着现金分红走一遍：A股公司一年分出多少、又从股东那里拿走多少，钱集中在谁手里，分红率为什么扎堆，什么时候发，能不能持续，分红的公司后来跑得怎样，同一笔股息在A股和港股为什么不一样，最后可以查任何一家公司的分红账。看数没有分红字段，现金分红由复权价里的除息还原，2024、2025年合计2.42、2.64万亿元，与交易所、数据商公布的数相差不到1%。下面的数字按2026年10月末的数据和11月13日的两地股价计算，页面上是实时算的。
+
+| 章 | 讲的是什么 | 图上的一个数字 |
+|---|---|---|
+| 页首 | 近12个月分出多少 | 2025年11月到2026年10月，3,253家公司分出2.66万亿元；2025财年整体分红率46%，市值加权股息率2.45% |
+| 账本 | 分给股东的钱 vs 从股东那里拿的钱（IPO、增发、配股等，估算） | 实体公司2015年每分1元就拿走3.5元；2024年反过来，每拿1元分出3.2元；2023–2025年连续分得比拿得多，此前只有2018年一次 |
+| 集中 | 谁在分 | 前10家公司分出34%（它们只占市值的21%），前100家68%；分过红的公司里排在后一半的合计只分出2.4%；银行一个行业分出28% |
+| 三成线 | 分红率为什么扎堆在30% | 分红率落在29%–31%的家次是两侧每一档平均的约1.8倍：2006年再融资要求三年累计分红不少于20%，2008年提高到30%，2013年起上交所要求低于30%须说明；全市场分红率从2013财年的34%升到2025财年的46% |
+| 日历 | 一年一次变成一年几次 | 2014年6、7月实施了全年79%的分红，2025年只有46%，1月、12月各占一成；一年分红两次以上的公司从2023年的207家到2025年的919家 |
+| 底气 | 能不能持续 | 连续分红1年的公司下一年还分的73%，10年以上的95%；分红超过当年利润的，下一年68%减少、29%停发；这样的盈利公司从2013财年的81家增加到2025财年的298家 |
+| 回报 | 分红与此后的股价 | 每年8月末分组，持有三年：分红的公司平均超额+4.1个百分点，不分红的−8.5，8个起点里不分红的每次都跑输；减少分红的公司此后反而平均+5.8；高股息一档的股息率从2018年1月的2.29%（国债3.91%）到2025年10月的4.01%（国债1.80%） |
+| 两地 | A+H 同一笔股息，两地到手多少 | 有分红的164家A+H公司，A股溢价中位数62%，H股股息率中位数是A股的1.62倍；按20%的税算，溢价超过25%港股通到手才更多（约28%税率的红筹要39%），A股持有满一年免税时，146家仍是港股通到手更多 |
+| 查账 | 任选一家公司 | 每个财年的分红与净利润、累计分出去的钱与从股东那里拿的钱、逐月股息率；A+H公司另给H股股息率与港股通扣税后的到手股息率 |
+
+“从股东那里拿的钱”是估算（年末归母净资产 − 年初 − 当年净利润 + 当年现金分红），包括IPO、增发、配股、发股收购、到香港上市，扣掉回购，也混进了汇率折算等其他综合收益；金融业另列。A+H两地股价、港股大公司的股息率来自“港股通”页的快照。股息红利的税：A股持有超过一年免税、一个月到一年10%、不满一个月20%；港股通个人投资者H股20%，被认定为中国居民企业的红筹约28%。解读由 AI（Claude）编写，都是历史统计，**不构成投资建议**。
+
 ## 下载
 
-- **离线版网页（约80 MB，其中看数的数据约70 MB）：** [agu-jiangyu-site.zip](https://github.com/wanglu2016/agu-jiangyu/raw/main/download/agu-jiangyu-site.zip)。解压后双击 `index.html`（地图）、`guanchao.html`（观潮）、`faxian.html`（发现好公司）、`zhencha.html`（财报侦探）、`ganggu.html`（港股通）、`guojiadui.html`（国家队）、`nanyi.html`（难易）、`chiyou.html`（持有一月）、`sanyue.html`（持有三月）、`yinian.html`（持有一年）、`kanshu.html`（看数）、`yandi.html`（烟蒂股）、`biaoli.html`（表里）或 `tijian.html`（体检）即可使用，不需要安装任何软件；三个小游戏的排行榜需要联网。
+- **离线版网页（约80 MB，其中看数的数据约70 MB）：** [agu-jiangyu-site.zip](https://github.com/wanglu2016/agu-jiangyu/raw/main/download/agu-jiangyu-site.zip)。解压后双击 `index.html`（地图）、`guanchao.html`（观潮）、`faxian.html`（发现好公司）、`zhencha.html`（财报侦探）、`ganggu.html`（港股通）、`guojiadui.html`（国家队）、`nanyi.html`（难易）、`chiyou.html`（持有一月）、`sanyue.html`（持有三月）、`yinian.html`（持有一年）、`kanshu.html`（看数）、`yandi.html`（烟蒂股）、`biaoli.html`（表里）、`tijian.html`（体检）或 `fenhong.html`（分红）即可使用，不需要安装任何软件；三个小游戏的排行榜需要联网。
 - **讲解视频（46 MB）：** [agu-jiangyu-guide.mp4](https://github.com/wanglu2016/agu-jiangyu/raw/main/video/agu-jiangyu-guide.mp4)，也可以在[视频页](https://wanglu2016.github.io/agu-jiangyu/video.html)点“下载视频”。
 - **全部源代码：** 页面右上角绿色的 **Code → Download ZIP**。
 
@@ -340,6 +361,7 @@ kanshu.html         “看数”：每只股票的29项指标与分位（脚本�
 yandi.html          “烟蒂股”页面：破净公司的来历、成绩与陷阱（脚本在 assets/yandi-page.js，数据 assets/yandi.js 由 tools/make_yandi.py 从看数的数据算出）
 biaoli.html         “表里”页面：五个常用指标背后的逻辑（脚本在 assets/biaoli-page.js，数据 assets/biaoli.js 由 tools/make_biaoli.py 从看数和年报摘要算出）
 tijian.html         “体检”页面：把投资判断拆成命题、对照历史基准率（脚本在 assets/tijian-page.js，数据 assets/tijian.js 由 tools/make_tijian.py 从看数、地图和年报摘要算出）
+fenhong.html        “分红”页面：A股与H股的分红账本（脚本在 assets/fenhong-page.js，数据 assets/fenhong.js 由 tools/make_fenhong.py 从看数、年报摘要和港股快照算出）
 video.html          讲解视频页
 assets/             数据（data.js）、候选国版图（candidates.js）、GDP与名单（extra.js）、年报摘要与复权价（quality.js）、港股快照（hk.js）、“持有一月”题库（chiyou-data.js）和三个月、一年的答案（chiyou-ext.js）、看数的逐月指标（ks/：index.js 索引，s/ 每只股票一个文件，m/ 每个月一个文件）、绘图库、字体、图标与截图
 download/           离线版压缩包
@@ -347,4 +369,4 @@ video/              讲解视频
 tools/              数据处理脚本，见 tools/README.md
 ```
 
-本地运行：直接双击 `index.html`、`guanchao.html`、`faxian.html`、`zhencha.html`、`ganggu.html`、`guojiadui.html`、`nanyi.html`、`chiyou.html`、`sanyue.html`、`yinian.html`、`kanshu.html`、`yandi.html`、`biaoli.html` 或 `tijian.html`；或在项目目录运行 `python3 -m http.server`，再打开 http://localhost:8000 。
+本地运行：直接双击 `index.html`、`guanchao.html`、`faxian.html`、`zhencha.html`、`ganggu.html`、`guojiadui.html`、`nanyi.html`、`chiyou.html`、`sanyue.html`、`yinian.html`、`kanshu.html`、`yandi.html`、`biaoli.html`、`tijian.html` 或 `fenhong.html`；或在项目目录运行 `python3 -m http.server`，再打开 http://localhost:8000 。

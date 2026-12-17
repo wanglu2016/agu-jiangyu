@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>分红 · A股疆域图</title>
+<meta name="description" content="从分红角度看A股和H股上市公司：A股公司一年分出多少、从股东那里拿走多少，分红集中在谁手里，分红率为什么扎堆在30%，一年多次分红，连续分红与减少分红，分红与此后的股价，A+H两地的股息与税，以及任选一家公司查它的分红账。数据由页面实时计算。">
+<meta property="og:title" content="分红 · 钱回到股东手里的那段路">
+<meta property="og:description" content="A股实体公司从2023年起才连续分得比拿得多；分红率扎堆在监管画的30%线上；同一笔股息，A股持有满一年免税，港股通个人要交20%。">
+<meta property="og:image" content="assets/preview-fenhong.jpg">
+<meta name="theme-color" content="#ebe5d8">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+/* 分红：一本“账簿”。纸是米黄，金是分红，靛蓝是从股东那里拿的钱，青是港股，紫是税；青绿是赚，朱红是亏。 */
+:root {
+  --sea: #ebe5d8; --water: #d9d0bd; --water-2: #cdc2ab; --water-line: rgba(70, 56, 30, 0.20);
+  --panel: #f8f5ee; --panel-2: #efeadf; --line: rgba(48, 40, 26, 0.13); --line-2: rgba(48, 40, 26, 0.28);
+  --fg: #221d14; --fg-2: #51493a; --fg-3: #7d7465;
+  --gold: #946818; --cinnabar: #b5452a; --malachite: #2f7a63; --ember: #b07d1e;
+  --c1: #b07d1e; --c2: #8a8579; --c3: #1f7a78; --c4: #3b5b8c; --mute: #b3ab9b;
+  --div: #b07d1e; --raise: #3b5b8c; --hk: #1f7a78; --tax: #8a4f7d;
+  --band: rgba(176, 125, 30, 0.10);
+  --pos: 47, 122, 99; --neg: 181, 69, 42;
+  --tip: rgba(34, 29, 20, 0.95); --tip-fg: #f5f1e6;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+  --sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sea: #17140f; --water: #241f17; --water-2: #2c261c; --water-line: rgba(230, 215, 185, 0.18);
+    --panel: #1b1812; --panel-2: #241f18; --line: rgba(240, 228, 205, 0.11); --line-2: rgba(240, 228, 205, 0.26);
+    --fg: #ece6d8; --fg-2: #c2b9a6; --fg-3: #968d7b;
+    --gold: #e0b45a; --cinnabar: #e8704f; --malachite: #79b9a0; --ember: #e0b45a;
+    --c1: #e0b45a; --c2: #a09b90; --c3: #5fbfb8; --c4: #8aa8dc; --mute: #5e5748;
+    --div: #e0b45a; --raise: #8aa8dc; --hk: #5fbfb8; --tax: #c98ab8;
+    --band: rgba(224, 180, 90, 0.13);
+    --pos: 121, 185, 160; --neg: 232, 112, 79;
+    --tip: rgba(236, 230, 216, 0.97); --tip-fg: #1b1812; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --sea: #17140f; --water: #241f17; --water-2: #2c261c; --water-line: rgba(230, 215, 185, 0.18);
+  --panel: #1b1812; --panel-2: #241f18; --line: rgba(240, 228, 205, 0.11); --line-2: rgba(240, 228, 205, 0.26);
+  --fg: #ece6d8; --fg-2: #c2b9a6; --fg-3: #968d7b;
+  --gold: #e0b45a; --cinnabar: #e8704f; --malachite: #79b9a0; --ember: #e0b45a;
+  --c1: #e0b45a; --c2: #a09b90; --c3: #5fbfb8; --c4: #8aa8dc; --mute: #5e5748;
+  --div: #e0b45a; --raise: #8aa8dc; --hk: #5fbfb8; --tax: #c98ab8;
+  --band: rgba(224, 180, 90, 0.13);
+  --pos: 121, 185, 160; --neg: 232, 112, 79;
+  --tip: rgba(236, 230, 216, 0.97); --tip-fg: #1b1812; color-scheme: dark;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body { background: var(--panel); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.85; -webkit-font-smoothing: antialiased; }
+a { color: var(--malachite); text-underline-offset: 3px; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* 顶栏 */
+#bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 max(18px, env(safe-area-inset-right, 0px)) 0 max(18px, env(safe-area-inset-left, 0px)); background: var(--panel); border-bottom: 1px solid var(--line); }
+#bar .home { font-family: var(--serif); font-weight: 600; letter-spacing: .18em; font-size: 14px; color: var(--fg-2); text-decoration: none; white-space: nowrap; }
+#bar .home b { color: var(--fg); font-weight: 900; margin-left: .6em; letter-spacing: .1em; }
+#bar nav { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+#bar nav::-webkit-scrollbar { display: none; }
+#bar nav a { padding: 6px 10px; font-size: 14px; color: var(--fg-2); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+#bar nav a:hover { color: var(--fg); }
+#bar nav a.on { color: var(--fg); border-bottom-color: var(--gold); font-weight: 700; }
+#bar .go { flex: none; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--malachite); color: var(--malachite); text-decoration: none; font-size: 13.5px; white-space: nowrap; }
+#bar .go:hover { background: var(--malachite); color: var(--panel); }
+#bar .go.alt { border-color: transparent; padding: 6px 4px; font-weight: 700; }
+#bar .go.alt:hover { background: transparent; color: var(--malachite); text-decoration: underline; }
+
+/* 页首 */
+#hero { background: var(--sea); border-bottom: 1px solid var(--line-2); }
+#hero .in { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 64px; align-items: end; padding: clamp(32px, 7vh, 72px) max(22px, env(safe-area-inset-right, 0px)) clamp(30px, 6vh, 56px) max(22px, env(safe-area-inset-left, 0px)); }
+#hero h1 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(44px, 6.6vw, 84px); line-height: 1.08; letter-spacing: .08em; }
+#hero .lede { margin: 20px 0 0; max-width: 30em; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.9; color: var(--fg-2); }
+#hero .lede b { color: var(--fg); }
+#hero .how { margin: 16px 0 0; font-size: 13px; line-height: 1.75; color: var(--fg-3); max-width: 36em; }
+.sieve { margin: 0; padding: 0; list-style: none; }
+.sieve li { display: grid; grid-template-columns: 6.6em minmax(0, 1fr); gap: 0 14px; align-items: center; padding: 9px 0; border-top: 1px solid var(--water-line); }
+.sieve li:first-child { border-top: 0; }
+.sieve .n { font-family: var(--serif); font-weight: 900; font-size: clamp(24px, 2.8vw, 34px); line-height: 1.1; text-align: right; white-space: nowrap; }
+.sieve .n small { font-family: var(--sans); font-weight: 400; font-size: 12px; color: var(--fg-3); margin-left: 2px; }
+.sieve .bar { height: 10px; border-radius: 0 4px 4px 0; min-width: 4px; }
+.sieve .k { font-size: 13.5px; line-height: 1.55; color: var(--fg-2); margin-top: 5px; }
+.sieve .k b { color: var(--fg); font-weight: 700; }
+.sieve a { color: inherit; text-decoration: none; display: contents; }
+#sieveNote { margin: 10px 0 0; font-size: 12.5px; color: var(--fg-3); }
+
+/* 章节 */
+main { max-width: 1180px; margin: 0 auto; padding: 0 max(22px, env(safe-area-inset-right, 0px)) 0 max(22px, env(safe-area-inset-left, 0px)); }
+.ch { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 56px; padding: 72px 0 64px; border-bottom: 1px solid var(--line-2); }
+.ch > .txt { position: sticky; top: 76px; align-self: start; }
+.ch .step { font-size: 12.5px; letter-spacing: .16em; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
+.ch h2 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 56px; line-height: 1.05; letter-spacing: .12em; }
+.ch .claim { margin: 14px 0 0; font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.55; text-wrap: balance; }
+.ch .txt p { margin: 14px 0 0; color: var(--fg-2); }
+.ch .txt p b { color: var(--fg); font-weight: 700; }
+.ch .txt .note { font-size: 13px; line-height: 1.75; color: var(--fg-3); }
+.fig { margin: 0 0 48px; }
+.fig:last-child { margin-bottom: 0; }
+.fig h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 17px; line-height: 1.5; }
+.fig .sub { margin: 2px 0 10px; font-size: 13px; color: var(--fg-3); line-height: 1.6; max-width: 52em; }
+.plot { position: relative; }
+.plot svg { display: block; touch-action: pan-y; overflow: visible; }
+.axis text, .tick { font-size: 11.5px; fill: var(--fg-3); font-family: var(--sans); }
+.grid { stroke: var(--line); stroke-width: 1; shape-rendering: crispEdges; }
+.zero { stroke: var(--line-2); stroke-width: 1; shape-rendering: crispEdges; }
+.lab { font-size: 12.5px; fill: var(--fg); font-family: var(--sans); }
+.lab.dim { fill: var(--fg-2); font-size: 12px; }
+.lab.b { font-weight: 700; }
+.hp { paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.quad { font-size: 12px; fill: var(--fg-3); font-family: var(--serif); font-weight: 600; letter-spacing: .1em; }
+
+/* 控件、图例、数字 */
+.ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; font-size: 13.5px; color: var(--fg-2); }
+.seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: 5px 12px; font-size: 13.5px; color: var(--fg-2); }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--panel); }
+.chip { border: 1px solid var(--line-2); background: transparent; border-radius: 999px; padding: 3px 11px; font-size: 13px; color: var(--fg-2); }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--panel); border-color: var(--fg); }
+input[type=range] { accent-color: var(--malachite); width: 150px; height: 28px; }
+select, input[type=search] { border: 1px solid var(--line-2); background: var(--panel); border-radius: 8px; padding: 5px 10px; font-size: 13.5px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; font-size: 12.5px; color: var(--fg-2); }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
+.legend i.box { width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; }
+.legend i.dot { width: 9px; height: 9px; border-radius: 50%; vertical-align: 0; }
+.legend i.ring { width: 8px; height: 8px; border-radius: 50%; vertical-align: 0; background: transparent; border: 1.5px solid var(--fg-2); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; margin: 0 0 18px; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line); }
+.tile { padding: 12px 14px 12px 0; }
+.tile + .tile { padding-left: 14px; border-left: 1px solid var(--line); }
+.tile .v { font-size: 27px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.tile .k { font-size: 12.5px; color: var(--fg-3); line-height: 1.5; margin-top: 2px; }
+table.dt { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.dt th { text-align: right; font-weight: 500; color: var(--fg-3); font-size: 12.5px; padding: 6px 8px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+table.dt td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.dt th:first-child, table.dt td:first-child { text-align: left; padding-left: 0; }
+table.dt th.l, table.dt td.l { text-align: left; }
+table.dt td i.sw { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; }
+table.dt th button { border: 0; background: transparent; padding: 0; font-size: inherit; color: inherit; font-weight: inherit; }
+table.dt th button:hover { color: var(--fg); }
+table.dt th[aria-sort] button { color: var(--fg); font-weight: 700; }
+table.dt th[aria-sort="descending"] button::after { content: " ↓"; }
+table.dt th[aria-sort="ascending"] button::after { content: " ↑"; }
+table.dt tbody tr.pick { cursor: pointer; }
+table.dt tbody tr.pick:hover td { background: var(--panel-2); }
+table.dt tbody tr.sel td { background: var(--band); }
+details.more { margin-top: 10px; font-size: 13px; }
+details.more summary { cursor: pointer; color: var(--malachite); width: fit-content; }
+details.more .scroll { max-height: 420px; overflow: auto; margin-top: 8px; border-top: 1px solid var(--line); }
+.scrollx { overflow-x: auto; }
+.say { margin: 12px 0 0; font-size: 14px; color: var(--fg-2); max-width: 46em; }
+.say b { color: var(--fg); }
+.pill { display: inline-block; font-size: 11.5px; font-weight: 400; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--fg-2); white-space: nowrap; }
+.pill.warn { border-color: var(--cinnabar); color: var(--cinnabar); }
+.pill.dash { border-style: dashed; }
+
+/* 筛选 */
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 26px; margin: 0 0 12px; }
+.filters label { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--fg-2); }
+.filters label span.k { flex: none; min-width: 7.6em; }
+.filters label b { min-width: 3em; text-align: right; color: var(--fg); }
+.filters input[type=range] { flex: 1; min-width: 80px; width: auto; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 14px; }
+#resSum { margin: 0 0 10px; font-size: 14px; color: var(--fg-2); }
+#resSum b { color: var(--fg); }
+td .mini { display: inline-block; vertical-align: middle; }
+.co-n { font-weight: 700; }
+.co-c { font-size: 11.5px; color: var(--fg-3); margin-left: 6px; }
+#detail { margin-top: 26px; border-top: 2px solid var(--fg); padding-top: 14px; }
+#detail h3 { font-family: var(--serif); font-weight: 900; font-size: 26px; letter-spacing: .06em; margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+#detail h3 small { font-family: var(--sans); font-weight: 400; font-size: 13px; color: var(--fg-3); letter-spacing: 0; }
+#detail .lead { margin: 6px 0 12px; font-size: 14px; color: var(--fg-2); max-width: 50em; }
+#detail .lead b { color: var(--fg); }
+.trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px 26px; margin: 4px 0 6px; }
+.trio h5 { margin: 0 0 2px; font-size: 13px; font-weight: 700; }
+.trio .sub { margin: 0 0 4px; font-size: 12px; color: var(--fg-3); }
+ul.check { margin: 10px 0 0; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.7; color: var(--fg-2); }
+ul.check li { padding: 4px 0 4px 1.5em; position: relative; border-bottom: 1px solid var(--line); }
+ul.check li::before { content: ""; position: absolute; left: 3px; top: .82em; width: 7px; height: 7px; border-radius: 50%; background: var(--mute); }
+ul.check li.w::before { background: var(--cinnabar); border-radius: 1px; transform: rotate(45deg); }
+ul.check li.g::before { background: var(--malachite); }
+ul.check li b { color: var(--fg); }
+#suggest { position: absolute; z-index: 30; left: 0; top: calc(100% + 4px); min-width: 280px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.18); overflow: hidden; }
+#suggest button { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 7px 12px; font-size: 13.5px; }
+#suggest button:hover, #suggest button.on { background: var(--panel-2); }
+#suggest button span { color: var(--fg-3); font-size: 12px; margin-left: 8px; }
+
+.gates { margin: 0; padding: 0; list-style: none; }
+.gates li { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 4px 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--fg-2); }
+.gates li b.h { font-family: var(--serif); font-weight: 900; font-size: 17px; color: var(--fg); letter-spacing: .1em; }
+.gates li b { color: var(--fg); }
+
+#tt { position: fixed; z-index: 40; pointer-events: none; background: var(--tip); color: var(--tip-fg); padding: 8px 11px; border-radius: 8px; font-size: 12.5px; line-height: 1.55; max-width: 300px; box-shadow: 0 6px 22px rgba(0,0,0,.22); }
+#tt .t { font-weight: 700; font-size: 13.5px; }
+#tt .r { display: flex; justify-content: space-between; gap: 14px; }
+#tt .r b { font-weight: 700; }
+#tt .r i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
+#tt .s { opacity: .78; }
+
+footer { max-width: 1180px; margin: 0 auto; padding: 40px max(22px, env(safe-area-inset-right, 0px)) 64px max(22px, env(safe-area-inset-left, 0px)); font-size: 13px; line-height: 1.8; color: var(--fg-3); }
+footer h2 { font-family: var(--serif); font-size: 17px; color: var(--fg); margin: 0 0 8px; }
+footer ul { margin: 0; padding-left: 1.2em; max-width: 64em; }
+footer p { margin: 14px 0 0; }
+
+@media (max-width: 900px) {
+  #hero .in { grid-template-columns: 1fr; align-items: start; }
+  .ch { display: block; padding: 48px 0 44px; }
+  .ch > .txt { position: static; margin-bottom: 28px; }
+  .ch h2 { font-size: 44px; }
+  .ch .claim { font-size: 19px; }
+  #bar { gap: 8px; }
+  #bar .home span { display: none; }
+  #bar .home b { margin-left: 0; }
+  #bar .go.alt { display: none; }
+  .tile .v { font-size: 23px; }
+  .hide-s { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+#hero h1 { letter-spacing: .12em; }
+#hero .kick { font-size: 13px; letter-spacing: .2em; color: var(--gold); font-weight: 700; margin: 0 0 10px; }
+#strip .lab { font-size: 12px; }
+#stripNote { margin: 6px 0 0; font-size: 12.5px; color: var(--fg-3); line-height: 1.7; }
+/* 计算器 */
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 30px; align-items: start; }
+.calc .in label { display: grid; grid-template-columns: 8.4em minmax(0, 1fr) 4.2em; align-items: center; gap: 8px; font-size: 13.5px; color: var(--fg-2); margin: 0 0 6px; }
+.calc .in label b { text-align: right; color: var(--fg); }
+.calc .in input[type=range] { width: 100%; }
+.calc .out { border-top: 2px solid var(--fg); padding-top: 8px; }
+.calc .out .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--fg-2); }
+.calc .out .row b { font-size: 22px; color: var(--fg); font-weight: 700; }
+.calc .out .row.win b { color: var(--malachite); }
+.calc .out p { margin: 8px 0 0; font-size: 13.5px; color: var(--fg-2); line-height: 1.75; }
+.calc .out p b { color: var(--fg); }
+/* 有毒卡片 */
+.reefs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 30px; }
+.reef { min-width: 0; padding: 14px 0 16px; border-top: 1px solid var(--line-2); }
+.reef h4 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 18px; letter-spacing: .04em; display: flex; align-items: baseline; gap: 8px; }
+.reef h4 .no { font-family: var(--sans); font-size: 12px; color: var(--cinnabar); font-weight: 700; letter-spacing: 0; }
+.reef p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.75; color: var(--fg-2); display: grid; grid-template-columns: 3.4em minmax(0, 1fr); }
+.reef p b { color: var(--fg); }
+.reef .k { font-size: 12px; font-weight: 700; color: var(--fg-3); letter-spacing: .08em; }
+.flag { display: inline-block; font-size: 11px; line-height: 1.5; padding: 0 5px; border-radius: 4px; border: 1px solid var(--line-2); color: var(--fg-2); margin-left: 3px; vertical-align: 1px; white-space: nowrap; }
+.flag.no { border-color: var(--cinnabar); color: var(--cinnabar); }
+.flag.q { border-style: dashed; }
+.twin { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 26px; }
+.pager { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; max-width: 1180px; margin: 0 auto; padding: 32px max(22px, env(safe-area-inset-right, 0px)) 0 max(22px, env(safe-area-inset-left, 0px)); }
+.pager a { display: block; border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 16px; text-decoration: none; color: var(--fg); }
+.pager a:hover { border-color: var(--malachite); }
+.pager .k { font-size: 12px; color: var(--fg-3); }
+.pager b { font-family: var(--serif); font-size: 18px; font-weight: 900; letter-spacing: .08em; }
+.pager span { display: block; font-size: 12.5px; color: var(--fg-2); margin-top: 2px; }
+main .gates li { grid-template-columns: 6.4em minmax(0, 1fr); }
+@media (max-width: 900px) {
+  .calc { grid-template-columns: 1fr; }
+  }
+/* ---------------- 与烟蒂股页共用 ---------------- */
+#hero .lede { max-width: 31em; }
+#pHero .lab { font-size: 12px; }
+#heroNote { margin: 6px 0 0; font-size: 12.5px; color: var(--fg-3); line-height: 1.7; }
+#heroNote b { color: var(--fg); }
+/* 结语 */
+ol.take { margin: 0; padding: 0; list-style: none; counter-reset: t; }
+ol.take li { counter-increment: t; position: relative; padding: 14px 0 14px 3.2em; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.85; color: var(--fg-2); }
+ol.take li:first-child { border-top: 2px solid var(--fg); }
+ol.take li::before { content: counter(t); position: absolute; left: 0; top: 10px; font-family: var(--serif); font-weight: 900; font-size: 28px; color: var(--ember); }
+ol.take li b { color: var(--fg); font-family: var(--serif); font-weight: 900; letter-spacing: .04em; margin-right: .3em; }
+/* 筛选 */
+.filters select { min-width: 9em; }
+#resSum { font-size: 14.5px; line-height: 1.85; }
+#resH { margin-top: 4px; }
+.bar-in { display: inline-block; height: 8px; border-radius: 2px; vertical-align: 1px; margin-right: 6px; }
+td .neg { color: var(--cinnabar); }
+td .pos { color: var(--malachite); }
+td a.co { color: var(--fg); text-decoration: none; font-weight: 700; }
+td a.co:hover { text-decoration: underline; }
+.reef p { grid-template-columns: 3.6em minmax(0, 1fr); }
+
+/* ---------------- 分红：金与靛蓝 ---------------- */
+.k-div { color: var(--div); } .k-tax { color: var(--tax); } .k-raise { color: var(--raise); } .k-hk { color: var(--hk); }
+#hero .lede { max-width: 31em; }
+.bign { border-top: 2px solid var(--fg); padding-top: 10px; }
+.bign .k { display: block; font-size: 13.5px; color: var(--fg-2); }
+.bign b { display: block; font-family: var(--serif); font-weight: 900; font-size: 54px; line-height: 1.1; color: var(--div); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+#hTiles { margin: 10px 0 6px; }
+#heroNote { margin: 4px 0 0; font-size: 12.5px; color: var(--fg-3); line-height: 1.7; }
+/* 序 */
+#xu { border-bottom: 1px solid var(--line-2); }
+#xu .in { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px 64px; padding: 44px max(22px, env(safe-area-inset-right, 0px)) 40px max(22px, env(safe-area-inset-left, 0px)); align-items: center; }
+#xu .step { font-size: 12.5px; letter-spacing: .16em; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
+.xu-claim { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.6; text-wrap: balance; }
+.xu-p { margin: 12px 0 0; color: var(--fg-2); font-size: 14px; line-height: 1.85; }
+.eq { border-top: 2px solid var(--fg); }
+.eq-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 12px 0 0; font-family: var(--serif); font-size: 22px; }
+.eq-row b { font-weight: 900; letter-spacing: .04em; }
+.eq-row span { color: var(--fg-3); font-family: var(--sans); }
+.eq-sub { padding: 2px 0 12px; font-size: 13px; color: var(--fg-3); border-bottom: 1px solid var(--line); }
+/* 查账 */
+.copick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 12px; }
+.srch { position: relative; flex: 1 1 300px; max-width: 420px; }
+.srch input { width: 100%; box-sizing: border-box; }
+.copick .chips { margin: 0; }
+#coHead { margin: 4px 0 12px; }
+#coHead h4 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: 26px; letter-spacing: .06em; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+#coHead h4 small { font-family: var(--sans); font-weight: 400; font-size: 13px; color: var(--fg-3); letter-spacing: 0; }
+#coHead p { margin: 4px 0 0; font-size: 14px; color: var(--fg-2); line-height: 1.8; }
+#suggest { width: 100%; }
+table.dt td.win { color: var(--malachite); font-weight: 700; }
+table.dt td.lose { color: var(--fg-3); }
+@media (max-width: 900px) {
+  #xu .in { grid-template-columns: 1fr; padding-top: 32px; }
+  .eq-row { font-size: 18px; }
+  .bign b { font-size: 42px; }
+}
+</style>
+</head>
+<body>
+<header id="bar">
+  <a class="home" href="index.html"><span>A股疆域图</span><b>分红</b></a>
+  <nav aria-label="章节">
+    <a href="#zhangben">账本</a><a href="#jizhong">集中</a><a href="#sancheng">三成线</a><a href="#rili">日历</a><a href="#diqi">底气</a><a href="#huibao">回报</a><a href="#liangdi">两地</a><a href="#chazhang">查账</a>
+  </nav>
+  <a class="go alt" href="biaoli.html">表里</a>
+  <a class="go alt" href="kanshu.html">看数</a>
+  <a class="go" href="index.html">打开地图</a>
+</header>
+
+<section id="hero" aria-label="近12个月的现金分红">
+  <div class="in">
+    <div>
+      <p class="kick">现金分红 · A股与H股</p>
+      <h1>分红</h1>
+      <p class="lede">股票最朴素的回报，是公司把赚到的钱分给你。这一页跟着这笔钱走一遍：<b>A股公司一年分出多少、又从股东那里拿走多少，钱集中在谁手里，什么时候发，能不能持续，分红的公司后来跑得怎样，同一笔股息在A股和港股为什么不一样</b>。</p>
+      <p class="how">数据截至 <span id="hDay"></span>。看数没有分红字段，这里的现金分红由复权价里的除息还原（2024、2025年合计与交易所、数据商公布的数相差不到1%），按公司向全体股东（含H股）分出的总额计。A+H两地股价是 <span class="hkDate"></span> 的快照。文字里的判断由 AI 写成，会错，也会过时，不构成投资建议。</p>
+    </div>
+    <div>
+      <div class="bign"><span class="k">近12个月，A股公司分出</span><b id="hTtm"></b><span class="k" id="hTtmSub"></span></div>
+      <div class="tiles" id="hTiles"></div>
+      <div class="plot" id="pHero"></div>
+      <p id="heroNote"></p>
+    </div>
+  </div>
+</section>
+
+<section id="xu" aria-label="三笔账">
+  <div class="in">
+    <div class="xu-h">
+      <div class="step">序 · 三笔账</div>
+      <p class="xu-claim">一笔分红，要过三道关才到你手里：公司赚到多少，愿意分多少，你最后留下多少。</p>
+      <p class="xu-p">第一道关是利润和分红率，第二道关是你买进的价格，第三道关是税和渠道。下面八章依次看这三道关：先看全市场的账，再看分红的习惯和后果，最后看两地的差别，并且可以查任何一家公司。</p>
+    </div>
+    <div class="eq">
+      <div class="eq-row"><b class="k-div">分红</b><span>=</span><b>净利润</b><span>×</span><b>分红率</b></div>
+      <div class="eq-sub">分红率由公司定，有监管画的线，也有公司自己的习惯</div>
+      <div class="eq-row"><b class="k-div">股息率</b><span>=</span><b>分红率</b><span>÷</span><b>市盈率</b></div>
+      <div class="eq-sub">同一笔分红，买得越贵，股息率越低</div>
+      <div class="eq-row"><b class="k-tax">到手</b><span>=</span><b class="k-div">股息率</b><span>×</span><b class="k-tax">（1 − 税率）</b></div>
+      <div class="eq-sub">A股持有满一年免税；港股通个人投资者一律20%，部分红筹约28%</div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="ch" id="zhangben">
+    <div class="txt">
+      <div class="step">第一章 · 账本</div>
+      <h2>账本</h2>
+      <p class="claim">很多年里，A股公司从股东那里拿的钱比分出去的多；这两三年才倒了过来。</p>
+      <p>股东和公司之间的现金有两个方向：分红是公司给股东；IPO、增发、配股是股东给公司。把两者放在一本账上，才能看清一个市场是在“回报”股东，还是在“抽水”。</p>
+      <p id="tZb1"></p>
+      <p class="note">“从股东那里拿的钱”是估算：年末归母净资产 − 年初归母净资产 − 当年净利润 + 当年现金分红。它包括IPO、增发、配股、发股收购、到香港上市，扣掉了回购注销；也混进了汇率折算之类的其他综合收益。金融业的永续债、优先股也算在归母净资产里，所以金融单独列出。只算当年年末在A股上市的公司。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>每年：分给股东的钱，和从股东那里拿的钱</h3>
+        <div class="ctl"><span class="seg" id="segZb"></span></div>
+        <div class="legend"><span><i class="box" style="background:var(--raise)"></i>从股东那里拿的钱（估算）</span><span><i class="box" style="background:var(--div)"></i>现金分红</span><span><i style="background:var(--fg)"></i>分红 ÷ 拿的钱</span></div>
+        <div class="plot" id="pZb"></div>
+        <p class="say" id="sZb"></p>
+      </div>
+      <div class="fig">
+        <h3>累计起来</h3>
+        <p class="sub" id="zbCumSub"></p>
+        <div class="plot" id="pZbCum"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="jizhong">
+    <div class="txt">
+      <div class="step">第二章 · 集中</div>
+      <h2>集中</h2>
+      <p class="claim" id="cJz"></p>
+      <p>A股有五千多家公司，可是分红的分量和市值很不一样：少数赚钱多、花钱少的大公司，分出了绝大部分的钱。</p>
+      <p id="tJz1"></p>
+      <p class="note">近12个月指 <span class="ttmRange"></span> 实施的现金分红。行业用地图上的分类。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>前多少家公司，分出了多少钱</h3>
+        <p class="sub">公司按近12个月的分红从多到少排，横轴是前 n 家（对数刻度）；虚线是按市值从大到小排的同一条线。</p>
+        <div class="legend"><span><i style="background:var(--div)"></i>占全部分红</span><span><i style="background:var(--fg-3)"></i>占全部市值</span></div>
+        <div class="plot" id="pLor"></div>
+        <p class="say" id="sLor"></p>
+      </div>
+      <div class="fig">
+        <h3>分红最多的20家公司</h3>
+        <div class="plot" id="pTop"></div>
+      </div>
+      <div class="fig">
+        <h3>各行业：分红的份额和市值的份额</h3>
+        <p class="sub">条是占近12个月全部分红的比例，细线是占市值的比例。分红份额远大于市值份额的，是“分钱多、长得慢”的行业。</p>
+        <div class="plot" id="pSec"></div>
+        <p class="say" id="sSec"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="sancheng">
+    <div class="txt">
+      <div class="step">第三章 · 三成线</div>
+      <h2>三成线</h2>
+      <p class="claim">分红率在30%处扎堆：那是监管画的线，不是生意算出来的。</p>
+      <p>如果每家公司都按自己的需要决定分多少，分红率应该平滑地散开。可是A股的分红率在30%附近明显扎堆。这条线有来历：2006年起，公开增发要求最近三年累计分红不少于年均可分配利润的20%，2008年提高到30%；2013年起，上交所要求分红率低于30%的公司专门说明原因。</p>
+      <p id="tSc1"></p>
+      <p>2024年的新“国九条”又加了一条更低的线：盈利的公司，如果最近三年累计分红低于年均净利润的30%（相当于每年10%），而且累计不到5000万元（创业板、科创板3000万元），会被实施风险警示。证监会测算，按2020–2022年的数据可能触及的公司只有80多家。</p>
+      <p class="note">分红率 = 财年现金分红 ÷ 当年归母净利润，只算当年盈利超过3000万元的公司；财年分红是当年9月到次年8月实施的分红。分红由价格还原，单家公司会有几个百分点的误差，所以扎堆的峰被抹宽了一些。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>分红率的分布</h3>
+        <div class="ctl"><span>财年</span><span class="seg" id="segSc"></span></div>
+        <p class="sub" id="scSub"></p>
+        <div class="plot" id="pHist"></div>
+        <p class="say" id="sHist"></p>
+      </div>
+      <div class="fig">
+        <h3>全市场的分红率</h3>
+        <div class="legend"><span><i style="background:var(--div)"></i>全部分红 ÷ 全部净利润</span><span><i style="background:var(--fg-3)"></i>分红公司分红率的中位数</span></div>
+        <div class="plot" id="pPay"></div>
+        <p class="say" id="sPay"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="rili">
+    <div class="txt">
+      <div class="step">第四章 · 日历</div>
+      <h2>日历</h2>
+      <p class="claim">分红正在从夏天的一次，变成一年几次。</p>
+      <p>A股的年度分红要等年报和股东大会，所以多半挤在6、7月实施。2023年12月，证监会修订现金分红指引，允许年度股东大会预先批准下一年的中期分红；2024年的新“国九条”又明确推动一年多次分红、预分红、春节前分红。</p>
+      <p id="tRl1"></p>
+      <p class="note">每月的金额按实施（除息）的月份计。同一个月里的两次分红算一次，股息率不到0.15%的小额分红看不出来，所以“一年两次以上”的公司数偏少；数据商统计的2025年度“一年多次分红”是1038家。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>每年的分红落在哪几个月</h3>
+        <p class="sub">每一行是一年，格子越深，那个月实施的分红占全年越多。</p>
+        <div class="plot" id="pHeat"></div>
+        <p class="say" id="sHeat"></p>
+      </div>
+      <div class="fig">
+        <h3>一年分红两次以上的公司</h3>
+        <div class="plot" id="pMulti"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="diqi">
+    <div class="txt">
+      <div class="step">第五章 · 底气</div>
+      <h2>底气</h2>
+      <p class="claim">分红最好的预告是它自己：连续分得越久，越不会停；分得比赚得多，多半要减。</p>
+      <p>分红一旦开始，公司就很难停：停发等于向市场宣布出了问题。可是钱只能从利润（或者存款、借款）里来，分得比赚得多，总有撑不住的时候。</p>
+      <p id="tDq1"></p>
+      <p class="note">“减少”指下一财年的分红比今年少两成以上（含停发）。分红按实施月份归入财年，个别公司的年度分红晚于8月实施，会被误算成一减一增，所以各档的减少比例都偏高几个百分点，但档与档之间的差别是真的。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>已经连续分红几年，下一年还分的比例</h3>
+        <div class="plot" id="pStreak"></div>
+        <p class="say" id="sStreak"></p>
+      </div>
+      <div class="fig">
+        <h3>今年的分红率，和下一年减少分红的比例</h3>
+        <div class="legend"><span><i class="box" style="background:var(--cinnabar)"></i>停发</span><span><i class="box" style="background:var(--cinnabar);opacity:.45"></i>减少两成以上但没停</span></div>
+        <div class="plot" id="pCut"></div>
+        <p class="say" id="sCut"></p>
+      </div>
+      <div class="fig">
+        <h3>分得比赚得多的公司</h3>
+        <div class="legend"><span><i class="box" style="background:var(--div)"></i>盈利，但分红超过净利润</span><span><i class="box" style="background:var(--cinnabar)"></i>亏损了还分红</span></div>
+        <div class="plot" id="pOver"></div>
+        <p class="say" id="sOver"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="huibao">
+    <div class="txt">
+      <div class="step">第六章 · 回报</div>
+      <h2>回报</h2>
+      <p class="claim">分不分红，是A股最稳的一条分界线。</p>
+      <p>每年8月末（上一财年的分红已经实施完），把全部A股按分红情况分组，看此后一年、三年谁跑得更好。“超额”是减去同一时点全部A股的等权平均。</p>
+      <p id="tHb1"></p>
+      <p class="note">分组：高股息 = 分红公司里股息率最高的两成；连续三年增加 = 最近三个财年的分红总额逐年增加；减少 = 最近一个财年的分红比上一年少两成以上（但没停）。日后退市的公司算到退市为止。起点只有十个，三年的只有八个，单个年份的结果起伏很大。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>分红的公司 vs 不分红的公司</h3>
+        <div class="ctl"><span>持有</span><span class="seg" id="segHb"></span></div>
+        <div class="legend"><span><i class="box" style="background:var(--div)"></i>分红</span><span><i class="box" style="background:var(--fg-3)"></i>不分红</span></div>
+        <div class="plot" id="pPayRet"></div>
+        <p class="say" id="sPayRet"></p>
+      </div>
+      <div class="fig">
+        <h3>七种分组的平均超额</h3>
+        <div class="plot" id="pGroups"></div>
+        <p class="say" id="sGroups"></p>
+      </div>
+      <div class="fig">
+        <h3>高股息与国债</h3>
+        <div class="legend"><span><i style="background:var(--div)"></i>高股息一档的股息率（分红公司里最高两成的中位数）</span><span><i style="background:var(--fg-3)"></i>全部A股（市值加权）</span><span><i class="dot" style="background:var(--raise)"></i>十年期国债收益率</span></div>
+        <div class="plot" id="pHiDy"></div>
+        <p class="say" id="sHiDy"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="liangdi">
+    <div class="txt">
+      <div class="step">第七章 · 两地</div>
+      <h2>两地</h2>
+      <p class="claim">同一家公司、同一笔股息，在香港买往往收益率更高；扣完税，差距就小了。</p>
+      <p>A+H公司的A股和H股每股分红相同，可H股通常比A股便宜，所以H股的股息率更高：H股股息率 = A股股息率 ×（1 + A股相对H股的溢价）。但内地个人投资者通过港股通拿H股股息，由公司按20%代扣个人所得税（中国移动、中国海油这类被认定为中国居民企业的红筹，合计约28%）；A股持有超过一年免税，一个月到一年10%，不满一个月20%。</p>
+      <p id="tLd1"></p>
+      <p class="note">每股分红是近12个月实施的现金分红，之后的送转折算到现在的股本；两地股价是 <span class="hkDate"></span> 的快照，港元兑人民币 <span id="hkFx"></span>。内地企业投资者连续持有H股满12个月的股息免征企业所得税，不在本图的情形里。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <h3>A股溢价越高，港股通到手的股息越占便宜</h3>
+        <div class="ctl"><span>A股持有</span><span class="seg" id="segLd"></span></div>
+        <p class="sub" id="ldSub"></p>
+        <div class="plot" id="pAH"></div>
+        <p class="say" id="sAH"></p>
+      </div>
+      <div class="fig">
+        <h3>股息率最高的A+H公司</h3>
+        <p class="sub">点列名排序。“到手”是港股通个人投资者扣税后的股息率，和按上面所选持有期扣税后的A股股息率。</p>
+        <div class="scrollx"><table class="dt" id="tAH"></table></div>
+      </div>
+      <div class="fig">
+        <h3>只在香港上市的大公司</h3>
+        <p class="sub" id="hkSub"></p>
+        <div class="plot" id="pHK"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="chazhang">
+    <div class="txt">
+      <div class="step">第八章 · 查账</div>
+      <h2>查账</h2>
+      <p class="claim">任选一家公司，看它给股东的和从股东那里拿的。</p>
+      <p>输入代码、名称或拼音首字母。上图是每个财年的现金分红和净利润；中图把它上市以来（2013年起）分出去的钱，和从股东那里拿的钱累加起来；下图是它的股息率。</p>
+      <p class="note">财年分红、从股东那里拿的钱的口径同第一、三章；股息率按月由复权价还原，会读取“看数”的逐月数据。A+H公司另外给出按快照价算的H股股息率。</p>
+    </div>
+    <div class="viz">
+      <div class="fig">
+        <div class="copick">
+          <div class="srch"><input type="search" id="coQ" placeholder="代码、名称或拼音首字母，例如 601088 或 zgsh" autocomplete="off" aria-label="搜索公司"><div id="suggest" hidden></div></div>
+          <div class="chips" id="coChips"></div>
+        </div>
+        <div id="coHead"></div>
+        <h3>每个财年的现金分红与净利润</h3>
+        <div class="legend"><span><i class="box" style="background:var(--div)"></i>现金分红</span><span><i style="background:var(--fg)"></i>归母净利润</span><span>数字是分红率</span></div>
+        <div class="plot" id="pCoFy"></div>
+        <h3 style="margin-top:14px">累计：分给股东的钱 vs 从股东那里拿的钱</h3>
+        <div class="legend"><span><i style="background:var(--div)"></i>累计现金分红</span><span><i style="background:var(--raise)"></i>累计从股东那里拿的钱（估算）</span></div>
+        <div class="plot" id="pCoCum"></div>
+        <h3 style="margin-top:14px">股息率（近12个月）</h3>
+        <div class="legend"><span><i style="background:var(--div)"></i>这家公司</span><span><i style="background:var(--fg-3)"></i>全部A股中位数</span></div>
+        <div class="plot" id="pCoDy"></div>
+        <p class="say" id="sCo"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="jieyu">
+    <div class="txt">
+      <div class="step">结语</div>
+      <h2>底层</h2>
+      <p class="claim">分红是公司对股东说的唯一一句不能撤回的话。</p>
+      <p>利润可以调，估值会变，承诺可以落空；只有分出去的现金，真正离开了公司。这一页的六条：</p>
+    </div>
+    <div class="viz">
+      <ol class="take">
+        <li><b>先看账本的两边。</b>分红只是一半，另一半是公司从股东那里拿了多少。A股的实体公司从2023年起，才连续几年分得比拿得多。</li>
+        <li><b>你拿到的股息，大多来自几十家公司。</b>银行、石油、电信、煤炭、白酒这些赚钱多、花钱少的大公司分出了大部分的钱；大多数公司分得很少。</li>
+        <li><b>很多公司的分红率是按规定定的。</b>分红率在30%处扎堆，是监管多年画线的结果；新规之后，分红超过利润、亏损还分红的公司也多了起来。</li>
+        <li><b>连续分红是最好的预告。</b>连续分得越久越不容易停；分得比赚得多的，下一年多半要减。</li>
+        <li><b>分不分红，比分多少更能区分公司。</b>不分红的公司此后普遍跑输；高股息要和股息的增长、股价的位置一起看，高股息本身也会随着资金涌入而变贵。</li>
+        <li><b>到手多少，取决于渠道和耐心。</b>A股持有满一年免税，港股通个人一律20%（部分红筹约28%）：A股相对H股的溢价超过25%，港股通到手的股息才更多。</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<nav class="pager" aria-label="其他页面">
+  <a href="index.html"><div class="k">地图</div><b>A股疆域图</b><span>二十六年的行业版图</span></a>
+  <a href="guanchao.html"><div class="k">规律</div><b>观潮</b><span>从地图里读出的六条规律</span></a>
+  <a href="faxian.html"><div class="k">把注意力放在哪里</div><b>发现好公司</b><span>学科、产业、公司、价格筛四遍</span></a>
+  <a href="zhencha.html"><div class="k">先排除谁</div><b>财报侦探</b><span>财务指标与财报里的线索</span></a>
+  <a href="yandi.html"><div class="k">便宜货的学校</div><b>烟蒂股</b><span>破净公司的来历、成绩与陷阱</span></a>
+  <a href="ganggu.html"><div class="k">精通港股</div><b>港股通</b><span>从港股通里挑公司</span></a>
+  <a href="biaoli.html"><div class="k">五个数的底层</div><b>表里</b><span>市盈率、市净率、换手率、回报率、股息率</span></a>
+  <a href="nanyi.html"><div class="k">要、不要、太难</div><b>难易</b><span>一千多家公司放进六个格子</span></a>
+  <a href="tijian.html"><div class="k">你在赌什么</div><b>体检</b><span>把判断拆成命题，对照历史基准率</span></a>
+  <a href="kanshu.html"><div class="k">查数字</div><b>看数</b><span>每只股票的29项指标与分位</span></a>
+</nav>
+
+<footer>
+  <h2>口径与来源</h2>
+  <ul>
+    <li>现金分红由“看数”的复权价还原：复权因子（复权价 ÷ 股价）每跳一次就是一次除权除息。跳幅小于4%，或股本没有同步增加而跳幅小于15%（股本明确没变时小于25%，如特别分红），当作现金分红；其余当作送转（或配股）加分红，送转比例按股本的变动和0.1的倍数确定，宁可把分红算少。停牌期间的除权除息记在复牌的月份。分红金额 = 分红率 × 上月末总市值（含H股，按A股价折算），得到的是公司向全体股东分出的总额。核对：2024、2025年合计2.42、2.64万亿元；交易所和数据商公布的2024年约2.4万亿元、2025年2.64万亿元。数据截至 <span class="lastM"></span>。</li>
+    <li>财年分红：当年9月到次年8月实施的分红。分红率 = 财年分红 ÷ 当年归母净利润（年报摘要）。全市场分红率与公开报道的口径不同（他们按分红预案），数值会差几个百分点。</li>
+    <li>“从股东那里拿的钱”= 年末归母净资产 − 年初归母净资产 − 当年净利润 + 当年现金分红，只算当年年末在A股上市的公司，是估算。</li>
+    <li>超额 = 此后一年（三年）含分红回报 − 同一时点全部参照公司（上市满一年、当天有交易）的等权平均。</li>
+    <li>A+H：每股分红是近12个月实施的分红（按现在的股本），两地股价、港股大公司的股息率来自“港股通”页的快照（<span id="hkSrc"></span>）。</li>
+    <li>政策与公开数据：<a href="https://www.csrc.gov.cn/csrc/c100028/c7474236/content.shtml">证监会就分红和退市有关问题答记者问</a>；<a href="https://www.csrc.gov.cn/csrc/c100028/c7449654/content.shtml">证监会修订《上市公司监管指引第3号——上市公司现金分红》（2023年12月）</a>；<a href="https://www.nbd.com.cn/articles/2012-10-23/689642.html">每日经济新闻：再融资的分红要求从20%到30%</a>；<a href="https://www.cnfin.com/stock-xh08/a/20130426/1162460.shtml">新华网中国金融信息网：分红率低于30%须专门说明</a>；<a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203902/content.html">财税〔2015〕101号（上市公司股息红利差别化个人所得税）</a>；<a href="https://fgk.chinatax.gov.cn/zcfgk/c102416/c5204006/content.html">财税〔2014〕81号（沪港通税收政策）</a>；<a href="https://www.thepaper.cn/newsDetail_forward_27322233">澎湃新闻：港股通红筹股约28%的来历</a>；<a href="https://cn.chinadaily.com.cn/a/202601/06/WS695c4b0ba310942cc499a366.html">中国日报网：2025年A股分红超2.6万亿元</a>；<a href="https://finance.people.com.cn/n1/2025/0123/c1004-40407527.html">人民网：2024年分红约2.4万亿元</a>；<a href="https://www.cs.com.cn/ssgs/01/2026/04/30/detail_2026043010008562.html">中国证券报：超千家公司一年多次分红</a>；十年期国债收益率：<a href="https://camlmac.pbc.gov.cn/en/attachDir/2025/11/2025112716540381013.htm">中国人民银行 中债国债收益率统计表（2018年）</a>、<a href="https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/12/2025120115020947434.pdf">（2025年）</a>。</li>
+  </ul>
+  <p>本页不构成投资建议。 <a href="index.html">回到地图</a> · <a href="guanchao.html">观潮</a> · <a href="faxian.html">发现好公司</a> · <a href="zhencha.html">财报侦探</a> · <a href="yandi.html">烟蒂股</a> · <a href="biaoli.html">表里</a> · <a href="ganggu.html">港股通</a> · <a href="guojiadui.html">国家队</a> · <a href="nanyi.html">难易</a> · <a href="tijian.html">体检</a> · <a href="chiyou.html">持有一月</a> · <a href="sanyue.html">持有三月</a> · <a href="yinian.html">持有一年</a> · <a href="kanshu.html">看数</a> · <a href="https://github.com/wanglu2016/agu-jiangyu" target="_blank" rel="noopener">源代码、数据来源与离线版</a></p>
+</footer>
+<div id="tt" role="tooltip" hidden></div>
+<script src="assets/lib/d3.min.js"></script>
+<script src="assets/fenhong.js"></script>
+<script src="assets/fenhong-page.js"></script>
+</body>
+</html>
