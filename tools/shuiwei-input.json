@@ -1,0 +1,1014 @@
+{
+  "gdp": {
+    "source": [
+      "https://tjj.quanzhou.gov.cn/tsys/UpLoadFiles/43sjfb/129ndsj/qztjnj2025/cn/html/0201_2-1.html",
+      "https://www.stats.gov.cn/sj/zxfb/202512/t20251226_1962144.html",
+      "https://www.stats.gov.cn/sj/zxfb/202601/t20260120_1962349.html",
+      "https://basic.10jqka.com.cn/datacenter/gdpdup.html",
+      "https://www.stats.gov.cn/sj/zxfb/202610/t20261020_1965658.html"
+    ],
+    "series": {
+      "2000": 101308.6,
+      "2001": 112157.3,
+      "2002": 123311.9,
+      "2003": 139377.3,
+      "2004": 164228,
+      "2005": 189907.5,
+      "2006": 222578.4,
+      "2007": 274179.7,
+      "2008": 324317.8,
+      "2009": 354521.6,
+      "2010": 419253.3,
+      "2011": 495707.6,
+      "2012": 547510.6,
+      "2013": 603660.4,
+      "2014": 655782.9,
+      "2015": 702511.5,
+      "2016": 761193,
+      "2017": 847382.9,
+      "2018": 936010.1,
+      "2019": 1005872.4,
+      "2020": 1034867.6,
+      "2021": 1173823,
+      "2022": 1234029.4,
+      "2023": 1294271.7,
+      "2024": 1348066.2,
+      "2025": 1401879.2
+    },
+    "quarters": {
+      "2012": [
+        119377.5,
+        133491.2,
+        140384,
+        154257.9
+      ],
+      "2013": [
+        131879.7,
+        146113.9,
+        154972.1,
+        170694.7
+      ],
+      "2014": [
+        143539.4,
+        159462.3,
+        168601.8,
+        184179.4
+      ],
+      "2015": [
+        154171.4,
+        171887,
+        180118.7,
+        196334.4
+      ],
+      "2016": [
+        165735.3,
+        185002.2,
+        194837.6,
+        215617.9
+      ],
+      "2017": [
+        185274.4,
+        205665.6,
+        216755.3,
+        239687.6
+      ],
+      "2018": [
+        205735.3,
+        228042.4,
+        238796.8,
+        263435.6
+      ],
+      "2019": [
+        221453.9,
+        246193.9,
+        256023.2,
+        282201.4
+      ],
+      "2020": [
+        209671.1,
+        253450,
+        269910.3,
+        301836.2
+      ],
+      "2021": [
+        255055.2,
+        287979.2,
+        297961.8,
+        332826.8
+      ],
+      "2022": [
+        277175.8,
+        299111.5,
+        315399.7,
+        342342.4
+      ],
+      "2023": [
+        292368.8,
+        316237.5,
+        328440.7,
+        357224.7
+      ],
+      "2024": [
+        304525.2,
+        328585.4,
+        341443.2,
+        373512.4
+      ],
+      "2025": [
+        318466.4,
+        341395.2,
+        354106.3,
+        387911.3
+      ],
+      "2026": [
+        334192.9,
+        361511.1,
+        375367.2
+      ]
+    }
+  },
+  "earlyProfit": {
+    "2000": [
+      772,
+      "https://www.sse.com.cn/aboutus/research/special/c/10642483/files/fc4cbaa601174c8285d25c3f903a80ad.pdf#page=1"
+    ],
+    "2001": [
+      696,
+      "https://www.sse.com.cn/aboutus/research/special/c/10642483/files/fc4cbaa601174c8285d25c3f903a80ad.pdf#page=1"
+    ],
+    "2002": [
+      839,
+      "https://www.sse.com.cn/aboutus/research/special/c/10642483/files/fc4cbaa601174c8285d25c3f903a80ad.pdf#page=1"
+    ],
+    "2003": [
+      1268.29,
+      "https://finance.sina.cn/sa/2004-05-26/detail-ikkntiak8040656.d.html"
+    ],
+    "2004": [
+      1734.23,
+      "https://finance.sina.com.cn/stock/y/20050430/03091564348.shtml"
+    ],
+    "2005": [
+      1724.28,
+      "https://finance.sina.com.cn/stock/t/20060430/12472543104.shtml"
+    ],
+    "2006": [
+      3781.17,
+      "https://finance.sina.com.cn/stock/t/20070430/03581378265.shtml"
+    ],
+    "2007": [
+      9497.03,
+      "https://business.sohu.com/20080430/n256595073.shtml"
+    ],
+    "2008": [
+      8208.22,
+      "https://epaper.cs.com.cn/zgzqb/html/2009-04/30/nw.D110000zgzqb_20090430_8-A01.htm?div=-1"
+    ],
+    "2009": [
+      10847.9,
+      "https://www.p5w.net/stock/news/zonghe/201004/t2956565.htm"
+    ]
+  },
+  "market": {
+    "2000-12": [
+      48090.94,
+      "https://www.sse.com.cn/aboutus/research/special/c/10642483/files/fc4cbaa601174c8285d25c3f903a80ad.pdf#page=1"
+    ],
+    "2001-12": [
+      43522.2,
+      "https://www.sse.com.cn/aboutus/research/special/c/10642483/files/fc4cbaa601174c8285d25c3f903a80ad.pdf#page=1"
+    ],
+    "2002-12": [
+      38329.12,
+      "https://www.sse.com.cn/aboutus/research/special/c/10642483/files/fc4cbaa601174c8285d25c3f903a80ad.pdf#page=1"
+    ],
+    "2003-12": [
+      42457.72,
+      "https://www.stats.gov.cn/sj/ndsj/yb2004-c/html/T2016ac.htm"
+    ],
+    "2004-12": [
+      37055.57,
+      "https://www.stats.gov.cn/sj/ndsj/2006/html/T2016C.HTM"
+    ],
+    "2005-12": [
+      32430.28,
+      "https://www.stats.gov.cn/sj/ndsj/2006/html/T2016C.HTM"
+    ],
+    "2006-12": [
+      89403.89,
+      "https://www.stats.gov.cn/sj/ndsj/2008/html/T1913C.HTM"
+    ],
+    "2007-12": [
+      327140.89,
+      "https://www.stats.gov.cn/sj/ndsj/2008/html/T1913C.HTM"
+    ],
+    "2008-12": [
+      121366,
+      "https://www.stats.gov.cn/sj/ndsj/2012/html/T1915C.HTM"
+    ],
+    "2009-12": [
+      243939,
+      "https://www.stats.gov.cn/sj/ndsj/2012/html/T1915C.HTM"
+    ],
+    "2010-12": [
+      265423,
+      "https://www.stats.gov.cn/sj/ndsj/2012/html/T1915C.HTM"
+    ],
+    "2011-12": [
+      214758,
+      "https://www.stats.gov.cn/sj/ndsj/2012/html/T1915C.HTM"
+    ],
+    "2012-12": [
+      230357.62,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492212/1492212/files/8dc049c5f51f45aabf3f4670899d4d28.pdf#page=151"
+    ],
+    "2013-05": [
+      247754.75,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492212/1492212/files/8dc049c5f51f45aabf3f4670899d4d28.pdf#page=151"
+    ],
+    "2013-06": [
+      212812.92,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492212/1492212/files/8dc049c5f51f45aabf3f4670899d4d28.pdf#page=151"
+    ],
+    "2013-07": [
+      218531.83,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492212/1492212/files/8dc049c5f51f45aabf3f4670899d4d28.pdf#page=151"
+    ],
+    "2013-08": [
+      230192.11,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492212/1492212/files/8dc049c5f51f45aabf3f4670899d4d28.pdf#page=151"
+    ],
+    "2013-09": [
+      241276.42,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492212/1492212/files/8dc049c5f51f45aabf3f4670899d4d28.pdf#page=151"
+    ],
+    "2013-10": [
+      236194.51,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492212/1492212/files/8dc049c5f51f45aabf3f4670899d4d28.pdf#page=151"
+    ],
+    "2013-11": [
+      247684.61,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492212/1492212/files/8dc049c5f51f45aabf3f4670899d4d28.pdf#page=151"
+    ],
+    "2013-12": [
+      239077.19,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492212/1492212/files/8dc049c5f51f45aabf3f4670899d4d28.pdf#page=151"
+    ],
+    "2014-01": [
+      237825.68,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492200/1492200/files/8b5c1b2abfcd4ae6a2e8454365669af5.pdf#page=179"
+    ],
+    "2014-02": [
+      241683.46,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492200/1492200/files/8b5c1b2abfcd4ae6a2e8454365669af5.pdf#page=179"
+    ],
+    "2014-03": [
+      236625.06,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492200/1492200/files/8b5c1b2abfcd4ae6a2e8454365669af5.pdf#page=179"
+    ],
+    "2014-04": [
+      236275.7,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492200/1492200/files/8b5c1b2abfcd4ae6a2e8454365669af5.pdf#page=179"
+    ],
+    "2014-05": [
+      239723.61,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492200/1492200/files/8b5c1b2abfcd4ae6a2e8454365669af5.pdf#page=179"
+    ],
+    "2014-06": [
+      244129.67,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492200/1492200/files/8b5c1b2abfcd4ae6a2e8454365669af5.pdf#page=179"
+    ],
+    "2014-07": [
+      261989.46,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492200/1492200/files/8b5c1b2abfcd4ae6a2e8454365669af5.pdf#page=179"
+    ],
+    "2014-08": [
+      268701.84,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492200/1492200/files/8b5c1b2abfcd4ae6a2e8454365669af5.pdf#page=179"
+    ],
+    "2014-09": [
+      293548.17,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492200/1492200/files/8b5c1b2abfcd4ae6a2e8454365669af5.pdf#page=179"
+    ],
+    "2014-10": [
+      300486.66,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492200/1492200/files/8b5c1b2abfcd4ae6a2e8454365669af5.pdf#page=179"
+    ],
+    "2014-11": [
+      327826.91,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492200/1492200/files/8b5c1b2abfcd4ae6a2e8454365669af5.pdf#page=179"
+    ],
+    "2014-12": [
+      372546.96,
+      "https://www.csrc.gov.cn/csrc/c100024/c1492200/1492200/files/8b5c1b2abfcd4ae6a2e8454365669af5.pdf#page=179"
+    ],
+    "2015-01": [
+      385425,
+      "https://www.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2016/03/2016030411025397182.pdf#page=1"
+    ],
+    "2015-02": [
+      407593,
+      "https://www.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2016/03/2016030411025397182.pdf#page=1"
+    ],
+    "2015-03": [
+      477018,
+      "https://www.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2016/03/2016030411025397182.pdf#page=1"
+    ],
+    "2015-04": [
+      563491,
+      "https://www.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2016/03/2016030411025397182.pdf#page=1"
+    ],
+    "2015-05": [
+      627465,
+      "https://www.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2016/03/2016030411025397182.pdf#page=1"
+    ],
+    "2015-06": [
+      584574,
+      "https://www.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2016/03/2016030411025397182.pdf#page=1"
+    ],
+    "2015-07": [
+      504846,
+      "https://www.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2016/03/2016030411025397182.pdf#page=1"
+    ],
+    "2015-08": [
+      438027,
+      "https://www.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2016/03/2016030411025397182.pdf#page=1"
+    ],
+    "2015-09": [
+      419528,
+      "https://www.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2016/03/2016030411025397182.pdf#page=1"
+    ],
+    "2015-10": [
+      476622,
+      "https://www.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2016/03/2016030411025397182.pdf#page=1"
+    ],
+    "2015-11": [
+      503636,
+      "https://www.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2016/03/2016030411025397182.pdf#page=1"
+    ],
+    "2015-12": [
+      531304,
+      "https://www.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2016/03/2016030411025397182.pdf#page=1"
+    ],
+    "2016-01": [
+      403800,
+      "https://camlmac.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2017/02/2017020817013775644.pdf#page=1"
+    ],
+    "2016-02": [
+      397027,
+      "https://camlmac.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2017/02/2017020817013775644.pdf#page=1"
+    ],
+    "2016-03": [
+      454156,
+      "https://camlmac.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2017/02/2017020817013775644.pdf#page=1"
+    ],
+    "2016-04": [
+      447907,
+      "https://camlmac.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2017/02/2017020817013775644.pdf#page=1"
+    ],
+    "2016-05": [
+      448641,
+      "https://camlmac.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2017/02/2017020817013775644.pdf#page=1"
+    ],
+    "2016-06": [
+      462921,
+      "https://camlmac.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2017/02/2017020817013775644.pdf#page=1"
+    ],
+    "2016-07": [
+      466464,
+      "https://camlmac.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2017/02/2017020817013775644.pdf#page=1"
+    ],
+    "2016-08": [
+      491635,
+      "https://camlmac.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2017/02/2017020817013775644.pdf#page=1"
+    ],
+    "2016-09": [
+      485008,
+      "https://camlmac.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2017/02/2017020817013775644.pdf#page=1"
+    ],
+    "2016-10": [
+      504898,
+      "https://camlmac.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2017/02/2017020817013775644.pdf#page=1"
+    ],
+    "2016-11": [
+      530670,
+      "https://camlmac.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2017/02/2017020817013775644.pdf#page=1"
+    ],
+    "2016-12": [
+      507686,
+      "https://camlmac.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2017/02/2017020817013775644.pdf#page=1"
+    ],
+    "2017-01": [
+      517248,
+      "https://www.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2017/05/2017051910520258483.pdf#page=1"
+    ],
+    "2017-02": [
+      538212,
+      "https://www.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2017/05/2017051910520258483.pdf#page=1"
+    ],
+    "2017-03": [
+      539588,
+      "https://www.pbc.gov.cn/eportal/fileDir/defaultCurSite/resource/cms/2017/05/2017051910520258483.pdf#page=1"
+    ],
+    "2017-04": [
+      527189,
+      "https://www.csrc.gov.cn/shanghai/c103850/c1068757/content.shtml"
+    ],
+    "2017-05": [
+      513613,
+      "https://www.csrc.gov.cn/shanghai/c103850/c1068755/content.shtml"
+    ],
+    "2017-06": [
+      534322,
+      "https://www.csrc.gov.cn/shanghai/c103850/c1068753/content.shtml"
+    ],
+    "2017-07": [
+      542177,
+      "https://www.csrc.gov.cn/shanghai/c103850/c1068751/content.shtml"
+    ],
+    "2017-08": [
+      562192,
+      "https://www.csrc.gov.cn/shanghai/c103850/c1068749/content.shtml"
+    ],
+    "2017-09": [
+      569301,
+      "https://www.csrc.gov.cn/shanghai/c103850/c1068747/content.shtml"
+    ],
+    "2017-10": [
+      579121,
+      "https://www.csrc.gov.cn/shanghai/c103850/c1068745/content.shtml"
+    ],
+    "2017-11": [
+      564016,
+      "https://www.csrc.gov.cn/shanghai/c103850/c1068743/content.shtml"
+    ],
+    "2017-12": [
+      567086,
+      "https://www.csrc.gov.cn/shanghai/c103850/c1068741/content.shtml"
+    ],
+    "2018-01": [
+      585573,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111815430691792.pdf#page=1"
+    ],
+    "2018-02": [
+      561646,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111815430691792.pdf#page=1"
+    ],
+    "2018-03": [
+      559519,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111815430691792.pdf#page=1"
+    ],
+    "2018-04": [
+      542533,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111815430691792.pdf#page=1"
+    ],
+    "2018-05": [
+      544220,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111815430691792.pdf#page=1"
+    ],
+    "2018-06": [
+      504217,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111815430691792.pdf#page=1"
+    ],
+    "2018-07": [
+      506208,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111815430691792.pdf#page=1"
+    ],
+    "2018-08": [
+      475702,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111815430691792.pdf#page=1"
+    ],
+    "2018-09": [
+      486616,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111815430691792.pdf#page=1"
+    ],
+    "2018-10": [
+      446534,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111815430691792.pdf#page=1"
+    ],
+    "2018-11": [
+      453623,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111815430691792.pdf#page=1"
+    ],
+    "2018-12": [
+      434924,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111815430691792.pdf#page=1"
+    ],
+    "2019-01": [
+      448062,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10114280/files/6d059569d39241ca8147dfc9c80453bd.pdf#page=1",
+        "https://docs.static.szse.cn/www/market/periodical/year/W020230915392906987283.pdf"
+      ],
+      1
+    ],
+    "2019-02": [
+      523969,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10114279/files/17b0ebd138e54f06a5ea090302f7fbac.pdf#page=1",
+        "https://docs.static.szse.cn/www/market/periodical/year/W020230915392906987283.pdf"
+      ],
+      1
+    ],
+    "2019-03": [
+      562162,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10114278/files/80211b602df94d97ae08f0dd8004e41e.pdf#page=1",
+        "https://docs.static.szse.cn/www/market/periodical/year/W020230915392906987283.pdf"
+      ],
+      1
+    ],
+    "2019-04": [
+      554568,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10114277/files/58aa210ba8474e9bb7536d665c773fcd.pdf#page=1",
+        "https://docs.static.szse.cn/www/market/periodical/year/W020230915392906987283.pdf"
+      ],
+      1
+    ],
+    "2019-05": [
+      522244,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10114276/files/b558f0900a934ba59ebba58c5d528cd9.pdf#page=1",
+        "https://docs.static.szse.cn/www/market/periodical/year/W020230915392906987283.pdf"
+      ],
+      1
+    ],
+    "2019-06": [
+      535725,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10114275/files/cb94229af4354abe834ef11ceac58122.pdf#page=1",
+        "https://docs.static.szse.cn/www/market/periodical/year/W020230915392906987283.pdf"
+      ],
+      1
+    ],
+    "2019-07": [
+      null,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10114274/files/4a42e5b6879140c7b508e7f78b02cdd7.pdf#page=1",
+        "https://docs.static.szse.cn/www/market/periodical/year/W020230915392906987283.pdf"
+      ],
+      1
+    ],
+    "2019-08": [
+      539533,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10114273/files/c8bfc551bbb74d799f0ec0656a8f2ba2.pdf#page=1",
+        "https://docs.static.szse.cn/www/market/periodical/year/W020230915392906987283.pdf"
+      ],
+      1
+    ],
+    "2019-09": [
+      545034,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10114272/files/aec8aaf47ac647e49fb8c415ffd9ba82.pdf#page=1",
+        "https://docs.static.szse.cn/www/market/periodical/year/W020230915392906987283.pdf"
+      ],
+      1
+    ],
+    "2019-10": [
+      551860,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10114271/files/124eb9124ed844d5b1a432bbabf16021.pdf#page=1",
+        "https://docs.static.szse.cn/www/market/periodical/year/W020230915392906987283.pdf"
+      ],
+      1
+    ],
+    "2019-11": [
+      546911,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10114270/files/4a4f79d680ef4ff0bff3374329710ca4.pdf",
+        "https://docs.static.szse.cn/www/market/periodical/year/W020230915392906987283.pdf"
+      ],
+      1
+    ],
+    "2019-12": [
+      593075,
+      "https://image.cls.cn/admin/20261127/pdf/fpFtoUeNRSbp/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E9%93%B6%E8%A1%8C%E5%8F%91%E5%B8%83%E3%80%8A%E4%B8%AD%E5%9B%BD%E9%87%91%E8%9E%8D%E7%A8%B3%E5%AE%9A%E6%8A%A5%E5%91%8A%EF%BC%882026%EF%BC%89%E3%80%8B.pdf"
+    ],
+    "2020-01": [
+      597180,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111816113868191.pdf#page=1"
+    ],
+    "2020-02": [
+      596640,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111816113868191.pdf#page=1"
+    ],
+    "2020-03": [
+      562854,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111816113868191.pdf#page=1"
+    ],
+    "2020-04": [
+      593994,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111816113868191.pdf#page=1"
+    ],
+    "2020-05": [
+      600110,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111816113868191.pdf#page=1"
+    ],
+    "2020-06": [
+      648774,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111816113868191.pdf#page=1"
+    ],
+    "2020-07": [
+      738175,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111816113868191.pdf#page=1"
+    ],
+    "2020-08": [
+      759475,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111816113868191.pdf#page=1"
+    ],
+    "2020-09": [
+      721687,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111816113868191.pdf#page=1"
+    ],
+    "2020-10": [
+      735808,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111816113868191.pdf#page=1"
+    ],
+    "2020-11": [
+      769523,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111816113868191.pdf#page=1"
+    ],
+    "2020-12": [
+      797238,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111816113868191.pdf#page=1"
+    ],
+    "2021-01": [
+      801629,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2022/01/2022012911120923953.pdf#page=1"
+    ],
+    "2021-02": [
+      800790,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2022/01/2022012911120923953.pdf#page=1"
+    ],
+    "2021-03": [
+      783730,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2022/01/2022012911120923953.pdf#page=1"
+    ],
+    "2021-04": [
+      803272,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2022/01/2022012911120923953.pdf#page=1"
+    ],
+    "2021-05": [
+      850519,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2022/01/2022012911120923953.pdf#page=1"
+    ],
+    "2021-06": [
+      863734,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2022/01/2022012911120923953.pdf#page=1"
+    ],
+    "2021-07": [
+      830435,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2022/01/2022012911120923953.pdf#page=1"
+    ],
+    "2021-08": [
+      867317,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2022/01/2022012911120923953.pdf#page=1"
+    ],
+    "2021-09": [
+      866926,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2022/01/2022012911120923953.pdf#page=1"
+    ],
+    "2021-10": [
+      867256,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2022/01/2022012911120923953.pdf#page=1"
+    ],
+    "2021-11": [
+      897565,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2022/01/2022012911120923953.pdf#page=1"
+    ],
+    "2021-12": [
+      916088,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2022/01/2022012911120923953.pdf#page=1"
+    ],
+    "2022-01": [
+      839227,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2023/02/2023020116473174938.pdf#page=1"
+    ],
+    "2022-02": [
+      864808,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2023/02/2023020116473174938.pdf#page=1"
+    ],
+    "2022-03": [
+      805107,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2023/02/2023020116473174938.pdf#page=1"
+    ],
+    "2022-04": [
+      738999,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2023/02/2023020116473174938.pdf#page=1"
+    ],
+    "2022-05": [
+      780858,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2023/02/2023020116473174938.pdf#page=1"
+    ],
+    "2022-06": [
+      848266,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2023/02/2023020116473174938.pdf#page=1"
+    ],
+    "2022-07": [
+      825899,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2023/02/2023020116473174938.pdf#page=1"
+    ],
+    "2022-08": [
+      811626,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2023/02/2023020116473174938.pdf#page=1"
+    ],
+    "2022-09": [
+      759842,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2023/02/2023020116473174938.pdf#page=1"
+    ],
+    "2022-10": [
+      740289,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2023/02/2023020116473174938.pdf#page=1"
+    ],
+    "2022-11": [
+      800976,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2023/02/2023020116473174938.pdf#page=1"
+    ],
+    "2022-12": [
+      788006,
+      "https://www.pbc.gov.cn/eportal/fileDir/diaochatongjisi/resource/cms/2023/02/2023020116473174938.pdf#page=1"
+    ],
+    "2023-01": [
+      842841,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025110417294698736.pdf#page=1"
+    ],
+    "2023-02": [
+      849617,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025110417294698736.pdf#page=1"
+    ],
+    "2023-03": [
+      848855,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025110417294698736.pdf#page=1"
+    ],
+    "2023-04": [
+      849540,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025110417294698736.pdf#page=1"
+    ],
+    "2023-05": [
+      825176,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025110417294698736.pdf#page=1"
+    ],
+    "2023-06": [
+      832615,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025110417294698736.pdf#page=1"
+    ],
+    "2023-07": [
+      850617,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025110417294698736.pdf#page=1"
+    ],
+    "2023-08": [
+      808665,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025110417294698736.pdf#page=1"
+    ],
+    "2023-09": [
+      801620,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025110417294698736.pdf#page=1"
+    ],
+    "2023-10": [
+      782398,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025110417294698736.pdf#page=1"
+    ],
+    "2023-11": [
+      786734,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025110417294698736.pdf#page=1"
+    ],
+    "2023-12": [
+      773131,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025110417294698736.pdf#page=1"
+    ],
+    "2024-01": [
+      694173,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111817422579495.pdf#page=1"
+    ],
+    "2024-02": [
+      757265,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111817422579495.pdf#page=1"
+    ],
+    "2024-03": [
+      768946,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111817422579495.pdf#page=1"
+    ],
+    "2024-04": [
+      780205,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111817422579495.pdf#page=1"
+    ],
+    "2024-05": [
+      771602,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111817422579495.pdf#page=1"
+    ],
+    "2024-06": [
+      733150,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111817422579495.pdf#page=1"
+    ],
+    "2024-07": [
+      726942,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111817422579495.pdf#page=1"
+    ],
+    "2024-08": [
+      700737,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111817422579495.pdf#page=1"
+    ],
+    "2024-09": [
+      842761,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111817422579495.pdf#page=1"
+    ],
+    "2024-10": [
+      845573,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111817422579495.pdf#page=1"
+    ],
+    "2024-11": [
+      858289,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111817422579495.pdf#page=1"
+    ],
+    "2024-12": [
+      854721,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025111817422579495.pdf#page=1"
+    ],
+    "2025-01": [
+      833838,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/12/2025123116523693844.pdf#page=1"
+    ],
+    "2025-02": [
+      864508,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/12/2025123116523693844.pdf#page=1"
+    ],
+    "2025-03": [
+      865178,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/12/2025123116523693844.pdf#page=1"
+    ],
+    "2025-04": [
+      841519,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/12/2025123116523693844.pdf#page=1"
+    ],
+    "2025-05": [
+      861400,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/12/2025123116523693844.pdf#page=1"
+    ],
+    "2025-06": [
+      899541,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/12/2025123116523693844.pdf#page=1"
+    ],
+    "2025-07": [
+      940675,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/12/2025123116523693844.pdf#page=1"
+    ],
+    "2025-08": [
+      1032876,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/12/2025123116523693844.pdf#page=1"
+    ],
+    "2025-09": [
+      1051619,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/12/2025123116523693844.pdf#page=1"
+    ],
+    "2025-10": [
+      1064264,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/12/2025123116523693844.pdf#page=1"
+    ],
+    "2025-11": [
+      1046179,
+      "https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/12/2025123116523693844.pdf#page=1"
+    ],
+    "2025-12": [
+      1080179,
+      "https://image.cls.cn/admin/20261127/pdf/fpFtoUeNRSbp/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E9%93%B6%E8%A1%8C%E5%8F%91%E5%B8%83%E3%80%8A%E4%B8%AD%E5%9B%BD%E9%87%91%E8%9E%8D%E7%A8%B3%E5%AE%9A%E6%8A%A5%E5%91%8A%EF%BC%882026%EF%BC%89%E3%80%8B.pdf"
+    ],
+    "2026-01": [
+      1134514,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10808628/files/a01efdcf97f64f2ca2ce364678041499.html",
+        "https://docs.static.szse.cn/www/English/siteMarketData/publication/monthly/W020260204328449637494.html"
+      ],
+      1
+    ],
+    "2026-02": [
+      1158347,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10811012/files/587922308a294bffa890aa1b452dd358.html",
+        "https://docs.static.szse.cn/www/market/periodical/month/W020260304555323479572.html"
+      ],
+      1
+    ],
+    "2026-03": [
+      1077119,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10814500/files/0e19980589e241a78dc4f57d09947d59.html",
+        "https://docs.static.szse.cn/www/market/periodical/month/W020260403534496903545.html"
+      ],
+      1
+    ],
+    "2026-04": [
+      1162401,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10819283/files/d5ad54ae74ca4cc9a54b1f98c1af50c8.html",
+        "https://docs.static.szse.cn/www/market/periodical/month/W020260511542154621345.html"
+      ],
+      1
+    ],
+    "2026-05": [
+      1164869,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10821272/files/c15807b6f94f468186062f9219ab15ac.html",
+        "https://docs.static.szse.cn/www/market/periodical/month/W020260605529421190929.html"
+      ],
+      1
+    ],
+    "2026-06": [
+      1181525,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10827994/files/6f0012d5b547415091e12a134df5d1b7.html",
+        "https://docs.static.szse.cn/www/market/periodical/month/W020260706503106637632.html"
+      ],
+      1
+    ],
+    "2026-07": [
+      1097003,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10827993/files/a3a75e0b15654ce7a030a6ea803fb916.html",
+        "https://docs.static.szse.cn/www/market/periodical/month/W020260806349619453990.html"
+      ],
+      1
+    ],
+    "2026-08": [
+      1156402,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10831543/files/0335c79994e1451c9ff4b087e2682c6f.html",
+        "https://docs.static.szse.cn/www/market/periodical/month/W020260903544739543412.html"
+      ],
+      1
+    ],
+    "2026-09": [
+      1105383,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10834763/files/976d878d6b8f43e7ab5f84963ab28f64.html",
+        "https://docs.static.szse.cn/www/market/periodical/month/W020261013583847054231.html"
+      ],
+      1
+    ],
+    "2026-10": [
+      992159,
+      [
+        "https://english.sse.com.cn/news/publications/newsletter/c/10838104/files/58884d3e6ba74dcab5d4493ffc4d819b.html",
+        "https://docs.static.szse.cn/www/market/periodical/month/W020261103554316222775.html"
+      ],
+      1
+    ]
+  },
+  "sz19": [
+    16786191.81,
+    20466854.23,
+    22566245.01,
+    21866794.04,
+    20464446.53,
+    20832465.82,
+    21014190.49,
+    21373268.17,
+    21674444.83,
+    22002088.11,
+    21781056.7
+  ],
+  "sh19": [
+    28.02,
+    31.93,
+    33.65,
+    33.59,
+    31.76,
+    32.74,
+    null,
+    32.58,
+    32.829,
+    33.18396,
+    32.910000000000004
+  ],
+  "sz26": [
+    46261369.93,
+    47704705.01,
+    43861945.65,
+    48210059.61,
+    48716891.33,
+    49532483.26,
+    42490303.72,
+    45060219.48,
+    42428274.04,
+    36355855.97
+  ],
+  "sh26": [
+    67.19,
+    68.13,
+    63.85,
+    68.03,
+    67.77,
+    68.62,
+    67.21,
+    70.58,
+    68.11,
+    62.86
+  ],
+  "notes": [
+    "所有市值、利润及 GDP 单位均为亿元。market 依次为沪深市价总值、原始出处、是否为分所相加近似值。优先采用各期股票市场统计表，不用后续年鉴追溯替换月报。",
+    "2019 年 1–11 月及 2026 年各月用上海月报（万亿元）与深圳月报或年鉴（百万元）合并，舍入至亿元。上海采用 A 股或主板加科创板，深圳含 B 股。2019 年 7 月月报的上海值 38.94 明显异常，不参与计算。",
+    "2019 年 8–11 月分别把科技板块 580、579、563.96、710（十亿元）加在主板上。2019、2025 年末用《中国金融稳定报告（2026）》附表的沪深市场市值。",
+    "2000–2006 采用当时公布的净利润，2005 为 4 月 28 日已披露 1343 家，2007–2009 用年报披露汇总的归母净利润，统计样本可能含次年新上市公司。2010 起用项目的公司年报。"
+  ]
+}

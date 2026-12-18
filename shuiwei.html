@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>海平面与股东回报 · A股疆域图</title>
+<meta name="description" content="对照沪深市场规模、盈利、估值和含分红股东回报，回看从不同水位出发的一年、三年、五年。">
+<meta name="theme-color" content="#e6eeeb">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/shuiwei.css">
+<script defer src="assets/shuiwei-data.js"></script>
+<script defer src="assets/shuiwei.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="30" height="30">A股疆域图</a>
+  <nav aria-label="项目导航"><a href="guanchao.html#shuiwei">观潮</a><a href="fenhong.html">分红</a><a href="index.html" class="map">打开地图 ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>海平面与股东回报</h1><p>股市有多大，公司赚多少，股东最后拿到多少？</p></div>
+    <div class="switch frequency" id="frequency" role="group" aria-label="观察频率">
+      <button data-v="annual" aria-pressed="true">年末 <span>2000–2025</span></button>
+      <button data-v="monthly" aria-pressed="false">月末 <span>2013–2026</span></button>
+    </div>
+  </div>
+  <div id="loading" role="status">正在读取历史数据…<noscript>请开启 JavaScript 后使用本页。</noscript></div>
+  <div id="app" hidden>
+    <section class="panel" aria-label="四条曲线与起点回报" id="start">
+      <div class="dashboard">
+        <div class="curves">
+          <div class="toolbar">
+            <div class="step"><button id="prev" aria-label="上一个时点">‹</button>
+              <select id="date" aria-label="选择起点"></select>
+              <button id="next" aria-label="下一个时点">›</button></div>
+            <div id="quick" class="quick"></div>
+          </div>
+          <div class="tracks" id="tracks">
+            <div id="values"></div>
+            <div id="plot" role="group" aria-label="四条曲线共用时间轴，各自独立刻度。点击或拖动选择起点。">
+              <div id="paths"></div><div id="cross"></div>
+            </div>
+          </div>
+          <div class="rail"><span>拖动选起点</span><input id="scrub" type="range" min="0" step="1" aria-label="拖动选择起点"></div>
+        </div>
+        <aside>
+          <div class="row"><h2 id="when"></h2><div id="mode" class="switch small" role="group" aria-label="收益率显示"><button data-v="total" aria-pressed="true">累计</button><button data-v="cagr" aria-pressed="false">年化</button></div></div>
+          <p id="buy"></p>
+          <table class="results"><thead><tr><th>持有期</th><th id="retLabel"></th><th>期末金额</th></tr></thead><tbody id="returns"></tbody></table>
+          <div class="comp"><div class="row"><h3>同一段时间，三种算法</h3><select id="compare" aria-label="对照期限"><option value="1">1 年</option><option value="3">3 年</option><option value="5" selected>5 年</option></select></div>
+          <div id="compareRows"></div><p id="compareNote" class="subtle"></p></div>
+        </aside>
+      </div>
+      <div class="readout">
+        <div class="identity" id="identity"></div>
+        <div class="subtle" id="basis"></div>
+      </div>
+      <details id="sources">
+        <summary>核对这个起点的原始数据</summary><div id="audit"></div>
+      </details>
+    </section>
+    <section class="history" id="study">
+      <div class="heading">
+        <div><h2>从不同水位出发，后来赚了多少？</h2><p>每个点代表一次持有。选一个区间，再点图上的起点查看当时的四条曲线。</p></div>
+        <div id="horizon" role="group" class="switch" aria-label="持有期限"><button data-v="1">1 年</button><button data-v="3">3 年</button><button data-v="5" aria-pressed="true">5 年</button></div>
+      </div>
+      <div class="panel study">
+        <div class="row studyControls">
+          <div class="switch small" role="group" id="metric" aria-label="分组指标"><button data-v="level" aria-pressed="true">标准海平面</button><button data-v="margin">盈利海平面</button><button data-v="pe">估值水位</button></div>
+          <label><input type="checkbox" id="disjoint">持有期不重叠</label>
+        </div>
+        <div class="investigation">
+          <div>
+            <table class="bands" aria-label="按起点指标分组的股东回报统计">
+            <thead><tr><th id="bandName">起点水位</th><th>起点数</th><th>正回报占比</th><th>中位回报</th></tr></thead><tbody id="groups"></tbody></table>
+          </div>
+          <div class="scatterWrap">
+            <div class="row figtitle"><span id="ytitle"></span><span id="xtitle"></span></div>
+            <div id="scatter" aria-label="每个起点的水位和持有回报散点图"></div>
+            <div id="tip" role="status"></div>
+          </div>
+        </div>
+        <p class="notice" id="independence"></p>
+        <div class="detailrow">
+          <details id="sampleList"><summary id="sampleSummary">查看起点</summary>
+          <div class="scroll"><table class="samples"><thead id="detailHead"></thead><tbody id="detailBody"></tbody></table></div>
+          </details>
+          <button id="export">导出样本 CSV ↓</button>
+        </div>
+      </div>
+    </section>
+    <section class="method" id="explain">
+      <h2>数据和算法</h2>
+      <details><summary>为什么市值翻倍，股东可能一分钱都没赚？</summary>
+      <p>一家公司原有 1 亿股，每股 10 元。它又按 10 元向别人增发 1 亿股。公司市值从 10 亿元涨到 20 亿元。你手里的 100 股，仍然只值 1,000 元。</p>
+      <p>《观潮》的“老公司市值”每月比较前后都在图上的公司的合计市值，再逐月连乘。这能排除新上市公司的直接影响，但增发会增加市值，分红又会使股价除息。这里把这条序列留作对照。</p>
+      <p>股东回报指数在每个期初，按当时图中各家公司的市值占比分配资金。持有期间只按个股复权价的变化计算收益，计入现金分红再投资和复权因子反映的送转、配股等影响。下次调仓时把现有财富按新权重重新分配，新上市或增发本身不会凭空增加组合的财富。</p>
+      </details>
+      <details><summary>年末与月末视图为什么有不同的读数？</summary>
+      <p><b>年末复盘</b>用 12 月末沪深市价总值、同一财年的净利润和当年现价 GDP。全年利润和 GDP 当时还未公布，适合事后解释。2000 年末股东回报指数为 100，每年末调仓一次。额外计算的“原组合持有”只买入起点的公司，分红投回原股，中途退出所得保留现金，按零利息计。</p>
+      <p><b>逐月观察</b>从 2013 年 5 月末的 100 点起，每月调仓，截止到 2026 年 10 月末。GDP 加总最近四个已结束且按通常发布日程可见的季度，每年 1、4、7、10 月末更新。利润于 5 月末切换至上一年年报，1 至 4 月用前年的年报。市值取当月末，利润取对应财年末的公司集合。月度与年度的基期、调仓频率和信息时点不同，指数点数不能直接相除。</p>
+      <p>月度按披露时间近似对齐，仍使用后来修订的 GDP 和财报，未逐份还原首次发布版本。按年末回看有前视偏差，两个视图都不能作为当时可交易策略的业绩。</p>
+      </details>
+      <details><summary>沪深市值、盈利和估值覆盖了哪些公司？</summary>
+      <p>标准海平面用沪深交易所境内股票市价总值除以名义 GDP。主要采用证监会及人民银行的沪深统计，含少量 B 股，不含北交所。2019 年 1 至 11 月、2026 年各月用两所分项加总，上海按 A 股或主板加科创板，深圳含 B 股，有范围和舍入差异，标“约”。2019 年 7 月上海月报数值异常，该月市值、标准海平面和估值空缺，不插值。</p>
+      <p>2000 至 2006 年用当时报表汇总的净利润，2005 年为 4 月 28 日已披露的 1,343 家。2007 至 2009 年用年报披露汇总的归母净利润，部分统计含次年新上市公司。2010 年起对图中财年末在市且有年报的 A 股公司汇总归母净利润，亏损抵减盈利。部分退市公司的年报缺失，可能高估盈利。每个起点都能查到数据来源或覆盖率。</p>
+      <p>盈利海平面只是利润与 GDP 的比值。企业可能在境外获利，也可能交叉持股。估值水位用境内总市值除以汇总净利润，保留亏损公司，且含两地上市公司属于境外股东的利润。分子分母的股权范围有差异，不能把它当作交易所发布的平均市盈率。</p>
+      <p>地图按 A 股价格乘公司全部股本，部分 H 股也按 A 股价折算，市值和标准海平面使用的市值不同。股东回报和老公司市值沿用地图权重，早期部分股本为估算，未按实际可流通比例调整。</p>
+      </details>
+      <details><summary>退市怎么算？哪些钱没有算进去？</summary>
+      <p>组合按当时的名单建仓，保留后来退市和被合并的公司。停牌沿用前价，退出按最后可得复权价结算，到下次调仓再分配。若最后复权价缺失则该笔按原值处理。不能保证能按最后价格卖出，换股并购、破产清偿和退市后的回收没有逐笔还原。</p>
+      <p>这是研究用模拟指数。未计个人税费、佣金、冲击成本、涨跌停导致的成交限制和通胀。月收益输入保留到 0.01 个百分点，年末复权价和市值来自压缩数据，所以结果有舍入误差。</p>
+      </details>
+      <details><summary>如何解读分组统计？怎样复算？</summary>
+      <p>只纳入有起点指标且已走满对应期限的样本。区间含下限、不含上限。正回报占比只统计严格大于零的次数。累计回报等于期末指数除以起点指数再减 1，年化回报取同一比值的持有年数次方根再减 1。切换年化只改变回报率的表达，期末金额始终按累计回报计算。</p>
+      <p>“持有期不重叠”在分组前按时间顺序从第一个有效起点开始，每次取不早于上一次终点的最早有效起点。这样的样本仍可能同处一轮牛熊周期，起始日期也会影响结果。分组只描述这段历史，不预测下一次的胜率。</p>
+      <p><a href="https://github.com/wanglu2016/agu-jiangyu/blob/main/tools/shuiwei-input.json">市场统计与逐期出处</a> · <a href="https://github.com/wanglu2016/agu-jiangyu/blob/main/tools/make_shuiwei.py">指数生成代码</a> · <a href="https://github.com/wanglu2016/agu-jiangyu/blob/main/tools/make_kanshu.py">月度复权收益</a> · <a href="https://github.com/wanglu2016/agu-jiangyu/blob/main/tools/make_quality.py">年报与年末复权价</a></p>
+      </details>
+    </section>
+    <footer><span>沪深市场历史研究，仅供参考，不构成投资建议。</span><a href="#start" id="toTop">回到曲线 ↑</a></footer>
+  </div>
+</main>
+</body>
+</html>
