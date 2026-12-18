@@ -201,7 +201,7 @@ footer p { margin: 14px 0 0; }
 <header id="bar">
   <a class="home" href="index.html"><span>A股疆域图</span><b>观潮</b></a>
   <nav aria-label="章节">
-    <a href="#shuiwei">水位</a><a href="#zaolu">造陆</a><a href="#fengzhi">峰值</a><a href="#jutou">巨头</a><a href="#shaoshu">少数</a><a href="#guojie">国界</a>
+    <a href="#shuiwei">水位</a><a href="weekly.html">每周海平面</a><a href="#zaolu">造陆</a><a href="#fengzhi">峰值</a><a href="#jutou">巨头</a><a href="#shaoshu">少数</a><a href="#guojie">国界</a>
   </nav>
   <a class="go alt" href="faxian.html">发现好公司</a>
   <a class="go alt" href="zhencha.html">财报侦探</a>
@@ -222,6 +222,7 @@ footer p { margin: 14px 0 0; }
       <h2>水位</h2>
       <p class="claim">水位越高，此后几年越难赚钱。</p>
       <p id="t1"></p>
+      <p><a href="weekly.html">每周海平面 ↗</a>　放大最近 52 周，看月末之间的涨落。</p>
       <p class="note">这些月份前后重叠，真正独立的涨落只有四五轮。它说的是赔率，不能用来选时点，也不是买卖建议。国家队在什么水位托底、什么水位减持，见<a href="guojiadui.html">国家队</a>。</p>
     </div>
     <div class="viz">
@@ -825,7 +826,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawAll);
 new MutationObserver(drawAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawHero(); });
 // 顶栏：标出当前章节
-const navA = [...document.querySelectorAll('#bar nav a')], secs = navA.map(a => document.querySelector(a.getAttribute('href')));
+const navA = [...document.querySelectorAll('#bar nav a[href^="#"]')], secs = navA.map(a => document.querySelector(a.getAttribute('href')));
 const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) navA.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }, { rootMargin: '-45% 0px -50% 0px' });
 secs.forEach(s => io.observe(s));
 addEventListener('scroll', untip, { passive: true });

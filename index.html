@@ -245,6 +245,7 @@ h2.sec { font-family: var(--serif); font-weight: 900; font-size: 21px; margin: 0
       <button role="tab" data-tab="detail" aria-selected="false">详情</button>
       <button role="tab" data-tab="notes" aria-selected="false">资料与边界</button>
       <a class="out" id="toTide" href="guanchao.html" title="从这张图里读出的六条规律">观潮</a>
+      <a class="out" href="weekly.html" title="最近52周，逐周看水位变化">每周海平面</a>
       <a class="out" id="toFind" href="faxian.html" title="发现好公司：从学科、产业、公司、价格筛四遍">好公司</a>
       <a class="out" id="toDetect" href="zhencha.html" title="财报侦探：财务指标与财报里的线索">侦探</a>
       <a class="out" id="toHK" href="ganggu.html" title="港股通：从港股通里挑公司">港股</a>
@@ -829,7 +830,7 @@ function seaCard(t) {
     <div class="gauge" role="img" aria-label="海平面 ${Math.round(v)}%，常见区间 60% 到 80%"><span class="band" style="left:${pos(SEA_LO)}%;width:${pos(SEA_HI) - pos(SEA_LO)}%"></span><span class="mk" style="left:${pos(v)}%"></span></div>
     <div class="gscale num"><span style="left:0">0</span><span style="left:${pos(SEA_LO)}%">60</span><span style="left:${pos(SEA_HI)}%">80</span><span style="left:100%">150%</span></div>
     <p class="prose sm">在本图的 ${NM} 个月里，${Math.round(f.below)}% 的月份水位比此时低。${out}</p>
-    <p class="prose sm dim">“老公司的市值”只算前后都在图上的公司，不算新上市的；含增发，不含分红。历史统计不代表未来。 <a class="linkbtn" href="guanchao.html#shuiwei">在“观潮”里看完整的水位图</a></p></div>`;
+    <p class="prose sm dim">“老公司的市值”只算前后都在图上的公司，不算新上市的；含增发，不含分红。历史统计不代表未来。 <a class="linkbtn" href="guanchao.html#shuiwei">观潮月图</a> · <a class="linkbtn" href="weekly.html">每周海平面</a></p></div>`;
 }
 function topFate(t, top) {
   if (t > LAST - 12) return '';

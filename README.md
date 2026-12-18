@@ -6,6 +6,8 @@
 
 **在线体验 · 地图：** https://wanglu2016.github.io/agu-jiangyu/
 **在线体验 · 观潮（从地图里读出的六条规律）：** https://wanglu2016.github.io/agu-jiangyu/guanchao.html
+**[每周海平面](https://wanglu2016.github.io/agu-jiangyu/weekly.html)** · 最近 52 周，对照地图与交易所口径，查看市值变化、名单进出和公司涨跌分布，可下载 CSV。
+
 **在线体验 · 发现好公司（从学科、产业、公司、价格筛四遍）：** https://wanglu2016.github.io/agu-jiangyu/faxian.html
 **在线体验 · 财报侦探（财务指标与财报里的线索）：** https://wanglu2016.github.io/agu-jiangyu/zhencha.html
 **在线体验 · 港股通（从港股通里挑公司）：** https://wanglu2016.github.io/agu-jiangyu/ganggu.html
@@ -298,6 +300,12 @@ GitHub Pages 只能放静态网页，记录所有玩家的对局需要一个数�
 - **全部源代码：** 页面右上角绿色的 **Code → Download ZIP**。
 
 需要较新的 Chrome、Edge、Safari 或 Firefox。手机也可以使用。
+
+## 每周海平面
+
+[打开周图](https://wanglu2016.github.io/agu-jiangyu/weekly.html) · 截至 2026 年 12 月 18 日。按周末实际收盘统计，春节整周休市单独标出。地图口径使用东方财富个股估值的总市值及地图的插值 GDP，交易所口径取上交所、深交所日报和滚动四季 GDP。与原月图的同日核对结果在页面下方。
+
+复算这期数据可运行 `python3 tools/make_weekly.py`，只需 Python 标准库。原始响应缓存在 `tools/input/weekly/`，网页只加载汇总数据。更新时需同步核对交易日、GDP、文章中的日期与案例。
 
 ## 读图须知
 

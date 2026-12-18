@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>每周海平面 · A股疆域图</title>
+<meta name="description" content="最近52周的沪深股市总市值与名义GDP之比。对照地图与交易所口径，逐周看水位、公司市值变化和上市带来的增量。">
+<meta name="theme-color" content="#e6eeeb">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/shuiwei.css">
+<link rel="stylesheet" href="assets/weekly.css">
+<script defer src="assets/weekly-data.js"></script>
+<script defer src="assets/weekly.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="index.html"><img src="assets/icon.svg" width="29" height="29" alt="">A股疆域图</a>
+  <nav><a href="guanchao.html#shuiwei">观潮</a><a href="shuiwei.html">水位与回报</a><a class="map" href="index.html">地图 ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>每周海平面</h1><p>沪深总市值 ÷ 近一年名义 GDP　<span id="period"></span></p></div>
+    <div class="switch frequency" role="group" aria-label="选择市值和GDP口径">
+      <button aria-pressed="true" data-mode="map">地图口径</button>
+      <button aria-pressed="false" data-mode="exchange">交易所口径</button>
+    </div>
+  </div>
+  <noscript>请启用 JavaScript 查看周线与明细。</noscript>
+  <section class="panel" id="chart" aria-label="最近52周海平面及水位变化">
+    <div class="stats" id="stats"></div>
+    <div class="drawing">
+      <div class="tools">
+        <div class="step"><button id="prev" aria-label="上一周">‹</button><select id="dates" aria-label="选择一周"></select><button id="next" aria-label="下一周">›</button></div>
+        <div class="jump"><button id="hi">最高</button><button id="lo">最低</button><button id="now">最新</button></div>
+      </div>
+      <div id="graph"><svg id="lines" role="img" aria-label="海平面周线及每周变化柱状图"></svg></div>
+      <input type="range" id="slider" aria-label="拖动选择周末" min="0" max="51" value="51">
+      <div class="row subtle"><span>拖动查看每周数据</span><span>空心点表示整周休市</span></div>
+    </div>
+    <div id="ledger"><div class="subtle" id="weekTitle"></div><div id="week" aria-live="polite"></div><p id="explain"></p></div>
+  </section>
+  <p class="noteLine"><span id="definition"></span> <a href="#sourcesWeekly">查看口径与核对结果</a></p>
+
+  <section class="history" id="insights">
+    <div class="heading"><div><h2>周线里看得见什么？</h2><p>以下都用地图口径。点日期，回到图中看那一周。</p></div></div>
+    <div id="stories"></div>
+  </section>
+
+  <section class="method" id="sourcesWeekly">
+    <h2>数据与读法</h2>
+    <details><summary>52 周里，为什么只有 51 次收盘？</summary>
+      <p>横轴按自然周排列，取周一至周五的最后一个交易日。2026 年元旦、劳动节、端午节、中秋节和国庆节所在的短周采用实际收盘日。春节当周（2 月 16 日至 20 日）整周休市，图中空心点沿用上次读数，周变动留空，不计入高低排名、中位数和涨跌次数。节后与节前最后一次收盘相比。</p>
+      <p>计算 52 周的变化要有 53 个周末。图外另取 2025 年 12 月 19 日作基准，用来计算第一周的变化和整整 52 周的变化。纵轴为市值与 GDP 的比值，柱子表示两次读数相差几个百分点。水位提供市场规模的背景，单独看它无法判断下一周的走势。</p>
+    </details>
+    <details><summary>两种口径为什么相差好几个百分点？</summary>
+      <p><b>地图口径</b>沿用<a href="guanchao.html#shuiwei">观潮</a>的算法。按各周收盘日提取<a href="https://data.eastmoney.com/gzfx/list.html">东方财富个股估值</a>中的沪深 A 股总市值，按代码 00、30、60、68 开头筛选，含科创板存托凭证，不含北交所和单列 B 股。按 A 股价计入公司全部股本，部分境外股份也计入。与原图由历史行情和估算股本重建的月末市值会有差异。没有对市值插值。</p>
+      <p>沿用<a href="assets/extra.js">地图的年度名义 GDP</a>，2025 年为 140.19 万亿元，2026 年按前三季度累计推算为 147.80 万亿元。先按月份等分年度差额，再在相邻月末交易日之间按日数线性插值。只有分母经过平滑处理。全年估计含事后信息，适合回看，不能当作当周已经公布的数据。</p>
+      <p><b>交易所口径</b>沿用<a href="shuiwei.html">水位与回报</a>的 2026 年月度范围。<a href="https://www.sse.com.cn/market/stockdata/overview/day/">上交所每日股票情况</a>取主板 A 股和科创板，<a href="https://www.szse.cn/market/overview/index.html">深交所市场总貌</a>取股票总市值，含少量 B 股。只计境内市场，不含北交所。分母取<a href="tools/shuiwei-input.json">项目季度数据</a>中最近四个已发布季度的名义 GDP 之和，2026 年按 1 月 19 日、4 月 16 日、7 月 16 日、10 月 20 日所在周切换。使用现有修订值，公布周可能单因分母更新而出现跳动。</p>
+    </details>
+    <details><summary>同一天，周图和月图差多少？</summary>
+      <p id="checkText"></p><div class="scroll"><table id="checks"></table></div>
+    </details>
+    <details><summary>怎样分清新股和原有公司的影响？</summary>
+      <p>两次都有记录的公司，按市值相减。再加上本期独有公司的市值，减去上期独有公司的市值，就能对上全图的变化。名单进出也可能来自合并、代码变更或数据覆盖变化。新进入统计的市值与募集资金是两回事。公司市值升降包含股本变动，不含分红再投资，不能等同于股东收益。</p>
+      <p>页面是截至 2026 年 12 月 18 日的静态快照。<a href="https://github.com/wanglu2016/agu-jiangyu/blob/main/tools/make_weekly.py">查看计算脚本</a> · <a href="assets/weekly-data.js">查看汇总数据</a></p>
+    </details>
+    <details id="all"><summary>查看全部 52 周明细</summary><div class="scroll"><table id="records"></table></div></details>
+    <button id="download">下载 52 周数据 ↓ CSV</button>
+  </section>
+  <footer><span>A股疆域图 · 每周海平面</span><a href="guanchao.html#shuiwei">回看月度长图 ↗</a></footer>
+</main>
+</body>
+</html>
