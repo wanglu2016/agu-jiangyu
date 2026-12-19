@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>南向资金2 · A股疆域图</title>
+<meta name="description" content="港股有多少由南向持有？比较港股总市值、南向持仓、成交与净买入，查 668 只港股的股数和股价变化，检验跟买的历史结果。">
+<meta name="theme-color" content="#f4f5ef">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/south2.css">
+<script defer src="assets/south-data.js"></script>
+<script defer src="assets/south2-stocks.js"></script>
+<script defer src="assets/south2.js"></script>
+</head>
+<body>
+<header><div class="wrap row"><a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="29" height="29">A股疆域图</a>
+<nav><a href="#whole">全市场</a><a href="#lookup">查个股</a><a href="#study">跟买实验</a><a href="#source">来源</a></nav></div></header>
+<main class="wrap">
+<noscript>请启用 JavaScript 查看图表和明细。</noscript>
+<div class="mast row"><h1>南向资金<span>2</span></h1><p>通过沪深港股通买卖港股的内地资金　<span>全页金额均为港元</span></p></div>
+<section id="whole" class="paper">
+  <div class="lead"><div class="kicker">01　全市场　/　2014 — 2026</div>
+  <h2 id="headline">南向在港股的分量有多重？</h2><p id="dek"></p></div>
+  <div class="toolbar row"><div class="switch" id="stories"><button data-pair="12,13">前三季同比</button><button data-pair="6,11">市值相近的两年</button><button data-pair="6,9">连买三年之后</button></div>
+    <div class="dates"><label class="before">从 <select id="base" aria-label="对照期"></select></label><label class="after">到 <select id="end" aria-label="观察期"></select></label></div></div>
+  <div id="lanes"></div>
+  <div class="key"><span>点图上年份切换观察期</span><span>左边是各年全年，右边浅色框只比较 2025 和 2026 年前三季。各图从零开始。</span></div>
+  <details><summary>查看逐年原始金额和计算式</summary>
+    <div class="inside"><p>持仓比用组合市值除以期末港股总市值。成交比用南向日均买卖合计除以全港证券日均成交额的两倍，一笔成交同时有买方和卖方。净买入强度用期间净买额除以上年末总市值。</p>
+    <div class="overflow"><table id="years"></table></div>
+    <button class="outline" id="exportYears">下载市场数据 CSV ↓</button></div>
+  </details>
+</section>
+<section class="block" id="lookup">
+  <div class="kicker">02　查个股　/　2026 年 12 月 18 日</div>
+  <h2>南向持仓缩水，真的减持了吗？</h2>
+  <p class="sub">用两天的持股数和收盘价，把持仓市值变化拆开。可以查股票，也可以从下方榜单挑一只。</p>
+  <div class="paper">
+    <div class="searchrow row">
+      <div class="searcharea">
+        <input id="search" type="search" autocomplete="off" placeholder="输入股票名或代码，如 700" aria-label="查股票名称或港股代码" aria-controls="options" aria-expanded="false" role="combobox">
+        <div id="options" role="listbox" hidden></div>
+      </div>
+      <div class="switch" id="horizon"><button>今年以来</button><button>近60日</button><button>近20日</button><button>近5日</button></div>
+    </div>
+    <div class="symbols" id="examples"></div>
+    <div id="stock"></div>
+    <div id="breadth"></div>
+    <div class="screen">
+      <div class="row filters"><h3>668 只股票，谁最突出？</h3>
+        <div><select id="industry" aria-label="选择行业"></select><button id="favOnly" aria-pressed="false">☆ 自选</button></div></div>
+      <div class="switch" id="ranks"><button>持仓最大</button><button>占股最高</button><button>股数增、市值降</button><button>股数减、市值升</button><button>占比升得多</button><button>占比降得多</button></div>
+      <p class="fine" id="rankInfo"></p>
+      <div class="overflow"><table id="list"></table></div>
+      <div class="row pagination"><button id="exportNames" class="outline">下载筛选结果 ↓</button><div><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div></div>
+    </div>
+    <details><summary>为什么持股数增加，持股占比却会下降？</summary><div class="inside">
+      <p>公司的分母也会变。假如原有 100 股，南向持有 10 股。后来公司增发到 150 股，南向持有 12 股。股数多了 20%，占比却从 10% 降到 8%。</p>
+      <p>占股指港交所该证券的已发行股数口径。对有 A、H 两地上市的公司，要按这只港股理解。它不能代替全公司股权比例或自由流通股占比。股本变动也可能暂未反映在披露分母中。</p>
+    </div></details>
+  </div>
+</section>
+<section class="block" id="study">
+  <div class="kicker">03　检验一种常见做法　/　截至 2026 年 12 月 18 日</div>
+  <h2>南向大买之后，跟着买有用吗？</h2>
+  <p class="sub">每天收盘后才知道净买入额。假设下一交易日收盘买入追踪恒指的盈富基金，持有一段时间，连现金派息一起算。</p>
+  <div class="paper">
+    <div class="rule row"><label>遇到 <select id="signal"><option value="high">大额净买入</option><option value="sell">净卖出</option><option value="buy">一般净买入</option></select></label>
+      <div class="switch" id="length"><button>持有5日</button><button>20日</button><button>60日</button><button>120日</button></div>
+    </div>
+    <div id="current"></div>
+    <div id="test"></div>
+    <div class="methodline">持有期内再次出现信号，跳过不买。对照组用同期所有可买日期，区间会重叠。两组均按南向交易日计，未扣个人税费。</div>
+    <details><summary>逐笔核对买卖日、收益和筛选规则</summary>
+      <div class="inside"><p>取此前 250 个南向交易日净买入额的第 90 百分位作为门槛，每天滚动更新。高于门槛且为正算大额，其他正数算一般，负数算净卖出。累计满 250 日才开始检验。仅使用已有完整持有期的信号，从最早一天开始，前一笔卖出当天收盘后才允许出现下一笔信号。</p>
+      <p>用未复权收盘价计算，按买入后至卖出当日（含）发生的除息加回现金，不复投。每次投入相同金额，平均收益为每笔简单收益的算术平均。对照组也从次日收盘买入。这是历史比较，未控制行情、估值和风格，也未检验因果。早期通过港股通未必能交易该基金。</p>
+      <button id="exportTest" class="outline">下载本组记录 CSV ↓</button><div class="overflow"><table id="history"></table></div></div>
+    </details>
+  </div>
+</section>
+<section id="source" class="block">
+<h2>这页数据能说明什么？</h2>
+<div class="notes">
+<h3>市场总量</h3><p>年末及三季度末的南向组合市值取港交所披露，可能含 ETF。港股总市值取主板与 GEM 股票总市值。两者之比用于比较规模，不能当成精确的股权占有率。2014 年仅从 11 月 17 日开通起计算。两段前三季均为当年 1 至 9 月，未年化。</p>
+<p><a href="https://www.hkex.com.hk/Market-Data/Statistics/Consolidated-Reports/Annual-Market-Statistics?sc_lang=en">港交所年度统计</a> · <a href="https://www.hkex.com.hk/Market-Data/Statistics/Consolidated-Reports/HKEX-Monthly-Market-Highlights?sc_lang=en&amp;select=%7B0313FF24-82C0-4802-A7D5-5E90470EC17D%7D">两年 9 月市值</a> · <a href="https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/annouce/documents/2026/261106_3qtr_e.pdf#page=9">三季报第 9 页</a> · <a href="https://www.sfc.hk/-/media/TC/files/SOM/RS-Paper/RS-paper-78-Chi.pdf#page=10">证监会日均成交占比</a> · <a href="south.html#method">历年持仓出处</a></p>
+<h3>股票样本</h3><p>取东方财富港股通逐股统计的 668 只股票。已逐只核对 12 月 18 日港交所披露的股数及占比。个股样本与全市场组合范围不同，不将样本拼成官方持仓。缺数据不当作零。遇到拆并股等导致历史股数与调整股数不同的记录，保留原始值，跳过股数和价格拆分。持仓是交收后的快照，变化也可能受公司行动影响，不能直接当作成交净买入或投资盈亏。</p>
+<p><a href="https://www3.hkexnews.hk/sdw/search/mutualmarket.aspx?t=hk">港交所南向持股查询</a> · <a href="https://data.eastmoney.com/hsgtcg/StockStatistics.html">东方财富逐股统计</a> · <a href="https://github.com/wanglu2016/agu-jiangyu/blob/main/tools/make_south2.py">样本生成与核对程序</a></p>
+<h3>历史检验</h3><p>行情和现金派息取腾讯行情，净买入取沪深两条港股通逐日成交差额。跟买实验只衡量模拟买入基金的结果。南向组合缺少完整实收股息，无法据此给出真实总回报率。想看组合账面变化与股息假设，可打开<a href="south.html#book">原版账本</a>。</p>
+<p><a href="https://data.eastmoney.com/hsgt/index.html">沪深港通成交</a> · <a href="https://www.trahk.com.hk/zh-cn/trahk-fund/fund-information/">盈富基金</a> · <a href="https://github.com/wanglu2016/agu-jiangyu/blob/main/tools/make_south.py">逐日数据生成程序</a></p>
+</div></section>
+<footer class="row"><span>2026 年 12 月 18 日数据快照 · 非实时行情 · 不构成投资建议</span><a href="south.html">南向资金原版</a><a href="index.html">回到地图 ↑</a></footer>
+</main></body></html>

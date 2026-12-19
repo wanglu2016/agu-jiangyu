@@ -7,6 +7,8 @@
 **在线体验 · 地图：** https://wanglu2016.github.io/agu-jiangyu/
 **在线体验 · 观潮（从地图里读出的六条规律）：** https://wanglu2016.github.io/agu-jiangyu/guanchao.html
 **[每周海平面](https://wanglu2016.github.io/agu-jiangyu/weekly.html)** · 最近 52 周，对照地图与交易所口径，查看市值变化、名单进出和公司涨跌分布，可下载 CSV。
+**[南向资金2](https://wanglu2016.github.io/agu-jiangyu/south2.html)** · 对照历年港股总市值与南向持仓，查 668 只港股的股数和股价变化，检验大额净买入后买入盈富基金的历史表现。
+
 **[南向资金](https://wanglu2016.github.io/agu-jiangyu/south.html)** · 港股通开通以来逐日净买卖、组合市值与同日买卖盈富基金的比较。股息情景可调，支持下载 CSV。
 
 **在线体验 · 发现好公司（从学科、产业、公司、价格筛四遍）：** https://wanglu2016.github.io/agu-jiangyu/faxian.html
