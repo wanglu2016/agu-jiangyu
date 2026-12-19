@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>南向资金 · A股疆域图</title>
+<meta name="description" content="从港股通开通起，逐日重放南向资金。如果同一天、用同样的钱买盈富基金，结果会怎样？对照持仓、成交和股息，查阅沪深两路净买卖。">
+<meta name="theme-color" content="#e6eeeb">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/shuiwei.css">
+<link rel="stylesheet" href="assets/south.css">
+<script defer src="assets/south-data.js"></script>
+<script defer src="assets/south.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="index.html"><img alt="" src="assets/icon.svg" width="29" height="29">A股疆域图</a>
+<nav><a href="ganggu.html">港股通</a><a href="guanchao.html#shuiwei">观潮</a><a class="map" href="index.html">地图 ↗</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro">
+  <div><h1>南向资金</h1><p>如果每天用同样的钱买卖恒指基金，两笔账会差多少？</p></div>
+  <a class="ticker" href="#flow" id="ticker"></a>
+</div>
+<noscript>请开启 JavaScript 查看图表和历史明细。</noscript>
+<section class="panel" id="book">
+  <div class="toolbar">
+    <div class="period"><label>从 <select id="from" aria-label="起始年份"></select></label><label>到 <select id="to" aria-label="截止报告期"></select></label></div>
+    <div class="presets"><button data-span="0,12">开通以来</button><button data-span="7,9">2021–23</button><button data-span="10,11">2024–25</button><button data-span="12,12">2026 前三季</button></div>
+  </div>
+  <div id="stats"></div>
+  <div class="split">
+    <div class="plotbox">
+      <div class="row">
+        <h2 id="plotTitle">扣掉本金后</h2>
+        <div class="switch small" id="which"><button aria-pressed="true">看差额</button><button aria-pressed="false">看规模</button></div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div id="plotMain" class="graph"><svg id="chart" role="img" aria-label="按报告期对比南向与盈富基金"></svg></div>
+      <div id="point" class="subtle"></div>
+      <input type="range" id="scrubYear" min="0" aria-label="逐期查看账本">
+    </div>
+    <div class="bench">
+      <div class="eyebrow">同日买卖 · 盈富基金 02800</div>
+      <h2>把派息算进去</h2>
+      <div id="compare"></div>
+      <div id="threshold"></div>
+    </div>
+  </div>
+  <div class="sandbox">
+    <div><label for="rate">假设南向每年收息 <output id="rateText"></output></label>
+    <div class="rateRow"><span>0%</span><input type="range" min="0" max="8" step=".1" value="0" id="rate"><span>8%</span><button id="zero">重置</button></div></div>
+    <div id="estimate" aria-live="polite"></div>
+  </div>
+  <details id="notes"><summary>核对这笔账 · 逐期数据与计算方法</summary>
+  <div class="tablebox"><table id="compareTable"></table></div>
+  <p>两边从同一笔期初持仓出发。南向每天净买入多少，就假设用同样的港元按当天收盘价买入盈富基金，净卖出则卖出等额市值。按除净日前的份额计入每笔现金派息，现金留存、不计利息。允许零碎份额，不计冲击成本和投资者税费。早期未必能通过港股通买到这只基金，这里只用它衡量机会成本。</p>
+  <p>南向账面差额 = 期末组合市值 − 期初组合市值 − 期间净买入。净买入是证券成交差额，不能等同于账户入金。组合市值会受交收时差、供股、私有化及其他非交易变动影响。现金分红未计入，故差额不能直接当作投资者利润。</p>
+  <p>南向现金股息缺少完整实收记录。滑块用各报告期的期初市值加上按剩余天数加权的净买入，乘以假定年股息率和期间年数，逐段加总。它忽略期内价格涨跌，模拟值只用于检验结论对假设的敏感度。打平指末期总额相等，其他收支暂按零处理。</p>
+  <p>年化采用资金加权收益率（XIRR）。期初持仓折作买入，每笔净买入为负现金流，净卖出为正，期末把持仓和留存股息一起收回。按实际天数、每年 365 天折现。短于一年的区间不报年化。所有金额均按港元计，不含人民币汇兑损益。</p>
+  </details>
+</section>
+<p class="caption">持仓按港交所报告期末取值，连线仅作引导。成交日比持仓披露日更新，两者分开结算。<a href="#method">数据来源 ↘</a></p>
+
+<section class="history" id="flow">
+  <div class="heading"><div><h2>钱从哪条路过海？</h2><p>看港股通（沪）和港股通（深）各自买卖了多少。金额单位为亿港元。</p></div>
+  <div class="switch" id="freq"><button aria-pressed="true">日</button><button aria-pressed="false">周</button><button aria-pressed="false">月</button><button aria-pressed="false">年</button></div></div>
+  <div class="panel">
+    <div class="flowbox">
+      <div class="toolbar"><div class="step"><button id="back" aria-label="上一期">‹</button><select id="when" aria-label="查看成交日期"></select><button id="forward" aria-label="下一期">›</button></div>
+      <div class="presets"><button id="max">最大净买</button><button id="min">最大净卖</button><button id="last">最新</button></div></div>
+      <div id="flowStats"></div>
+      <div class="row flowlegend"><div class="legend"><span style="--c:var(--up)">净买入</span><span style="--c:var(--down)">净卖出</span></div>
+      <div class="switch small" id="lineMode" aria-label="上图指标"><button aria-pressed="true">恒指点位</button><button aria-pressed="false">累计净买入</button></div></div>
+      <div id="plotFlow" class="graph"><svg id="bars" role="img" aria-label="恒生指数收盘与同期南向净买卖"></svg></div>
+      <input id="scrubFlow" type="range" min="0" aria-label="浏览历史成交">
+      <div class="row subtle"><span id="extent"></span><span>拖动查看历史</span></div>
+    </div>
+    <div id="receipt"></div>
+  </div>
+  <p class="caption">2026 年 12 月 18 日全天净卖出 126.49 亿港元，切到周线，12 月 14 日至 18 日合计却净买入 114.40 亿。红柱为净买入，绿柱为净卖出。周、月、年按自然日历汇总，恒指取该期最后一个南向交易日的收盘点位。沪深指交易通道，不代表投资者住址。</p>
+</section>
+
+<section class="history" id="scale">
+  <div class="heading"><div><h2>南向资金在港股有多重？</h2><p>持仓看存量，成交看参与，净买入看增量。点年份可以回到上面重算当期。</p></div>
+  <button class="download" id="yearCSV">下载分期 CSV ↓</button></div>
+  <div class="panel ledger">
+    <div class="tablebox"><table id="annual"></table></div>
+    <div class="caption">金额单位为亿港元。2014 年自 11 月 17 日起，2026 年只含前三季度。三列色条分别以本列最大值为满格。</div>
+  </div>
+</section>
+<section class="history" id="stories">
+  <h2>三处值得停一下</h2>
+  <article><h3>买了一万多亿，<br>市值几乎没动</h3><div><p>2020 年底，南向持仓 20,970 亿港元。接下来三年，净买入约 11,595 亿。到 2023 年底，持仓却只有 22,550 亿。只看持仓曲线，像是三年没怎么加仓。只看累计净买入，又看不见市值里少掉的约一万亿。</p><button data-span="7,9">重算这三年 ↗</button></div></article>
+  <article><h3>股息能改变排名吗？</h3><div><p>把账结在 2025 年底，南向持仓比同日买卖的盈富基金市值高约 4,784 亿港元。可基金还发过约 6,161 亿现金。只要把这一笔放回去，问题就变成了南向组合这些年收的股息，有没有超过约 1,377 亿。把截止日拨到 2026 年三季度，再看门槛变了多少。</p><button data-span="0,11">先看 2025 年底 ↗</button></div></article>
+  <article><h3>占比上升，持仓缩水</h3><div><p>2026 年前三季度，南向持仓从 6.202 万亿降到 6.048 万亿港元，规模占比却从 13.09% 升至 13.30%。港股总市值降得更快。看见一个群体的占比提高，至少还得看一眼分母。</p><button data-span="12,12">看这九个月 ↗</button></div></article>
+</section>
+<section class="method" id="method">
+<h2>来源与口径</h2>
+<details open><summary>为什么有两个截止日期？</summary>
+<p id="asof"></p>
+<p>南向组合市值采用港交所披露，依次见 <a href="https://www.hkex.com.hk/News/Media-Centre/Special/Celebrating-6th-Anniversary-of-Stock-Connect?sc_lang=zh-CN">开通六周年回顾</a>、<a href="https://www.hkexgroup.com/-/media/HKEX-Group-Site/Ir/Analyst-Presentation/2019-Results-Analyst-Presentation_New.pdf?la=en#page=23">2019 业绩简报第 23 页</a>、<a href="https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/Regulatory-Reports/documents/2022/220314ar_e.pdf#page=64">2021 年报</a>、<a href="https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/Regulatory-Reports/documents/2024/240318ar_e.pdf#page=50">2023 年报</a>、<a href="https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/Regulatory-Reports/documents/2026/260316ar_e.pdf#page=49">2025 年报</a>、<a href="https://www.hkexgroup.com/-/media/HKEX-Group-Site/ssd/Investor-Relations/annouce/documents/2026/261106_3qtr_e.pdf#page=9">2026 三季报</a>。2020 年末采用港交所 2026 年 3 月投资者简报第 14 页的 20,970 亿，较 2021 年报列示的旧值高 10 亿。组合市值多按十亿港元披露，计算结果均为近似值。</p>
+<p>逐日成交来自<a href="https://data.eastmoney.com/hsgt/index.html">东方财富沪深港通</a>，沪深两路相加与南向净额逐日核对，另抽查<a href="https://www.hkex.com.hk/Mutual-Market/Stock-Connect/Statistics/Historical-Daily?sc_lang=zh-HK">港交所历史成交</a>。持仓不使用行情接口的沪深通道市值相加数。恒指及盈富基金未复权收盘价、除息记录来自腾讯行情，派息可在<a href="https://www.trahk.com.hk/en-hk/trahk-fund/fund-information/#TF_price">盈富基金</a>查阅。</p>
+<button class="download" id="dayCSV">下载逐日成交、行情与派息 CSV ↓</button></details>
+<details><summary>分母各是什么？为什么看不到自由流通占比？</summary>
+<p>持仓占比用南向组合市值除以同期主板与 GEM 股票总市值。组合可含 ETF，分子分母证券范围有差异，只衡量相对规模。缺少逐期可投资名单与逐股自由流通股本，故不推算南向占可交易筹码的比例。增量占比用当期净买入除以上年末股票总市值。市值见港交所<a href="https://www.hkex.com.hk/Market-Data/Statistics/Consolidated-Reports/Annual-Market-Statistics?sc_lang=en">年度统计</a>及<a href="https://www.hkex.com.hk/Market-Data/Statistics/Consolidated-Reports/HKEX-Monthly-Market-Highlights?sc_lang=en&amp;select=%7B0313FF24-82C0-4802-A7D5-5E90470EC17D%7D">2026 年 9 月市场概况</a>。</p>
+<p>成交占比采用南向日均买卖合计 ÷（香港证券市场日均成交额 × 2）。分母乘二是因为同一笔交易有买卖两方。各自按开放日算日均，不能用两边全年成交额直接相除复原。2014–2025 年取<a href="https://www.sfc.hk/-/media/TC/files/SOM/RS-Paper/RS-paper-78-Chi.pdf#page=10">香港证监会研究报告第 78 号</a>，2026 年前三季据港交所三季报 1,174 ÷（2 × 2,729）计算。</p></details>
+</section>
+<footer><span>历史研究 · 不构成投资建议</span><a href="weekly.html">每周海平面 ↗</a><a href="index.html">回到地图 ↗</a></footer>
+</main>
+</body></html>

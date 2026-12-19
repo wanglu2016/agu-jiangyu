@@ -7,6 +7,7 @@
 **在线体验 · 地图：** https://wanglu2016.github.io/agu-jiangyu/
 **在线体验 · 观潮（从地图里读出的六条规律）：** https://wanglu2016.github.io/agu-jiangyu/guanchao.html
 **[每周海平面](https://wanglu2016.github.io/agu-jiangyu/weekly.html)** · 最近 52 周，对照地图与交易所口径，查看市值变化、名单进出和公司涨跌分布，可下载 CSV。
+**[南向资金](https://wanglu2016.github.io/agu-jiangyu/south.html)** · 港股通开通以来逐日净买卖、组合市值与同日买卖盈富基金的比较。股息情景可调，支持下载 CSV。
 
 **在线体验 · 发现好公司（从学科、产业、公司、价格筛四遍）：** https://wanglu2016.github.io/agu-jiangyu/faxian.html
 **在线体验 · 财报侦探（财务指标与财报里的线索）：** https://wanglu2016.github.io/agu-jiangyu/zhencha.html
