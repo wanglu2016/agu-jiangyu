@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>股息对照表 · A股疆域图</title><link rel="icon" href="assets/icon.svg">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f31;--sea:#006c65;--line:#d7dfd9;--rust:#af5129;--dim:#50666a;--sheet:#fffef9}
+body{margin:0;color:var(--ink);background:#f2f4ed;font:15px/1.65 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main,nav{max-width:1190px;margin:auto;padding:0 26px}main{padding-bottom:68px}
+nav,.row,.tools,.tabs{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav{padding-block:16px;border-bottom:1px solid #bed0c8;font-size:14px}nav a:first-child{margin-right:auto;font-weight:700}
+a{color:var(--sea);text-underline-offset:4px}nav a{text-decoration:none}
+h1,h2,h3,p{margin:0}h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;letter-spacing:.04em}h1{font-size:clamp(30px,4vw,46px);line-height:1.35}h2{font-size:24px}h3{font-size:17px}
+.hero{padding:28px 0 21px;display:grid;grid-template-columns:1fr 1.35fr;gap:30px;align-items:center}
+.eyebrow,small,.sub,footer{font-size:13px;color:var(--dim)}.eyebrow{font-weight:650;letter-spacing:.08em;color:var(--sea);margin-bottom:5px}
+.hero p{margin-top:9px;color:var(--dim)}
+.story{border-left:3px solid #33837a;padding:4px 0 4px 20px}
+.story b{font-size:19px}.story p{font-size:14px;margin-top:4px}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--sheet);border-radius:7px;padding:6px 13px}
+button:hover,select:hover{border-color:var(--sea);color:var(--sea)}
+.tabs{gap:5px;padding:5px;background:#dee8e0;border-radius:11px}
+.tabs button{flex:1;background:none;border:0;font-weight:600;white-space:nowrap}
+.tabs [aria-pressed=true]{background:#164f4c;color:white}
+section{margin-top:20px;background:var(--sheet);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.tools,.row{justify-content:space-between}.pad,.tools{padding:18px 22px}.tools button{font-size:13px}
+.scroll{overflow:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;text-align:right;white-space:nowrap;font-size:15px}
+td,th{padding:10px 15px;border-bottom:1px solid #e5e9e2}
+th{background:#eef2ec;color:#3e5857;font-size:13px;font-weight:600}
+th:first-child,td:first-child{position:sticky;left:0;text-align:left;background:var(--sheet);z-index:1}
+th:first-child{background:#eef2ec}th button,td button{border:0;background:transparent;padding:0;font-weight:650}
+td button{color:var(--sea)}td button:hover{text-decoration:underline}
+tr:hover td,tr.active td{background:#edf6f1}tr.active td:first-child{box-shadow:inset 3px 0 var(--sea)}
+strong,.green{color:var(--sea)}.rust{color:var(--rust)}
+.meter{height:8px;width:100%;border-radius:2px;background:linear-gradient(90deg,var(--bar) var(--w),#dee6e0 var(--w))}
+.pair{display:grid;gap:4px;min-width:115px}.legend{font-size:12px;color:var(--dim)}.legend i{display:inline-block;width:12px;height:7px;background:var(--sea);margin-right:4px}
+.note{padding:13px 22px;background:#f6f8f2;font-size:13px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:25px;margin:16px 0}
+.bars{display:flex;gap:4px;align-items:end;height:180px;padding:0 0 25px;border-bottom:1px solid var(--line)}
+.bar{flex:1;position:relative;background:#438981;border-radius:4px 4px 0 0;min-width:0}
+.bar span,.bar em{position:absolute;left:50%;transform:translateX(-50%);font:12px system-ui;bottom:calc(100% + 4px);white-space:nowrap}
+.bar em{bottom:-22px;color:var(--dim)}
+.box{background:#eff4ee;border-radius:10px;padding:14px 18px;display:grid;align-content:center;gap:3px;font-size:14px}
+details{padding:13px 0;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600}details p,footer p{margin-top:8px}
+footer{margin-top:24px}footer a,.links a{display:inline-block;margin-right:13px}
+.links{margin-top:12px;font-size:13px}.compact td,.compact th{padding:6px 10px;font-size:13px}
+@media(max-width:780px){main,nav{padding-inline:12px}.hero,.grid{grid-template-columns:1fr;gap:16px}.hero{padding:18px 3px}.story{padding-left:12px}.story b{font-size:16px}nav{font-size:12px;gap:8px}.tabs{display:grid;grid-template-columns:repeat(3,1fr)}.tabs button{font-size:14px;padding:7px 1px}.pad,.tools,.note{padding:13px}td,th{padding:9px 10px;font-size:13px}h2{font-size:20px}.tools{gap:6px}.bar span,.bar em{font-size:10px}.bars{min-width:435px}.grid>*{min-width:0}.pair{min-width:76px}section{margin-top:13px}.tools .sub{font-size:12px}}
+</style>
+<nav><a href="./">← A股疆域图</a><a href="guanchao.html">观潮</a><a href="south2.html">南向资金2</a><a href="#source">数据口径</a></nav>
+<main>
+<div class="hero"><div><div class="eyebrow">2026.12.16 前后　 /　 历史快照</div><h1>股息对照表</h1><p>10 家公司 · 沪港两地报价 · 2015—2025 财年</p></div>
+<div class="story" id="story"></div></div>
+<div class="tabs" id="tabs"></div>
+<section id="table"></section>
+<section class="pad" id="detail"></section>
+<footer id="source">
+<details open><summary>如何读这些数字</summary>
+<p>行情来自理杏仁 2026 年 12 月 16 日前后的报价与滚动股息率，保留原始快照，不作实时更新。汇率用<a href="https://www.xinhuanet.com/20261216/7919f65ebb1346848142d05abcb44e78/c.html">12 月 16 日人民币中间价</a>1 港元＝0.85603 元。股息率利差以<a href="https://finance.eastmoney.com/a/202612173957292947.html">当日中国十年期国债收盘收益率 1.516%</a>为基准，单位为百分点，未计本金变动。</p>
+<p>股息记录来自东方财富已实施分红表 RPT_SHAREBONUS_DET。按财年合并中期、末期，金额为税前人民币元／股。仅统计 A 股上市后的完整可比期，未上市或首年缺期不填零。样本可比区间无须再作送转调整。特别股息另记，常规序列剔除单列的神华 2016 年度 2.51 元和平安随 2017 年度派发的 0.20 元。时间窗口按财年归属，滚动复算则按除息日。</p>
+<p>五年均值取 2021—2025，十年最低取 2016—2025，均除以快照 A 股价格。五年及十年复合增速分别从 2020、2015 年算至 2025 年。削减次数比较 2016—2025 与上年，最大回撤取 2015—2025 可比序列中从前期高点到后续低点的最大降幅。历史最低值不能保证未来下限。</p>
+</details>
+<details><summary>税后换算依据与适用范围</summary>
+<p>使用 2025 财年已派股息和快照价格，内地个人公开市场取得 A 股持有超过一年按免税计，港股通普通 H 股按 20% 代扣。联通、移动为红筹股，按香港结算名下先扣 10%、再对余额扣 20% 折算，到手 72%。未计抵免、换汇价差及交易费用。表中仅为历史股息按指定税务身份换算，非账户实收或未来分红。</p>
+<p><a href="https://shanghai.chinatax.gov.cn/tax/zcfw/rdwd/201512/t420630.html">A 股持有期规则</a><a href="https://fgk.chinatax.gov.cn/zcfgk/c100022/c5215630/5215630/files/tOtSMwzG.pdf#page=73">港股通税务规则</a><a href="https://www.chinaunicom.com.hk/sc/ir/dividend.php">联通派息及代扣</a><a href="https://www.chinamobileltd.com/tc/ir/reports/ir2025.pdf#page=53">移动派息及代扣</a></p>
+</details>
+<details><summary>财报计算及可比性</summary>
+<p>2025 年度现金分红按年报披露的普通股中期及末期方案合计，年报预计金额与实施金额可能因股数变动有差异。移动用两期 A 股实施每股金额乘对应总股数折算，和公司以港元披露的派息率略有差异。归母净利润及合并现金流取自东方财富年报财务报表。简化自由现金流＝经营现金净流入－购建固定资产、无形资产和其他长期资产支付的现金。银行和保险不套用该公式。合并现金流含少数股东权益，联通尤其不能将合并现金流全部视作 A 股股东可支配资金。</p>
+<p>股东净派付率按 2025 财年现金股息加当年普通股市场回购、减发行普通股实际收到的股款，再除以快照 A 股总市值（A 价乘总股数，未按两地分拆）。不含优先股、子公司融资和非现金换股，不把往年回购在当年注销重复计算。股数按快照附近公开股本取值，故为近似值。移动计入期权行权股款 61.97 亿元。</p>
+</details>
+</footer>
+</main>
+<script>
+const rows=[{"name": "中国中铁", "c": "601390", "h": "00390", "a": 4.39, "p": 2.905, "y": 3.41, "z": 9.04, "ind": "建筑装饰", "div": 41.43946329, "buy": 1.60018146, "fin": 0, "s": 245.31310329, "profit": 228.917, "oc": 287.7177, "cap": 602.8635, "acts": [["2015-12", "2016-08-12", 0.086], ["2016-12", "2017-08-04", 0.088], ["2017-12", "2018-07-18", 0.113], ["2018-12", "2019-07-23", 0.128], ["2019-12", "2020-08-07", 0.169], ["2020-12", "2021-07-29", 0.18], ["2021-12", "2022-07-29", 0.196], ["2022-12", "2023-07-28", 0.2], ["2023-12", "2024-07-26", 0.21], ["2024-12", "2025-07-18", 0.178], ["2025-06", "2025-12-23", 0.082], ["2025-12", "2026-07-31", 0.086], ["2026-06", "2026-10-08", 0.06374]], "url": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225056528.PDF"}, {"name": "中国联通", "c": "600050", "h": "00762", "a": 4.18, "p": 5.125, "y": 1.25, "z": 2.94, "ind": "通信", "div": 51.11733541, "buy": 0, "fin": 0, "s": 312.64425327, "profit": 91.2666, "oc": 914.1055, "cap": 676.4059, "acts": [["2015-12", "2016-06-30", 0.0572], ["2017-12", "2018-06-29", 0.0198], ["2018-12", "2019-06-27", 0.0533], ["2019-12", "2020-06-24", 0.0604], ["2020-12", "2021-06-30", 0.0669], ["2021-06", "2021-11-17", 0.0488], ["2021-12", "2022-06-29", 0.0391], ["2022-06", "2022-11-09", 0.0663], ["2022-12", "2023-07-07", 0.0427], ["2023-06", "2023-12-08", 0.0796], ["2023-12", "2024-07-19", 0.0524], ["2024-06", "2024-10-30", 0.0959], ["2024-12", "2025-06-27", 0.0621], ["2025-06", "2025-10-24", 0.1112], ["2025-12", "2026-06-26", 0.0523]], "url": "https://static.cninfo.com.cn/finalpage/2026-03-20/1225020075.PDF"}, {"name": "中国电信", "c": "601728", "h": "00728", "a": 6.93, "p": 4.405, "y": 3.63, "z": 6.59, "ind": "通信", "div": 248.89941726, "buy": 0, "fin": 0, "s": 915.07138699, "profit": 331.8473, "oc": 1245.1891, "cap": 731.4818, "acts": [["2021-12", "2022-06-08", 0.17], ["2022-06", "2022-09-08", 0.12], ["2022-12", "2023-06-09", 0.076], ["2023-06", "2023-08-31", 0.1432], ["2023-12", "2024-06-13", 0.09], ["2024-06", "2024-09-11", 0.1671], ["2024-12", "2025-06-11", 0.0927], ["2025-06", "2025-09-04", 0.1812], ["2025-12", "2026-06-10", 0.0908], ["2026-06", "2026-09-10", 0.1606]], "url": "https://static.cninfo.com.cn/finalpage/2026-03-25/1225027302.PDF"}, {"name": "中国移动", "c": "600941", "h": "00941", "a": 103.85, "p": 77.7, "y": 4.53, "z": 6.99, "ind": "通信", "div": 1018.081, "buy": 0, "fin": 61.97, "s": 216.90937654, "profit": 1370.95, "oc": 2329.19, "cap": 1569.51, "acts": [["2021-12", "2022-06-01", 2.0939], ["2022-06", "2022-09-06", 1.8942], ["2022-12", "2023-06-07", 1.9796], ["2023-06", "2023-09-01", 2.2247], ["2023-12", "2024-06-06", 2.1849], ["2024-06", "2024-09-02", 2.3789], ["2024-12", "2025-06-06", 2.2916], ["2025-06", "2025-09-01", 2.5025], ["2025-12", "2026-06-05", 2.2012], ["2026-06", "2026-09-30", 2.51]], "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225036280.PDF"}, {"name": "中国石油", "c": "601857", "h": "00857", "a": 12.11, "p": 9.09, "y": 4.21, "z": 6.45, "ind": "石油石化", "div": 860.2, "buy": 0, "fin": 0, "s": 1830.20977818, "profit": 1573.02, "oc": 4125.1, "cap": 2927.89, "acts": [["2015-06", "2015-09-18", 0.06247], ["2015-12", "2016-06-08", 0.02486], ["2016-06", "2016-09-21", 0.02131], ["2016-12", "2017-06-22", 0.03801], ["2017-06", "2017-09-15", 0.06926], ["2017-12", "2018-06-21", 0.06074], ["2018-06", "2018-09-21", 0.0888], ["2018-12", "2019-06-28", 0.09], ["2019-06", "2019-09-24", 0.07765], ["2019-12", "2020-06-30", 0.06601], ["2020-06", "2020-09-22", 0.08742], ["2020-12", "2021-06-29", 0.08742], ["2021-06", "2021-09-17", 0.1304], ["2021-12", "2022-06-28", 0.09622], ["2022-06", "2022-09-20", 0.20258], ["2022-12", "2023-06-28", 0.22], ["2023-06", "2023-09-20", 0.21], ["2023-12", "2024-06-26", 0.23], ["2024-06", "2024-09-19", 0.22], ["2024-12", "2025-06-25", 0.25], ["2025-06", "2025-09-17", 0.22], ["2025-12", "2026-06-26", 0.25], ["2026-06", "2026-09-16", 0.26]], "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12034549&stockid=601857"}, {"name": "中国石化", "c": "600028", "h": "00386", "a": 5.64, "p": 4.44, "y": 3.85, "z": 5.64, "ind": "石油石化", "div": 242.06, "buy": 15.54, "fin": 0, "s": 1207.14479172, "profit": 318.09, "oc": 1624.96, "cap": 1336.25, "acts": [["2015-06", "2015-09-23", 0.09], ["2015-12", "2016-06-24", 0.06], ["2016-06", "2016-09-21", 0.079], ["2016-12", "2017-07-19", 0.17], ["2017-06", "2017-09-20", 0.1], ["2017-12", "2018-06-05", 0.4], ["2018-06", "2018-09-12", 0.16], ["2018-12", "2019-06-11", 0.26], ["2019-06", "2019-09-17", 0.12], ["2019-12", "2020-06-10", 0.19], ["2020-06", "2020-10-23", 0.07], ["2020-12", "2021-06-17", 0.13], ["2021-06", "2021-09-17", 0.16], ["2021-12", "2022-06-10", 0.31], ["2022-06", "2022-09-19", 0.16], ["2022-12", "2023-06-21", 0.195], ["2023-06", "2023-09-15", 0.145], ["2023-12", "2024-07-16", 0.2], ["2024-06", "2024-09-13", 0.146], ["2024-12", "2025-06-18", 0.14], ["2025-06", "2025-09-12", 0.088], ["2025-12", "2026-06-17", 0.112], ["2026-06", "2026-09-30", 0.105]], "url": "https://static.cninfo.com.cn/finalpage/2026-03-23/1225024063.PDF"}, {"name": "中国神华", "c": "601088", "h": "01088", "a": 50.36, "p": 41.42, "y": 3.96, "z": 5.47, "ind": "煤炭", "div": 418.11, "buy": 0, "fin": 0, "s": 218.66, "profit": 528.49, "oc": 750.59, "cap": 483.98, "acts": [["2015-12", "2016-07-04", 0.32], ["2016-12", "2017-07-10", 0.46], ["2017-12", "2018-07-09", 0.91], ["2018-12", "2019-07-08", 0.88], ["2019-12", "2020-06-15", 1.26], ["2020-12", "2021-07-12", 1.81], ["2021-12", "2022-07-11", 2.54], ["2022-12", "2023-07-05", 2.55], ["2023-12", "2024-07-08", 2.26], ["2024-12", "2025-07-07", 2.26], ["2025-06", "2025-11-10", 0.98], ["2025-12", "2026-07-13", 1.03], ["2026-06", "2026-10-26", 0.98]], "url": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12048559&stockid=601088"}, {"name": "工商银行", "c": "601398", "h": "01398", "a": 8.77, "p": 7.545, "y": 3.65, "z": 4.87, "ind": "银行", "div": 1105.93, "buy": 0, "fin": 0, "s": 3564.06257089, "profit": 3685.62, "oc": null, "cap": null, "acts": [["2015-12", "2016-07-08", 0.2333], ["2016-12", "2017-07-11", 0.2343], ["2017-12", "2018-07-13", 0.2408], ["2018-12", "2019-07-03", 0.2506], ["2019-12", "2020-06-30", 0.2628], ["2020-12", "2021-07-06", 0.266], ["2021-12", "2022-07-12", 0.2933], ["2022-12", "2023-07-17", 0.3035], ["2023-12", "2024-07-16", 0.3064], ["2024-06", "2025-01-07", 0.1434], ["2024-12", "2025-07-14", 0.1646], ["2025-06", "2025-12-15", 0.1414], ["2025-12", "2026-05-13", 0.1689], ["2026-06", "2026-10-21", 0.1511]], "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225046871.PDF"}, {"name": "中国平安", "c": "601318", "h": "02318", "a": 53.42, "p": 49.62, "y": 5.11, "z": 6.3, "ind": "非银金融", "div": 488.91, "buy": 0, "fin": 0, "s": 181.07641995, "profit": 1347.78, "oc": null, "cap": null, "acts": [["2015-06", "2015-09-09", 0.18], ["2015-12", "2016-07-05", 0.35], ["2016-06", "2016-09-05", 0.2], ["2016-12", "2017-07-11", 0.55], ["2017-06", "2017-09-04", 0.5], ["2017-12", "2018-06-07", 1.0], ["2018-06", "2018-09-06", 0.62], ["2018-12", "2019-05-23", 1.1], ["2019-06", "2019-09-04", 0.75], ["2019-12", "2020-05-08", 1.3], ["2020-06", "2020-09-16", 0.8], ["2020-12", "2021-04-22", 1.4], ["2021-06", "2021-10-25", 0.88], ["2021-12", "2022-06-20", 1.5], ["2022-06", "2022-10-20", 0.92], ["2022-12", "2023-06-14", 1.5], ["2023-06", "2023-10-25", 0.93], ["2023-12", "2024-07-26", 1.5], ["2024-06", "2024-10-18", 0.93], ["2024-12", "2025-06-30", 1.62], ["2025-06", "2025-10-24", 0.95], ["2025-12", "2026-06-10", 1.75], ["2026-06", "2026-09-10", 0.98]], "url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225038263.PDF"}, {"name": "招商银行", "c": "600036", "h": "03968", "a": 42.11, "p": 51.1, "y": 4.86, "z": 4.62, "ind": "银行", "div": 508.44, "buy": 0, "fin": 0, "s": 252.19845601, "profit": 1501.81, "oc": null, "cap": null, "acts": [["2015-12", "2016-07-13", 0.69], ["2016-12", "2017-06-14", 0.74], ["2017-12", "2018-07-12", 0.84], ["2018-12", "2019-07-12", 0.94], ["2019-12", "2020-07-10", 1.2], ["2020-12", "2021-07-13", 1.253], ["2021-12", "2022-07-15", 1.522], ["2022-12", "2023-07-13", 1.738], ["2023-12", "2024-07-11", 1.972], ["2024-12", "2025-07-11", 2.0], ["2025-06", "2026-01-16", 1.013], ["2025-12", "2026-07-10", 1.003]], "url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225047590.PDF"}];
+const $=id=>document.getElementById(id), fx=.85603, bond=1.516;
+const num=(x,n=2)=>x==null?'—':x.toFixed(n),pct=(x,n=2)=>x==null?'—':num(x,n)+'%',signed=x=>x==null?'—':(x>0?'+':'')+pct(x,1),money=x=>x==null?'—':String(+x.toFixed(5));
+const industries=[
+['银行',480000,3.91,4.56,4.69],['石油石化',750000,3.81,4.16,29.38],['食品饮料',340000,3.68,3.47,69.24],['煤炭',740000,3.25,5.41,9.66],['交通运输',420000,2.9,2.87,59.86],['钢铁',230000,2.73,2.28,92.55],['建筑装饰',620000,2.72,2.56,70.48],['公用事业',410000,2.46,2.45,56],['通信',730000,2.43,null,null],['有色金属',240000,2.15,1.7,96.55],['传媒',720000,1.84,1.65,81.38],['建筑材料',610000,1.68,2.44,20.69],['汽车',280000,1.63,1.45,89.66],['医药生物',370000,1.56,1.37,83.59],['机械设备',640000,1.09,1.27,22.76],['房地产',430000,.8,.98,22.9],['电子',270000,.5,.6,36.83]
+].map(([name,c,y,med,rank])=>({name,c,y,med,rank,gap:y-bond}));
+const sum=a=>a.reduce((x,y)=>x+y,0),years=Array.from({length:11},(_,i)=>2015+i);
+const link=(url,label)=>'<a target="_blank" rel="noopener" href="'+url+'">'+label+' ↗</a>';
+const quotes=(id,hk=false)=>'https://www.lixinger.com/equity/company/detail/'+(hk?'hk':'sh')+'/'+id+'/'+Number(id)+'/fundamental/valuation/dyr';
+for(const r of rows){
+ const u=r.c==='600050',m=r.c==='600941',t=r.c==='601728';
+ const ds=years.map(yr=>((m&&yr<2022)||(t&&yr<2021))?null:+sum(r.acts.filter(v=>v[0].startsWith(yr)).map(v=>v[2])).toFixed(5));
+ const d=ds[10], growth=k=>ds[10-k]>0?100*((d/ds[10-k])**(1/k)-1):null;
+ const recent=r.acts.filter(v=>v[1]>'2025-12-16'), calc=100*sum(recent.map(v=>v[2]))/r.a;
+ let peak=0,dd=0,cuts=0;
+ ds.forEach((v,i)=>{if(v==null)return;peak=Math.max(v,peak);if(peak)dd=Math.min(dd,100*(v/peak-1));if(i&&ds[i-1]!=null&&v<ds[i-1])cuts++});
+ const hprice=r.p*fx,share=u?.821*.5352*305.98/312.64425327:1,k=r.a/hprice/share;
+ const tax=u||m?28:20,hdiv=u?.417:m?5.27*fx:d,net=100*hdiv/hprice*(1-tax/100),base=100*d/r.a;
+ Object.assign(r,{ds,calc,recent,share,hprice,k,ratio:r.z/r.y,prem:(k-1)*100,d,hdiv,tax,net,base,adv:100*(net/base-1),gap:calc-bond,
+ avg:ds[6]==null?null:sum(ds.slice(6))*20/r.a,low:ds[1]==null?null:Math.min(...ds.slice(1))*100/r.a,
+ g5:growth(5),g10:growth(10),cuts:ds[0]==null?null:cuts,dd,rate:r.div/r.profit*100,cover:r.oc==null?null:(r.oc-r.cap)/r.div,paid:100*(r.div+r.buy-r.fin)/(r.s*r.a)});
+}
+const mult=x=>x==null?'—':num(x)+'×', pt=x=>(x>0?'+':'')+num(x,3), col=(a,b,c=pct)=>[a,b,c];
+const views=[
+['两地股息','港股股息率是 A 股的几倍？','理杏仁滚动口径 · 税前','ratio',
+[col('A 股','y'),col('港股','z'),col('两地对比','pair'),col('港 / A','ratio',mult),col('A 股逐笔复算','calc'),col('复算 − 国债','gap',pt)],
+'中国中铁的两种读数相差 1.87 个百分点','行情显示 3.41%。按近十二个月三笔 A 股除息合计 0.23174 元，除以 4.39 元得到 5.28%。用复算值比较，港股约为 1.71 倍。','平台原数与复算分列。复算区间为 2025-12-17 至 2026-12-16，含首尾两天。利差单位为百分点。点击公司名查除息清单。'],
+['等额股价','同一份权益，两地各卖多少？','人民币折算 · 1 港元＝0.85603 元','prem',
+[col('A 价 · 元','a',num),col('港价 · 港元','p',x=>num(x,3)),col('港价 · 元','hprice',num),col('每股 A 对应港股','share',x=>num(x,3)),col('等额价格比','k',mult),col('A 股溢价','prem',signed)],
+'联通两边股价接近，每股权益相差一倍多','一股联通 A 股间接对应约 0.430 股港股联通。按这部分股权折算，A 股价格约为港股的 2.22 倍。','同一发行人每股股息相同时，港 / A 税前股息率倍数＝A 价 ÷ 折成人民币的港价。联通另除以穿透系数，仅比较所持股权，未计控股层其他资产负债。'],
+['税后对照','按已派股息，哪边税后更高？','2025 财年股息 ÷ 快照价格 · 税务折算','adv',
+[col('A 每股 · 元','d',money),col('港每股 · 折元','hdiv',money),col('港扣缴','tax',x=>pct(x,0)),col('A 税后','base'),col('港税后','net'),col('港相对 A','adv',signed)],
+'中国平安的价差几乎被税差抵消','A 股溢价约 25.8%。内地个人持 A 股超过一年、港股通扣税 20% 时，同额资金对应的港股税后股息仅高约 0.6%。','内地个人口径。港相对 A＝港税后收益率 ÷ A 税后收益率 − 1。移动港股全年 5.27 港元按快照汇率折元，A 股采用实际两期派息汇率。联通采用各自实际分红。详见下方税务依据。'],
+['历年分红','分红增长了多少，削减过几次？','A 股常规股息 · 2015—2025 财年','avg',
+[col('滚动复算','calc'),col('五年均息率','avg'),col('十年最低','low'),col('五年复合','g5'),col('十年复合','g10'),col('十年削减','cuts',x=>x==null?'—':x+' 次'),col('最大回撤','dd')],
+'联通有过零分红，工行连续十年未下调','2016 财年联通没有分红，十年最低收益率为零。工商银行每股股息从 2015 年的 0.2333 元增至 2025 年的 0.3103 元。','五年均息率、十年最低均用历史每股股息除以同一快照 A 价。回撤按可比期计算。— 表示年限不足，移动从 2022 年、电信从 2021 年开始。'],
+['财报覆盖','现金够不够分？','2025 年报 · 亿元人民币','rate',
+[col('现金分红','div',num),col('归母利润','profit',num),col('利润分红比','rate'),col('自由现金流','fcf',num),col('现金覆盖','cover',mult),col('股东净派付率','paid')],
+'中铁只分出约 18% 的利润，现金流却为负','2025 年经营现金净流入 287.72 亿元，购建长期资产花了 602.86 亿元。两项相减为负，利润分红比例无法单独说明现金是否充足。','覆盖倍数＝简化自由现金流 ÷ 现金股息。净派付率＝（股息＋市场回购－普通股融资）÷ A 价口径总市值。银行、保险不计算工业企业口径的现金覆盖。'],
+['行业位置','股息率高，在本行业也算高吗？','申万一级行业选样 · 2026-12-16','y',
+[col('行业股息率','y'),col('历史中位','med'),col('历史分位','rank'),col('分位位置','meter'),col('减十年国债','gap',pt)],
+'银行股息率最高，历史分位却很低','样本中银行股息率为 3.91%，仅处于自身历史的 4.69% 分位。有色金属为 2.15%，却已到自身历史的 96.55% 分位。','理杏仁申万 2021 版，总市值加权。分位采用平台当日默认历史窗口，起止日期未公开确认，不能当作十年分位。通信缺分位数据。点击行业查看来源。']
+];
+rows.forEach(r=>r.fcf=r.oc==null?null:r.oc-r.cap);
+let current=0,key='ratio',dir=-1,chosen=rows[0],sorted=[];
+function meter(v,color){return '<div class="meter" style="--w:'+v+'%;--bar:'+color+'"></div>'}
+function switchView(i){
+ current=i;key=views[i][3];dir=-1;
+ $('tabs').innerHTML=views.map((v,j)=>'<button aria-pressed="'+(i===j)+'" onclick="switchView('+j+')">'+v[0]+'</button>').join('');
+ $('story').innerHTML='<b>'+views[i][5]+'</b><p>'+views[i][6]+'</p>';render();detail()
+}
+function sortBy(k){dir=key===k?-dir:-1;key=k;render()}
+function render(){
+ const [tab,title,sub,,cols,,,note]=views[current],sector=current===5;
+ sorted=[...(sector?industries:rows)].sort((a,b)=>a[key]==null?(b[key]==null?0:1):b[key]==null?-1:dir*(a[key]-b[key]));
+ $('table').innerHTML='<div class="tools"><div><h2>'+title+'</h2><div class="sub">'+sub+'　·　点列名排序'+(sector?'':' · 点公司看明细')+'</div></div>'+(current?'':'<span class="legend"><i></i>A 股　<i style="background:#bf7338"></i>港股　0–10%</span>')+'<button onclick="save()">↓ 下载 CSV</button></div><div class="scroll"><table><thead><tr><th>'+(sector?'行业':'公司')+'</th>'+
+ cols.map(([t,k])=>'<th>'+(['meter','pair'].includes(k)?t:'<button onclick="sortBy(\''+k+'\')">'+t+(k===key?(dir===1?' ↑':' ↓'):' ↕')+'</button>')+'</th>').join('')+'</tr></thead><tbody>'+
+ sorted.map(r=>'<tr class="'+(chosen===r?'active':'')+'"><td>'+(sector?link('https://www.lixinger.com/equity/industry/detail/sw_2021/'+r.c+'/'+r.c+'/fundamental/valuation/dyr',r.name):'<button onclick="pick(\''+r.c+'\',true)">'+r.name+(r.c==='600050'?' *':'')+'</button>')+'</td>'+
+ cols.map(([t,k,f])=>'<td class="'+(k===key?'green ':'')+(['adv','prem','cover','fcf','gap'].includes(k)&&r[k]<0?'rust':'')+'">'+(k==='pair'?'<div class="pair">'+meter(r.y*10,'#006c65')+meter(r.z*10,'#bf7338')+'</div>':k==='meter'?(r.rank==null?'—':meter(r.rank,'#438981')):f(r[k]))+'</td>').join('')+'</tr>').join('')+
+ '</tbody></table></div><div class="note">'+note+(sector?'':'　* 联通两地为不同发行人。')+'</div>'
+}
+function pick(c,scroll){chosen=rows.find(r=>r.c===c);render();detail();if(scroll)$('detail').scrollIntoView({block:'start'})}
+function detail(){
+ const r=chosen,u=r.c==='600050',m=r.c==='600941',max=Math.max(...r.ds);
+ $('detail').hidden=current===5;
+ const extra={
+ '600050':'<b>穿透联通</b>　A 股公司持有联通 BVI 的 82.10%，后者持有港股公司 53.52%。两者相乘约为 43.94%。再乘港股 305.98 亿股，除以 A 股 312.64 亿股，得到每股对应 '+num(r.share,4)+' 股。2025 年 A 股实派 0.1635 元，港股实派 0.417 元。控股层还需扣除日常支出、税费和公积金。两边 2026 年均未派中期股息。'+link('https://static.cninfo.com.cn/finalpage/2026-08-19/1225480058.PDF','半年报')+link('https://www.chinaunicom.com.hk/sc/ir/dividend.php','港股分红'),
+ '601390':'<b>三笔都在一年内。</b> 2025 年中期股息于 2025 年 12 月 23 日除息。连同 2025 年末期和 2026 年中期，三笔合计 0.23174 元。平台数值接近后两笔之和除以股价，平台取舍原因未确认。'+link('https://www.hkexnews.hk/listedco/listconews/sehk/2025/1215/2025121501204_c.pdf','首笔实施公告'),
+ '601088':'2016 年常规每股 0.46 元，另有特别股息 2.51 元，合计 2.97 元。'+link('https://static.cninfo.com.cn/finalpage/2017-07-03/1203675941.PDF','实施公告'),
+ '601318':'2017 年度末期分红随附 30 周年特别股息每股 0.20 元，未并入常规序列。'+link('https://static.cninfo.com.cn/finalpage/2018-05-31/1205017466.PDF','实施公告'),
+ '600941':'移动两地为同一发行人。2025 财年港股每股派 2.75＋2.52 港元，A 股两笔实派折合 2.5025＋2.2012 元。2021 财年 A 股仅有末期记录，图中留空。'+link('https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032602074_c.pdf','股息公告')
+ };
+ const acts=a=>'<div class="scroll"><table class="compact"><tr><th>所属财期</th><th>除息日</th><th>元 / 股</th></tr>'+a.slice().reverse().map(([yr,date,d])=>'<tr><td>'+yr+'</td><td>'+date+'</td><td>'+money(d)+'</td></tr>').join('')+'</table></div>';
+ $('detail').innerHTML='<div class="row"><div><div class="eyebrow">'+r.ind+'　 /　 '+r.c+' · '+r.h+'</div><h2>'+r.name+' · 分红明细</h2></div><select aria-label="切换公司" onchange="pick(this.value)">'+rows.map(x=>'<option value="'+x.c+'" '+(x===r?'selected':'')+'>'+x.name+'</option>').join('')+'</select></div>'+
+ '<div class="grid"><div><h3>A 股每股常规股息 <small>人民币元</small></h3><div class="scroll"><div class="bars">'+r.ds.map((v,i)=>'<div class="bar" style="height:'+Math.max(1,120*v/max)+'px;background:'+(v==null?'transparent':v<r.ds[i-1]?'#b26536':'#438981')+'"><span>'+money(v)+'</span><em>'+years[i]+'</em></div>').join('')+'</div></div><small>橙色表示比上年减少，横线表示缺完整年度记录。</small></div><div><h3>过去十二个月 A 股除息</h3>'+acts(r.recent)+'<p class="sub">'+money(sum(r.recent.map(a=>a[2])))+' 元 ÷ '+num(r.a)+' 元 ＝ <strong>'+pct(r.calc)+'</strong>　平台 '+pct(r.y)+'</p></div></div>'+
+ (extra[r.c]?'<div class="note">'+extra[r.c]+'</div>':'')+
+ '<div class="grid"><div class="box"><h3>2025 财年 · 现金分配</h3><div>现金分红 '+num(r.div)+' 亿 ÷ 归母利润 '+num(r.profit)+' 亿 ＝ <strong>'+pct(r.rate)+'</strong></div><div>'+(r.oc==null?'金融企业不计算自由现金流覆盖。':'（经营净流入 '+num(r.oc)+' 亿 − 长期资产购建 '+num(r.cap)+' 亿）÷ 分红 ＝ <strong>'+mult(r.cover)+'</strong>')+'</div><div>（分红 ＋ 回购 '+num(r.buy)+' 亿 − 股权融资 '+num(r.fin)+' 亿）÷ '+num(r.a*r.s)+' 亿 ＝ <strong>'+pct(r.paid)+'</strong></div></div>'+
+ '<div class="box"><h3>2025 财年 · 两地税后折算</h3><div>A 股　'+money(r.d)+' ÷ '+num(r.a)+' ＝ <strong>'+pct(r.base)+'</strong></div><div>港股　'+(m?'5.27':money(r.hdiv))+' × '+(100-r.tax)+'% ÷ '+(m?r.p+' 港元':num(r.hprice,4)+' 元')+' ＝ <strong>'+pct(r.net)+'</strong></div><div>等额资金，港股相对 A 股 <strong>'+signed(r.adv)+'</strong></div></div></div>'+
+ '<details><summary>查看全部 A 股常规派息记录（'+r.acts.length+' 笔）</summary>'+acts(r.acts)+'</details><div class="links">'+link(quotes(r.c),'A 股行情')+link(quotes(r.h,true),'港股行情')+link('https://data.eastmoney.com/yjfp/detail/'+r.c+'.html','历年分红')+link(r.url,'2025 年报')+link('https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/Index?type=web&code=SH'+r.c,'财务三表')+'</div>';
+}
+function save(){
+ const cols=views[current][4].filter(v=>!['meter','pair'].includes(v[1]));
+ const data=[['名称','代码','港股代码',...cols.map(v=>v[0])],...sorted.map(r=>[r.name,r.c,r.h||'',...cols.map(([,k,f])=>r[k]==null?'':f(r[k]).replace(/[×次+ ]/g,''))])];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+data.map(v=>v.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='股息对照-'+views[current][0]+'-20261216.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+switchView(0);
+</script></html>
